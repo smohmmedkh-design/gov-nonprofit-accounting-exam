@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار اليوم — المحاسبة والمراجعة الحكومية وغير الربحية</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-muted: #f0f3f7;
+      --bg-hover: #e8eef5;
+      --text-main: #18212f;
+      --text-secondary: #4a5568;
+      --text-muted: #6b7280;
+      --border-color: #dbe2ea;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --flag: #7c3aed;
+      --flag-soft: #ede9fe;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0f172a;
+      --bg-card: #1e293b;
+      --bg-muted: #273449;
+      --bg-hover: #334155;
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --flag: #a78bfa;
+      --flag-soft: rgba(167, 139, 250, 0.18);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin-inline: auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid transparent;
+      font-size: 1rem;
+    }
+
+    .timer-badge.warning {
+      background-color: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .timer-badge.critical {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--bg-hover);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-flag.active {
+      background-color: var(--flag-soft);
+      color: var(--flag);
+      border-color: var(--flag);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin-inline: auto;
+      padding: 20px;
+    }
+
+    .alert-banner {
+      display: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      font-weight: 600;
+      border: 1px solid;
+    }
+
+    .alert-banner.show {
+      display: block;
+    }
+
+    .alert-banner.warning {
+      background-color: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .alert-banner.critical {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* Progress Bar */
+    .progress-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--bg-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Exam Layout */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .question-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .badge-type {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-section {
+      background-color: var(--bg-muted);
+      color: var(--text-secondary);
+    }
+
+    .badge-diff-easy {
+      background-color: var(--success-soft);
+      color: var(--success);
+    }
+
+    .badge-diff-medium {
+      background-color: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .badge-diff-hard {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .question-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 0 0 18px;
+      color: var(--text-main);
+    }
+
+    fieldset.options-fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      background-color: var(--bg-card);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-label:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .option-label.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .question-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card {
+      position: sticky;
+      top: 86px;
+    }
+
+    .sidebar-title {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid var(--border-color);
+    }
+
+    .dot.answered { background-color: var(--success); border-color: var(--success); }
+    .dot.flagged { background-color: var(--flag); border-color: var(--flag); }
+    .dot.current { background-color: var(--primary); border-color: var(--primary); }
+    .dot.unanswered { background-color: var(--bg-muted); }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .nav-btn {
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-muted);
+      color: var(--text-main);
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.answered {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .nav-btn.flagged {
+      background-color: var(--flag-soft);
+      color: var(--flag);
+      border-color: var(--flag);
+    }
+
+    .nav-btn.current {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 1px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Results Screen */
+    .hidden {
+      display: none !important;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .stat-box {
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .section-analysis {
+      margin: 24px 0;
+    }
+
+    .section-row {
+      margin-bottom: 12px;
+    }
+
+    .section-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      gap: 10px;
+    }
+
+    .review-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0 16px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .review-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+      background-color: var(--bg-card);
+    }
+
+    .review-item.correct {
+      border-inline-start: 5px solid var(--success);
+    }
+
+    .review-item.incorrect {
+      border-inline-start: 5px solid var(--danger);
+    }
+
+    .review-explanation {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: var(--bg-muted);
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .review-source {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">اختبار اليوم — المحاسبة والمراجعة الحكومية وغير الربحية</h1>
+        <p class="brand-sub">اختبار تجريبي نهائي شامل (67 سؤالاً) مرتب تسلسلياً من بداية المقرر حتى نهايته</p>
+      </div>
+      <div class="header-controls">
+        <div id="timerDisplay" class="timer-badge" aria-live="polite" title="الوقت المتبقي">
+          <span>⏱</span>
+          <span id="timerText">90:00</span>
+        </div>
+        <button id="themeToggleBtn" type="button" class="btn" aria-label="تبديل الوضع الليلي والنهاري">
+          🌙 الوضع الليلي
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="timerAlertBanner" class="alert-banner" role="alert"></div>
+
+    <!-- Exam View -->
+    <section id="examView">
+      <div class="progress-card">
+        <div class="progress-meta">
+          <span id="progressText">السؤال 1 من 67</span>
+          <span id="answeredCountText">تمت الإجابة عن 0 من 67 سؤالاً</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="exam-layout">
+        <article class="card" aria-live="polite">
+          <div id="questionBadges" class="question-badges"></div>
+          <h2 id="questionText" class="question-title"></h2>
+
+          <fieldset class="options-fieldset">
+            <legend class="sr-only">خيارات الإجابة</legend>
+            <div id="optionsContainer" class="options-list"></div>
+          </fieldset>
+
+          <div class="question-actions">
+            <div class="nav-group">
+              <button id="prevBtn" type="button" class="btn">السابق</button>
+              <button id="nextBtn" type="button" class="btn btn-primary">التالي</button>
+            </div>
+            <div class="nav-group">
+              <button id="flagBtn" type="button" class="btn btn-flag">🚩 تعليم للمراجعة</button>
+              <button id="finishBtn" type="button" class="btn btn-danger">إنهاء الاختبار</button>
+            </div>
+          </div>
+        </article>
+
+        <aside class="card sidebar-card">
+          <h3 class="sidebar-title">لوحة التنقل بين الأسئلة</h3>
+          <div class="legend">
+            <span class="legend-item"><i class="dot current"></i> الحالي</span>
+            <span class="legend-item"><i class="dot answered"></i> مجاب</span>
+            <span class="legend-item"><i class="dot flagged"></i> للمراجعة</span>
+            <span class="legend-item"><i class="dot unanswered"></i> غير مجاب</span>
+          </div>
+          <div id="navGrid" class="nav-grid"></div>
+          <button id="sidebarFinishBtn" type="button" class="btn btn-danger" style="width: 100%;">
+            تسليم وإنهاء الاختبار
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Results View -->
+    <section id="resultsView" class="card hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2 style="margin: 0;">نتيجة الاختبار التجريبي النهائي</h2>
+          <p id="resultSubtext" style="margin: 4px 0 0; color: var(--text-secondary);"></p>
+        </div>
+        <button id="retakeBtn" type="button" class="btn btn-primary">🔄 إعادة الاختبار</button>
+      </div>
+
+      <div id="summaryGrid" class="summary-grid"></div>
+
+      <div class="section-analysis">
+        <h3>تحليل الأداء حسب القسم</h3>
+        <div id="sectionAnalysisContainer"></div>
+      </div>
+
+      <div class="review-controls">
+        <h3 style="margin: 0;">المراجعة الكاملة للأسئلة والإجابات</h3>
+        <div class="filter-group">
+          <button type="button" class="btn filter-btn active" data-filter="all">الكل</button>
+          <button type="button" class="btn filter-btn" data-filter="incorrect">الخاطئة فقط</button>
+          <button type="button" class="btn filter-btn" data-filter="flagged">المعلّمة للمراجعة</button>
+        </div>
+      </div>
+
+      <div id="reviewList"></div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // بنك الأسئلة الشامل (67 سؤالاً تغطي كل فقرات الملف الـ 19 صفحة تسلسلياً)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // --- القسم الأول: البيئة المحاسبية في القطاعين الحكومي وغير الربحي ---
+      {
+        id: 0,
+        type: "mcq",
+        difficulty: "سهل",
+        section: "أولاً: البيئة المحاسبية",
+        question: "بماذا تُعنى «المحاسبة»، ومن أين تنبع أهميتها هي والمراجعة في القطاعين الحكومي وغير الربحي؟",
+        options: [
+          "تُعنى بتحديد العمليات والأحداث ذات الأثر المالي وقياسها وتسجيلها وتصنيفها وعرضها في تقارير تساعد على اتخاذ القرار والمساءلة، وتنبع أهميتهما من مسؤولية الجهة عن إدارة موارد مخصصة لأغراض محددة والمحافظة عليها",
+          "تُعنى بفحص المعلومات والأعمال والأدلة المؤيدة لها وتقويم موثوقيتها، وتنبع أهميتهما من تعظيم الأرباح التجارية",
+          "تُعنى بإعداد الموازنات النقدية فقط دون الحاجة إلى عرض التقارير أو المساءلة",
+          "تُعنى بتحديد شروط المانحين والواقفين وإصدار اللوائح التنظيمية الحكومية"
+        ],
+        correctAnswer: "تُعنى بتحديد العمليات والأحداث ذات الأثر المالي وقياسها وتسجيلها وتصنيفها وعرضها في تقارير تساعد على اتخاذ القرار والمساءلة، وتنبع أهميتهما من مسؤولية الجهة عن إدارة موارد مخصصة لأغراض محددة والمحافظة عليها",
+        explanation: "أول فقرة في الصفحة 1 تنص على أن المحاسبة تُعنى بتحديد العمليات والأحداث ذات الأثر المالي وقياسها وتسجيلها وتصنيفها وعرضها في تقارير تساعد على اتخاذ القرار والمساءلة، وتنبع أهمية المحاسبة والمراجعة من مسؤولية الجهة عن إدارة موارد مخصصة لأغراض محددة، والمحافظة عليها، وبيان مصادرها وأوجه استخدامها والنتائج المتحققة منها.",
+        source: "المقدمة — صفحة 1"
+      },
+      {
+        id: 1,
+        type: "mcq",
+        difficulty: "سهل",
+        section: "أولاً: البيئة المحاسبية",
+        question: "بماذا تُعنى المراجعة في القطاعين الحكومي وغير الربحي؟",
+        options: [
+          "بفحص المعلومات والأعمال والأدلة المؤيدة لها، وتقويم موثوقيتها ومدى الالتزام بالمتطلبات المتعلقة بها",
+          "بتحديد العمليات والأحداث ذات الأثر المالي وقياسها وتسجيلها وتصنيفها وعرضها في تقارير",
+          "بتسيير الأعمال اليومية وإعداد الموازنات التقديرية واعتماد الصرف المالي",
+          "بإصدار اللوائح التنظيمية للقطاع غير الربحي وتحديد شروط المانحين"
+        ],
+        correctAnswer: "بفحص المعلومات والأعمال والأدلة المؤيدة لها، وتقويم موثوقيتها ومدى الالتزام بالمتطلبات المتعلقة بها",
+        explanation: "نص الملف في المقدمة على أن المراجعة تُعنى بفحص المعلومات والأعمال والأدلة المؤيدة لها، وتقويم موثوقيتها ومدى الالتزام بالمتطلبات المتعلقة بها، بينما تحديد العمليات وقياسها وتسجيلها هو تعريف المحاسبة.",
+        source: "المقدمة — صفحة 1"
+      },
+      {
+        id: 2,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "أولاً: البيئة المحاسبية",
+        question: "أي من العبارات الآتية صحيحة بشأن الفائض والدعم الحكومي في المنظمات غير الربحية؟",
+        options: [
+          "يجوز للمنظمة غير الربحية تحقيق فائض توجهه لخدمة أغراضها واستدامتها، ولا تتحول إلى جهة حكومية بمجرد تلقيها دعماً حكومياً",
+          "يُحظر على المنظمة غير الربحية تحقيق أي فائض مالي في جميع الأحوال",
+          "تتحول المنظمة غير الربحية إلى جهة حكومية فور تلقيها دعماً مالياً من الدولة",
+          "تقتصر موارد المنظمة غير الربحية على الاعتمادات المالية الحكومية فقط"
+        ],
+        correctAnswer: "يجوز للمنظمة غير الربحية تحقيق فائض توجهه لخدمة أغراضها واستدامتها، ولا تتحول إلى جهة حكومية بمجرد تلقيها دعماً حكومياً",
+        explanation: "ورد نصاً أن المنظمة غير الربحية يجوز لها تحقيق فائض توجهه لخدمة أغراضها واستدامتها، ولا تتحول إلى جهة حكومية بمجرد تلقيها دعماً حكومياً.",
+        source: "أولاً: البيئة المحاسبية (1. مفهوم البيئة المحاسبية وخصائص القطاعين) — صفحة 1"
+      },
+      {
+        id: 3,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "أولاً: البيئة المحاسبية",
+        question: "ما المقصود بـ «الاعتماد المالي» مقارنة بالنقد والإيراد؟",
+        options: [
+          "مبلغ مأذون بإنفاقه لغرض محدد ضمن الموازنة والصلاحيات المعتمدة",
+          "الأموال الموجودة فعلاً في الصناديق والحسابات المصرفية",
+          "مورد يثبت محاسبياً عند تحقق شروط الاعتراف به سواء قُبض أم لم يُقبض",
+          "الرصيد المتبقي من صافي الأصول غير المقيدة في نهاية السنة"
+        ],
+        correctAnswer: "مبلغ مأذون بإنفاقه لغرض محدد ضمن الموازنة والصلاحيات المعتمدة",
+        explanation: "عرّف الملف الاعتماد المالي بأنه مبلغ مأذون بإنفاقه لغرض محدد ضمن الموازنة والصلاحيات المعتمدة، بينما النقد هو الأموال الموجودة فعلاً، والإيراد مورد يثبت عند تحقق شروط الاعتراف به.",
+        source: "أولاً: البيئة المحاسبية (2. الاعتماد المالي والنقد والإيراد) — صفحة 1"
+      },
+      {
+        id: 4,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "أولاً: البيئة المحاسبية",
+        question: "في توزيع المسؤوليات المالية داخل المنظمة، ما الجهة التي تتولى إثبات التنفيذ والاستفادة؟",
+        options: [
+          "إدارات البرامج",
+          "الإدارة المالية",
+          "الإدارة التنفيذية",
+          "مجلس الإدارة"
+        ],
+        correctAnswer: "إدارات البرامج",
+        explanation: "يتولى مجلس الإدارة التوجيه والإشراف، والإدارة التنفيذية تسيير الأعمال، والإدارة المالية التسجيل وإعداد التقارير، وإدارات البرامج إثبات التنفيذ والاستفادة.",
+        source: "أولاً: البيئة المحاسبية (3. المساءلة والشفافية والمسؤوليات المالية) — صفحة 2"
+      },
+
+      // --- القسم الثاني: الدورة المالية والمبادئ المحاسبية ---
+      {
+        id: 5,
+        type: "mcq",
+        difficulty: "سهل",
+        section: "ثانياً: الدورة المالية والمبادئ",
+        question: "ما الفرق بين «الدورة المالية» و«الدورة المحاسبية»؟",
+        options: [
+          "الدورة المالية هي مسار الموارد والالتزامات منذ نشأتها وإجازتها وتنفيذها حتى تسويتها والتقرير عنها، أما الدورة المحاسبية فتشمل تحليل العمليات وتسجيل القيود وترحيلها والتسويات وإعداد القوائم والإقفال",
+          "الدورة المحاسبية تبدأ قبل إجازة الموارد، بينما تقتصر الدورة المالية على إقفال الحسابات الختامية",
+          "الدورة المالية تتعلق بالقطاع غير الربحي فقط، بينما الدورة المحاسبية للقطاع الحكومي فقط",
+          "لا يوجد فرق بينهما فكلاهما يشير إلى تسجيل القيود اليومية فقط"
+        ],
+        correctAnswer: "الدورة المالية هي مسار الموارد والالتزامات منذ نشأتها وإجازتها وتنفيذها حتى تسويتها والتقرير عنها، أما الدورة المحاسبية فتشمل تحليل العمليات وتسجيل القيود وترحيلها والتسويات وإعداد القوائم والإقفال",
+        explanation: "فرّق الملف بين الدورة المالية (مسار الموارد والالتزامات منذ نشأتها وإجازتها وتنفيذها حتى تسويتها والتقرير عنها) والدورة المحاسبية (تحليل العمليات وتسجيل القيود وترحيلها وإجراء التسويات وإعداد القوائم المالية والإقفال).",
+        source: "ثانياً: الدورة المالية والمبادئ المحاسبية (1. العملية المالية والدورة المالية) — صفحة 2"
+      },
+      {
+        id: 6,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "ثانياً: الدورة المالية والمبادئ",
+        question: "وفق مبدأ الاعتراف والقياس والعرض والإفصاح، ماذا يعني «القياس»؟",
+        options: [
+          "تحديد القيمة النقدية التي يثبت بها البند",
+          "إثبات البند في القوائم المالية عند استيفاء شروطه",
+          "تحديد موضع البند وتصنيفه في القوائم",
+          "تقديم المعلومات المكملة اللازمة لفهم البند"
+        ],
+        correctAnswer: "تحديد القيمة النقدية التي يثبت بها البند",
+        explanation: "في البند 4: الاعتراف هو إثبات البند عند استيفاء شروطه، والقياس تحديد القيمة النقدية التي يثبت بها البند، والعرض تحديد موضعه وتصنيفه، والإفصاح تقديم المعلومات المكملة.",
+        source: "ثانياً: الدورة المالية والمبادئ المحاسبية (4. الاعتراف والقياس والعرض والإفصاح) — صفحة 3"
+      },
+      {
+        id: 7,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "ثانياً: الدورة المالية والمبادئ",
+        question: "ما الخصائص الثلاث التي تقوم عليها جودة المعلومات المحاسبية؟",
+        options: [
+          "الملاءمة والتمثيل الصادق وقابلية المقارنة",
+          "الحيطة والحذر والاستمرارية والأهمية النسبية",
+          "النقدية والالتزام والاستحقاق",
+          "الكفاية والمناسبة والشفافية"
+        ],
+        correctAnswer: "الملاءمة والتمثيل الصادق وقابلية المقارنة",
+        explanation: "ورد نصاً بعد المبادئ المحاسبية الأساسية: «وتقوم جودة المعلومات المحاسبية على الملاءمة والتمثيل الصادق وقابلية المقارنة».",
+        source: "ثانياً: الدورة المالية والمبادئ المحاسبية (5. المبادئ المحاسبية الأساسية) — صفحة 3"
+      },
+      {
+        id: 8,
+        type: "mcq",
+        difficulty: "سهل",
+        section: "ثانياً: الدورة المالية والمبادئ",
+        question: "وفق قاعدة القيد المزدوج (المدين والدائن)، ما الحسابات التي تزيد في الجانب المدين وتنقص في الجانب الدائن؟",
+        options: [
+          "الأصول والمصروفات",
+          "الالتزامات وصافي الأصول والإيرادات",
+          "الالتزامات والمصروفات",
+          "صافي الأصول والأصول"
+        ],
+        correctAnswer: "الأصول والمصروفات",
+        explanation: "تزيد الأصول والمصروفات في الجانب المدين وتنقص في الجانب الدائن، بينما تزيد الالتزامات وصافي الأصول والإيرادات في الجانب الدائن وتنقص في الجانب المدين.",
+        source: "ثانياً: الدورة المالية والمبادئ المحاسبية (6. المدين والدائن) — صفحة 3"
+      },
+
+      // --- القسم الثالث: علاقة المنظمات غير الربحية بالجهات الحكومية ---
+      {
+        id: 9,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "ثالثاً: العلاقة بالجهات الحكومية",
+        question: "ما الفرق بين «المنحة» و«العقد» في علاقة المنظمات غير الربحية بالجهات الحكومية؟",
+        options: [
+          "المنحة تمويل لغرض أو برنامج أو فترة محددة وفق متطلبات التنفيذ والتقرير، بينما العقد اتفاق على تقديم أعمال أو خدمات مقابل عوض والتزامات متبادلة",
+          "العقد دعم مالي دون مقابل مباشر، بينما المنحة تقتصر على التنظيم والإشراف",
+          "المنحة لا تخضع لأي شروط تنفيذ، بينما العقد لا يتضمن أي التزامات متبادلة",
+          "كلاهما يعني تكليف المنظمة بتنفيذ مهمة دون أي ترتيب للتمويل"
+        ],
+        correctAnswer: "المنحة تمويل لغرض أو برنامج أو فترة محددة وفق متطلبات التنفيذ والتقرير، بينما العقد اتفاق على تقديم أعمال أو خدمات مقابل عوض والتزامات متبادلة",
+        explanation: "فرّق الملف بين صور العلاقة الخمس: المنحة (تمويل لغرض أو برنامج أو فترة محددة وفق متطلبات التنفيذ والتقرير)، والعقد (اتفاق على تقديم أعمال أو خدمات مقابل عوض والتزامات متبادلة).",
+        source: "ثالثاً: علاقة المنظمات غير الربحية بالجهات الحكومية — صفحة 4"
+      },
+      {
+        id: 10,
+        type: "mcq",
+        difficulty: "سهل",
+        section: "ثالثاً: العلاقة بالجهات الحكومية",
+        question: "ما الجهة التي تتولى في المملكة تنظيم جوانب من أعمال الجمعيات والمؤسسات الأهلية وتتكامل اختصاصاتها مع الجهات المشرفة فنياً؟",
+        options: [
+          "المركز الوطني لتنمية القطاع غير الربحي",
+          "ديوان المراجعة الخارجية",
+          "مجلس الإدارة التنفيذي",
+          "لجنة المراجعة الأهلية"
+        ],
+        correctAnswer: "المركز الوطني لتنمية القطاع غير الربحي",
+        explanation: "نص الملف على أنه «في المملكة يتولى المركز الوطني لتنمية القطاع غير الربحي تنظيم جوانب من أعمال الجمعيات والمؤسسات الأهلية، وتتكامل اختصاصاته مع اختصاصات الجهات المشرفة فنياً بحسب النشاط».",
+        source: "ثالثاً: علاقة المنظمات غير الربحية بالجهات الحكومية — صفحة 4"
+      },
+
+      // --- القسم الرابع: الدليل المحاسبي الموحد ---
+      {
+        id: 11,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "رابعاً: الدليل المحاسبي الموحد",
+        question: "ما الفرق بين «المعيار المحاسبي» و«دليل الحسابات»؟",
+        options: [
+          "يحدد المعيار المحاسبي متطلبات الاعتراف والقياس والعرض والإفصاح، بينما ينظم دليل الحسابات الحسابات المستخدمة في التسجيل",
+          "ينظم المعيار المحاسبي أرقام الحسابات فقط، بينما يحدد دليل الحسابات متطلبات القياس",
+          "يقتصر دليل الحسابات على القوائم الختامية ولا علاقة له بالتسجيل",
+          "المعيار المحاسبي للقطاع غير الربحي ودليل الحسابات للقطاع الحكومي فقط"
+        ],
+        correctAnswer: "يحدد المعيار المحاسبي متطلبات الاعتراف والقياس والعرض والإفصاح، بينما ينظم دليل الحسابات الحسابات المستخدمة في التسجيل",
+        explanation: "ورد نصاً: «ويحدد المعيار المحاسبي متطلبات الاعتراف والقياس والعرض والإفصاح، بينما ينظم دليل الحسابات الحسابات المستخدمة في التسجيل».",
+        source: "رابعاً: الدليل المحاسبي الموحد (1. مفهوم دليل الحسابات وأهدافه) — صفحة 4"
+      },
+      {
+        id: 12,
+        type: "mcq",
+        difficulty: "صعب",
+        section: "رابعاً: الدليل المحاسبي الموحد",
+        question: "ما الفرق الدقيق بين «العهدة» و«السلفة» ضمن الأصول المتداولة؟",
+        options: [
+          "العهدة مبلغ يسلّم للموظف للإنفاق لحساب المنظمة ويسوّى بالمستندات ورد المتبقي، أما السلفة فمبلغ تدفعه المنظمة للموظف وتسترده منه",
+          "السلفة تسوّى بفواتير الموردين، أما العهدة فتُسترد من راتب الموظف فقط",
+          "العهدة تدفع للموردين مقدماً لتوريد سلعة، بينما السلفة تخص مصروفات الإيجار",
+          "لا فرق بينهما فكلاهما يعد مصروفاً فور تسليمه للموظف"
+        ],
+        correctAnswer: "العهدة مبلغ يسلّم للموظف للإنفاق لحساب المنظمة ويسوّى بالمستندات ورد المتبقي، أما السلفة فمبلغ تدفعه المنظمة للموظف وتسترده منه",
+        explanation: "نص الملف في صفحة 5 على أن «العهدة مبلغ يسلّم للموظف للإنفاق لحساب المنظمة ويسوّى بالمستندات ورد المتبقي، أما السلفة فمبلغ تدفعه المنظمة للموظف وتسترده منه».",
+        source: "رابعاً: الدليل المحاسبي الموحد (المجموعة الأولى: الأصول المتداولة) — صفحة 5"
+      },
+      {
+        id: 13,
+        type: "mcq",
+        difficulty: "صعب",
+        section: "رابعاً: الدليل المحاسبي الموحد",
+        question: "وفق الدليل المحاسبي الموحد، كيف يتحدد تصنيف الأصل (أصل ثابت أم مخزون أم عقار استثماري)؟",
+        options: [
+          "بحسب الغرض من اقتنائه؛ فالحاسوب المستخدم في الإدارة أصل ثابت، والمعد للتوزيع مخزون",
+          "بحسب قيمته النقدية؛ فما زاد عن عشرة آلاف أصل ثابت وما قل عنها مخزون",
+          "بحسب طريقة شرائه نقداً أم بالأجل",
+          "بحسب عمر الموظف المسؤول عنه"
+        ],
+        correctAnswer: "بحسب الغرض من اقتنائه؛ فالحاسوب المستخدم في الإدارة أصل ثابت، والمعد للتوزيع مخزون",
+        explanation: "ذكر الملف في صفحة 6: «ويتحدد تصنيف الأصل بحسب الغرض من اقتنائه، فالحاسوب المستخدم في الإدارة أصل ثابت، والمعد للتوزيع مخزون. والمبنى المستخدم مقراً للمنظمة يختلف عن المبنى المحتفظ به للاستثمار».",
+        source: "رابعاً: الدليل المحاسبي الموحد (المجموعة الأولى: الأصول غير المتداولة) — صفحة 6"
+      },
+      {
+        id: 14,
+        type: "mcq",
+        difficulty: "صعب",
+        section: "رابعاً: الدليل المحاسبي الموحد",
+        question: "في المجموعة الثانية من دليل الحسابات، أين ترد «مجمعات الاستهلاك والاستنفاد» وما طبيعتها؟",
+        options: [
+          "ترد ضمن المجموعة الثانية (الالتزامات وصافي الأصول) وهي حسابات تخفض القيمة الدفترية للأصول ولا تمثل ديوناً مستحقة للغير",
+          "ترد ضمن الأصول المتداولة وتمثل مبالغ نقدية محتجزة لشراء أصول جديدة",
+          "ترد ضمن الإيرادات المقيدة وتمثل ديوناً مستحقة على الموردين",
+          "ترد ضمن المصروفات العمومية وتمثل التزامات قصيرة الأجل"
+        ],
+        correctAnswer: "ترد ضمن المجموعة الثانية (الالتزامات وصافي الأصول) وهي حسابات تخفض القيمة الدفترية للأصول ولا تمثل ديوناً مستحقة للغير",
+        explanation: "ورد في صفحة 6: «وترد مجمعات الاستهلاك والاستنفاد ضمن هذه المجموعة في ترتيب الدليل، وهي حسابات تخفض القيمة الدفترية للأصول، ولا تمثل ديوناً مستحقة للغير».",
+        source: "رابعاً: الدليل المحاسبي الموحد (المجموعة الثانية: الالتزامات غير المتداولة) — صفحة 6"
+      },
+      {
+        id: 15,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "رابعاً: الدليل المحاسبي الموحد",
+        question: "ماذا يحدث عند «التحويلات وإعادة التصنيف» بين فئات صافي الأصول؟",
+        options: [
+          "نقل مبالغ بين فئات صافي الأصول عند انتهاء قيد أو تغير التصنيف، دون إنشاء مورد جديد أو تغيير إجمالي صافي الأصول",
+          "زيادة إجمالي صافي الأصول بمقدار المبلغ المحول وإثبات إيراد جديد",
+          "تسجيل مصروف استبعاد في قائمة الأنشطة يخفض إجمالي صافي الأصول",
+          "تحويل المبلغ من الالتزامات المتداولة إلى الأصول الثابتة"
+        ],
+        correctAnswer: "نقل مبالغ بين فئات صافي الأصول عند انتهاء قيد أو تغير التصنيف، دون إنشاء مورد جديد أو تغيير إجمالي صافي الأصول",
+        explanation: "نص الملف في صفحة 7 (وفي صفحة 8 ضمن المصروفات): «نقل مبالغ بين فئات صافي الأصول عند انتهاء قيد أو تغير التصنيف، دون إنشاء مورد جديد أو تغيير إجمالي صافي الأصول».",
+        source: "رابعاً: الدليل المحاسبي الموحد (المجموعة الثالثة والرابعة) — صفحتا 7 و 8"
+      },
+
+      // --- القسم الخامس: الموازنة والميزانية ---
+      {
+        id: 16,
+        type: "mcq",
+        difficulty: "سهل",
+        section: "خامساً: الموازنة والميزانية",
+        question: "ما الفرق بين «الموازنة التقديرية» و«الميزانية»؟",
+        options: [
+          "الموازنة التقديرية خطة مالية لفترة مقبلة تبين الموارد المتوقعة وأوجه استخدامها، أما الميزانية (قائمة المركز المالي) فبيان محاسبي يوضح الأصول والالتزامات وصافي الأصول في تاريخ محدد",
+          "الموازنة التقديرية توضح الأصول الفعلية في تاريخ محدد، أما الميزانية فهي خطة مستقبلية",
+          "الميزانية تقتصر على توقيت المقبوضات والمدفوعات النقدية فقط",
+          "لا فرق بينهما فكلاهما يعد في بداية السنة المالية لنفس الغرض"
+        ],
+        correctAnswer: "الموازنة التقديرية خطة مالية لفترة مقبلة تبين الموارد المتوقعة وأوجه استخدامها، أما الميزانية (قائمة المركز المالي) فبيان محاسبي يوضح الأصول والالتزامات وصافي الأصول في تاريخ محدد",
+        explanation: "عرّف الملف الموازنة التقديرية بأنها خطة مالية لفترة مقبلة، والميزانية (قائمة المركز المالي) بأنها بيان محاسبي يوضح الأصول والالتزامات وصافي الأصول في تاريخ محدد.",
+        source: "خامساً: الموازنة والميزانية في المنظمات غير الربحية (1. مفهوم الموازنة والميزانية) — صفحة 8"
+      },
+      {
+        id: 17,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "خامساً: الموازنة والميزانية",
+        question: "ما الوظيفة الأساسية لـ «الموازنة النقدية»؟",
+        options: [
+          "توضيح توقيت المقبوضات والمدفوعات، وكشف العجز النقدي المؤقت الذي قد ينشأ رغم كفاية الموارد السنوية",
+          "تحديد صافي الأصول المقيدة وغير المقيدة في نهاية العام",
+          "حساب نسبة الاستهلاك السنوي للأصول الثابتة",
+          "قياس كفاءة إدارة البرامج مقارنة بعدد المستفيدين"
+        ],
+        correctAnswer: "توضيح توقيت المقبوضات والمدفوعات، وكشف العجز النقدي المؤقت الذي قد ينشأ رغم كفاية الموارد السنوية",
+        explanation: "ورد في صفحة 9: «أما الموازنة النقدية فتوضح توقيت المقبوضات والمدفوعات، وتكشف العجز النقدي المؤقت الذي قد ينشأ رغم كفاية الموارد السنوية».",
+        source: "خامساً: الموازنة والميزانية في المنظمات غير الربحية (2. إعداد الموازنة واعتمادها) — صفحة 9"
+      },
+
+      // --- القسم السادس: دورة المصروفات ---
+      {
+        id: 18,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "سادساً: دورة المصروفات",
+        question: "ما الترتيب الصحيح لبداية مراحل دورة المصروفات في القطاع غير الربحي؟",
+        options: [
+          "تحديد الحاجة وغرض الإنفاق، ثم مراجعة الموازنة والتحقق من التمويل والصلاحيات، ثم الارتباط والتعاقد",
+          "الارتباط والتعاقد أولاً، ثم تحديد الحاجة، ثم مراجعة الموازنة",
+          "استلام السلع، ثم الارتباط والتعاقد، ثم مراجعة الموازنة",
+          "إثبات المصروف، ثم فحص المستندات، ثم تحديد الحاجة"
+        ],
+        correctAnswer: "تحديد الحاجة وغرض الإنفاق، ثم مراجعة الموازنة والتحقق من التمويل والصلاحيات، ثم الارتباط والتعاقد",
+        explanation: "تبدأ مراحل دورة المصروفات السبع بـ: (1) تحديد الحاجة وغرض الإنفاق وتكلفته والبرنامج المستفيد، (2) مراجعة الموازنة والتحقق من التمويل والصلاحيات، (3) الارتباط والتعاقد وتحديد السعر والكمية والمواصفات.",
+        source: "سادساً: دورة المصروفات في القطاع غير الربحي (1. مراحل دورة المصروفات) — صفحة 9"
+      },
+      {
+        id: 19,
+        type: "mcq",
+        difficulty: "صعب",
+        section: "سادساً: دورة المصروفات",
+        question: "ما الفرق بين «الارتباط» و«الاستحقاق» في دورة المصروفات؟",
+        options: [
+          "الارتباط حجز جزء من الموازنة لمواجهة تعاقد أو طلب معتمد، بينما الاستحقاق نشوء مبلغ واجب الأداء لتحقق سببه، وقد يسبق الارتباطُ الاستحقاقَ دون أن ينشأ عنه مصروف فوري",
+          "الاستحقاق حجز جزء من الموازنة قبل التعاقد، بينما الارتباط هو الدفع النقدي الفوري",
+          "ينشأ عن الارتباط مصروف فوري في قائمة الأنشطة قبل استلام الخدمة",
+          "لا فرق بينهما فكلاهما يثبت في نفس اللحظة عند توقيع العقد"
+        ],
+        correctAnswer: "الارتباط حجز جزء من الموازنة لمواجهة تعاقد أو طلب معتمد، بينما الاستحقاق نشوء مبلغ واجب الأداء لتحقق سببه، وقد يسبق الارتباطُ الاستحقاقَ دون أن ينشأ عنه مصروف فوري",
+        explanation: "نص الملف: «الارتباط حجز جزء من الموازنة لمواجهة تعاقد أو طلب معتمد، والاستحقاق نشوء مبلغ واجب الأداء لتحقق سببه. وقد يسبق الارتباط الاستحقاق دون أن ينشأ عنه مصروف فوري».",
+        source: "سادساً: دورة المصروفات في القطاع غير الربحي (1. مراحل دورة المصروفات) — صفحة 9"
+      },
+
+      // --- القسم السابع: موارد المنظمة غير الربحية ---
+      {
+        id: 20,
+        type: "mcq",
+        difficulty: "صعب",
+        section: "سابعاً: موارد المنظمة غير الربحية",
+        question: "ما الفرق الدقيق بين «القيد» و«الشرط» في موارد المنظمة غير الربحية؟",
+        options: [
+          "يحدد القيد أين يُستخدم المورد أو متى، بينما يؤثر الشرط في استحقاقه وقد يترتب على تخلفه وجوب رد المبلغ",
+          "يؤثر القيد في استحقاق المورد ورده، بينما يحدد الشرط مكان الاستخدام فقط",
+          "القيد يفرضه مجلس الإدارة على الموارد العامة، والشرط يفرضه المراجع الخارجي",
+          "كلاهما يمنع الاعتراف بالمورد نهائياً حتى نهاية عمر المنظمة"
+        ],
+        correctAnswer: "يحدد القيد أين يُستخدم المورد أو متى، بينما يؤثر الشرط في استحقاقه وقد يترتب على تخلفه وجوب رد المبلغ",
+        explanation: "ورد نصاً في صفحة 10: «ويحدد القيد أين يستخدم المورد أو متى، بينما يؤثر الشرط في استحقاقه، وقد يترتب على تخلفه وجوب رد المبلغ».",
+        source: "سابعاً: موارد المنظمة غير الربحية (2. قيود الموارد وشروطها) — صفحة 10"
+      },
+
+      // --- القسم الثامن: الدورة المستندية والسجلات ---
+      {
+        id: 21,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "ثامناً: الدورة المستندية والسجلات",
+        question: "ما الذي يثبته توازن «ميزان المراجعة»، وما الأخطاء التي قد تبقى رغم توازنه؟",
+        options: [
+          "يثبت صحة التوازن الحسابي، وقد تبقى أخطاء كتسجيل عملية في حساب غير مناسب أو إغفالها بالكامل",
+          "يثبت خلو الدفاتر من جميع الأخطاء المحاسبية والمالية بنسبة 100%",
+          "يثبت مطابقة رصيد البنك مع كشف الحساب المصرفي تلقائياً",
+          "يكشف عمليات الغش المتعمد وتزوير المستندات المؤيدة"
+        ],
+        correctAnswer: "يثبت صحة التوازن الحسابي، وقد تبقى أخطاء كتسجيل عملية في حساب غير مناسب أو إغفالها بالكامل",
+        explanation: "نص الملف: «ويثبت توازن ميزان المراجعة صحة التوازن الحسابي، وقد تبقى أخطاء كتسجيل عملية في حساب غير مناسب أو إغفالها بالكامل».",
+        source: "ثامناً: الدورة المستندية والسجلات (3. السجلات المحاسبية) — صفحة 11"
+      },
+
+      // --- القسم التاسع: التقارير المالية والتحليل المالي ---
+      {
+        id: 22,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "تاسعاً: التقارير والتحليل المالي",
+        question: "شراء أجهزة نقداً كيف يظهر أثره عبر القوائم المالية؟",
+        options: [
+          "يخفض النقد ويزيد الأجهزة في المركز المالي، ويظهر تدفقاً استثمارياً خارجاً في التدفقات النقدية، ثم يظهر استهلاكها ضمن مصروفات الأنشطة",
+          "يظهر تدفقاً تمويلياً خارجاً ويخفض صافي الأصول فوراً بكامل قيمة الأجهزة",
+          "يظهر تدفقاً تشغيلياً داخلاً ولا يؤثر في قائمة المركز المالي",
+          "يزيد النقد والأجهزة معاً في قائمة الأنشطة"
+        ],
+        correctAnswer: "يخفض النقد ويزيد الأجهزة في المركز المالي، ويظهر تدفقاً استثمارياً خارجاً في التدفقات النقدية، ثم يظهر استهلاكها ضمن مصروفات الأنشطة",
+        explanation: "في البند (2. العلاقة بين القوائم المالية): «فشراء أجهزة نقداً يخفض النقد ويزيد الأجهزة في المركز المالي، ويظهر تدفقاً استثمارياً خارجاً، ثم يظهر استهلاكها ضمن مصروفات الأنشطة».",
+        source: "تاسعاً: التقارير المالية في القطاع غير الربحي (2. العلاقة بين القوائم المالية) — صفحة 12"
+      },
+      {
+        id: 23,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "تاسعاً: التقارير والتحليل المالي",
+        question: "ما أسلوب التحليل المالي الذي يقوم على «بيان نسبة البند إلى إجمالي ذي صلة في الفترة نفسها»؟",
+        options: [
+          "التحليل الرأسي",
+          "التحليل الأفقي",
+          "تحليل الاتجاهات",
+          "المقارنة بالموازنة"
+        ],
+        correctAnswer: "التحليل الرأسي",
+        explanation: "التحليل الأفقي مقارنة البند نفسه بين فترتين أو أكثر، والتحليل الرأسي بيان نسبة البند إلى إجمالي ذي صلة في الفترة نفسها، وتحليل الاتجاهات تتبع تغير الأرقام عبر عدة فترات.",
+        source: "تاسعاً: التقارير المالية (4. القراءة والتحليل المالي) — صفحة 13"
+      },
+      {
+        id: 24,
+        type: "mcq",
+        difficulty: "صعب",
+        section: "تاسعاً: التقارير والتحليل المالي",
+        question: "ما الذي يُستبعد عند احتساب المدفوعات التشغيلية من المصروفات المحاسبية لحساب «عدد أشهر التغطية النقدية للتشغيل»؟",
+        options: [
+          "الاستهلاك وغيره من المصروفات غير النقدية",
+          "رواتب العاملين في البرامج التشغيلية",
+          "تكاليف الإيجارات المدفوعة نقداً خلال الشهر",
+          "مصروفات جمع التبرعات النقدية"
+        ],
+        correctAnswer: "الاستهلاك وغيره من المصروفات غير النقدية",
+        explanation: "ورد في صفحة 14: «ويستبعد الاستهلاك وغيره من المصروفات غير النقدية عند احتساب المدفوعات التشغيلية من المصروفات المحاسبية، وتوضح أسباب أي استبعادات عند تعديل المؤشرات».",
+        source: "تاسعاً: التقارير المالية (5. أهم مؤشرات التحليل المالي) — صفحة 14"
+      },
+
+      // --- القسم العاشر: المراجعة في المنظمات غير الربحية ---
+      {
+        id: 25,
+        type: "mcq",
+        difficulty: "سهل",
+        section: "عاشراً: المراجعة في المنظمات غير الربحية",
+        question: "ما المدة الدنيا التي يجب على المراجع الخارجي حفظ مستندات العمل ونسخ التقارير والقوائم المالية خلالها من تاريخ إصدار تقريره؟",
+        options: [
+          "عشر سنوات على الأقل",
+          "خمس سنوات على الأقل",
+          "أربعة أشهر من نهاية السنة المالية",
+          "ثلاث سنوات من تاريخ التعيين"
+        ],
+        correctAnswer: "عشر سنوات على الأقل",
+        explanation: "نص الملف في صفحة 16 على التزام المراجع الخارجي بـ «حفظ مستندات العمل ونسخ التقارير والقوائم المالية عشر سنوات على الأقل من تاريخ إصدار تقريره».",
+        source: "عاشراً: المراجعة في المنظمات غير الربحية (ب. المراجع الخارجي) — صفحة 16"
+      },
+      {
+        id: 26,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "عاشراً: المراجعة في المنظمات غير الربحية",
+        question: "متى يجب تشكيل «لجنة المراجعة» في الجمعية الأهلية؟",
+        options: [
+          "في الجمعية التي يبلغ إجمالي إيراداتها المقدرة ثمانية ملايين ريال فأكثر سنوياً",
+          "في جميع الجمعيات والمؤسسات الأهلية مهما بلغت إيراداتها",
+          "في الجمعية التي يبلغ إجمالي مصروفاتها مليون ريال فأكثر سنوياً",
+          "فقط عندما يصدر المراجع الخارجي رأياً معارضاً"
+        ],
+        correctAnswer: "في الجمعية التي يبلغ إجمالي إيراداتها المقدرة ثمانية ملايين ريال فأكثر سنوياً",
+        explanation: "ورد في صفحة 16: «لجنة المراجعة لجنة منبثقة عن مجلس الإدارة، ويجب تشكيلها في الجمعية التي يبلغ إجمالي إيراداتها المقدرة ثمانية ملايين ريال فأكثر سنوياً».",
+        source: "عاشراً: المراجعة في المنظمات غير الربحية (ج. تعيين المراجعين وارتباطهم) — صفحة 16"
+      },
+      {
+        id: 27,
+        type: "mcq",
+        difficulty: "صعب",
+        section: "عاشراً: المراجعة في المنظمات غير الربحية",
+        question: "ما الفرق بين «الرأي المعارض» و«الامتناع عن إبداء الرأي» في تقرير المراجع الخارجي؟",
+        options: [
+          "الرأي المعارض يقوم على ثبوت التحريف الجوهري المنتشر بأدلة مراجعة كافية ومناسبة، بينما الامتناع عن إبداء الرأي يقوم في الحالة المعتادة على تعذر الحصول على الأدلة اللازمة لتكوين الرأي مع احتمال أن تكون الآثار جوهرية ومنتشرة",
+          "الرأي المعارض يصدر عند عدم انتشار التحريف الجوهري، بينما الامتناع يصدر عند ثبوت التحريف غير المنتشر",
+          "الرأي المعارض يخص المراجع الداخلي، بينما الامتناع يخص لجنة المراجعة",
+          "كلاهما يصدر فقط عندما تكون القوائم المالية خالية من التحريف الجوهري"
+        ],
+        correctAnswer: "الرأي المعارض يقوم على ثبوت التحريف الجوهري المنتشر بأدلة مراجعة كافية ومناسبة، بينما الامتناع عن إبداء الرأي يقوم في الحالة المعتادة على تعذر الحصول على الأدلة اللازمة لتكوين الرأي مع احتمال أن تكون الآثار جوهرية ومنتشرة",
+        explanation: "نص الملف في صفحة 18: «والفرق بين الرأي المعارض والامتناع عن إبداء الرأي أن الأول يقوم على ثبوت التحريف الجوهري المنتشر، والثاني يقوم في الحالة المعتادة على تعذر الحصول على الأدلة اللازمة لتكوين الرأي».",
+        source: "عاشراً: المراجعة في المنظمات غير الربحية (و. أنواع رأي المراجع الخارجي) — صفحة 18"
+      },
+
+      // --- 10 أسئلة صح / خطأ مع التبرير ---
+      {
+        id: 28,
+        type: "tf",
+        difficulty: "سهل",
+        section: "أولاً: البيئة المحاسبية",
+        question: "قد يتوافر الاعتماد المالي لدى الجهة دون النقد، كما قد يتوافر النقد دون جواز استخدامه في غرض معين.",
+        options: ["صح", "خطأ"],
+        correctAnswer: "صح",
+        explanation: "صحيح؛ ورد نصاً في صفحة 1: «وقد يتوافر الاعتماد دون النقد، ويتوافر النقد دون جواز استخدامه في غرض معين. ولذلك تراعى عند تقدير القدرة على الإنفاق المبالغ المعتمدة والارتباطات والالتزامات القائمة والنقد المتاح للسداد».",
+        source: "أولاً: البيئة المحاسبية (2. الاعتماد المالي والنقد والإيراد) — صفحة 1"
+      },
+      {
+        id: 29,
+        type: "tf",
+        difficulty: "سهل",
+        section: "ثانياً: الدورة المالية والمبادئ",
+        question: "يشترط لحدوث العملية المالية القابلة للتسجيل أن يتم قبض النقد أو دفعه فعلياً.",
+        options: ["صح", "خطأ"],
+        correctAnswer: "خطأ",
+        explanation: "خطأ؛ عرّف الملف العملية المالية بأنها واقعة يترتب عليها أثر مالي قابل للقياس والتسجيل، كتلقي تبرع أو شراء جهاز أو استحقاق راتب، «ولا يشترط لحدوثها قبض أو دفع».",
+        source: "ثانياً: الدورة المالية والمبادئ (1. العملية المالية والدورة المالية) — صفحة 2"
+      },
+      {
+        id: 30,
+        type: "tf",
+        difficulty: "متوسط",
+        section: "ثانياً: الدورة المالية والمبادئ",
+        question: "راتب شهر ديسمبر يخص شهر ديسمبر وفق أساس الاستحقاق حتى لو تم دفعه في شهر يناير.",
+        options: ["صح", "خطأ"],
+        correctAnswer: "صح",
+        explanation: "صحيح؛ نص الملف في صفحة 3 على أن «راتب ديسمبر يخص ديسمبر وفق أساس الاستحقاق ولو دفع في يناير، والإيجار المدفوع مقدماً يوزع على فترات الانتفاع».",
+        source: "ثانياً: الدورة المالية والمبادئ (3. أساس الاستحقاق والأساس النقدي) — صفحة 3"
+      },
+      {
+        id: 31,
+        type: "tf",
+        difficulty: "متوسط",
+        section: "رابعاً: الدليل المحاسبي الموحد",
+        question: "يبقى المخزون أصلاً حتى استخدامه أو توزيعه، فإذا وُزّعت مواد على المستفيدين أصبحت تكلفتها مصروفاً للبرنامج.",
+        options: ["صح", "خطأ"],
+        correctAnswer: "صح",
+        explanation: "صحيح؛ ورد هذا النص حرفياً في صفحة 5 ضمن شرح الأصول المتداولة (المخزون).",
+        source: "رابعاً: الدليل المحاسبي الموحد (المجموعة الأولى: الأصول المتداولة) — صفحة 5"
+      },
+      {
+        id: 32,
+        type: "tf",
+        difficulty: "متوسط",
+        section: "رابعاً: الدليل المحاسبي الموحد",
+        question: "الضرائب القابلة للاسترداد تعد تكلفة على المنظمة وتصنف ضمن مصروفات الضرائب في المجموعة الرابعة.",
+        options: ["صح", "خطأ"],
+        correctAnswer: "خطأ",
+        explanation: "خطأ؛ الضرائب التي تتحملها المنظمة هي التي تعد تكلفة عليها، «أما القابلة للاسترداد فحق لها، والمستقطعة من مستحقات الغير لتوريدها للجهة المختصة فالتزام عليها».",
+        source: "رابعاً: الدليل المحاسبي الموحد (المجموعة الرابعة: 9. مصروفات الضرائب) — صفحة 8"
+      },
+      {
+        id: 33,
+        type: "tf",
+        difficulty: "متوسط",
+        section: "سابعاً: موارد المنظمة غير الربحية",
+        question: "تخصيص مجلس الإدارة جزءاً من الموارد العامة لمشروع معين يعادل تماماً القيد المفروض من المانح على المورد.",
+        options: ["صح", "خطأ"],
+        correctAnswer: "خطأ",
+        explanation: "خطأ؛ نص الملف في صفحة 10 على أنه «يختلف تخصيص المجلس جزءاً من الموارد العامة لمشروع عن القيد المفروض من المانح».",
+        source: "سابعاً: موارد المنظمة غير الربحية (2. قيود الموارد وشروطها) — صفحة 10"
+      },
+      {
+        id: 34,
+        type: "tf",
+        difficulty: "متوسط",
+        section: "تاسعاً: التقارير والتحليل المالي",
+        question: "يكفي ارتفاع نسبة مصروفات البرامج أو انخفاض متوسط تكلفة المستفيد وحده للحكم على كفاءة المنظمة.",
+        options: ["صح", "خطأ"],
+        correctAnswer: "خطأ",
+        explanation: "خطأ؛ نص الملف في صفحة 14 على أن المقارنة تتطلب سلامة تصنيف التكاليف واتساق الفترة والنطاق ومراعاة جودة الخدمة ونتائجها، «فلا يكفي ارتفاع نسبة مصروفات البرامج أو انخفاض تكلفة المستفيد للحكم على الكفاءة».",
+        source: "تاسعاً: التقارير المالية (5. مؤشرات توزيع المصروفات وتكلفة الخدمات) — صفحة 14"
+      },
+      {
+        id: 35,
+        type: "tf",
+        difficulty: "سهل",
+        section: "عاشراً: المراجعة في المنظمات غير الربحية",
+        question: "صدور رأي غير معدل من المراجع الخارجي يعني ضمان خلو المنظمة من جميع الأخطاء والمخالفات والحكم على كفاءة أعمالها وفاعلية برامجها.",
+        options: ["صح", "خطأ"],
+        correctAnswer: "خطأ",
+        explanation: "خطأ؛ نص الملف في صفحة 13 على أنه «لا يعني صدور رأي غير معدل ضمان خلو المنظمة من جميع الأخطاء والمخالفات أو الحكم على كفاءة أعمالها وفاعلية برامجها».",
+        source: "تاسعاً: التقارير المالية (3. تقرير المراجع الخارجي) — صفحة 13"
+      },
+      {
+        id: 36,
+        type: "tf",
+        difficulty: "صعب",
+        section: "عاشراً: المراجعة في المنظمات غير الربحية",
+        question: "للتحقق من حدوث المصروف يبدأ الفحص من القيد إلى المستندات المؤيدة، وللتحقق من اكتمال التبرعات يبدأ من كشوف التحصيل إلى السجلات.",
+        options: ["صح", "خطأ"],
+        correctAnswer: "صح",
+        explanation: "صحيح؛ ورد نصاً في صفحة 17: «وللتحقق من حدوث المصروف يبدأ الفحص من القيد إلى المستندات المؤيدة، وللتحقق من اكتمال التبرعات يبدأ من كشوف التحصيل إلى السجلات».",
+        source: "عاشراً: المراجعة في المنظمات غير الربحية (هـ. إجراءات المراجعة وأدلتها) — صفحة 17"
+      },
+      {
+        id: 37,
+        type: "tf",
+        difficulty: "صعب",
+        section: "عاشراً: المراجعة في المنظمات غير الربحية",
+        question: "تُقفل ملاحظة المراجعة الداخلية بمجرد استلام إفادة الإدارة بالتصحيح دون الحاجة إلى التحقق من تنفيذ المعالجة.",
+        options: ["صح", "خطأ"],
+        correctAnswer: "خطأ",
+        explanation: "خطأ؛ نص الملف في صفحة 19 على أنه «لا تقفل الملاحظة بمجرد إفادة الإدارة، حتى يتحقق من تنفيذ المعالجة وكفايتها».",
+        source: "عاشراً: المراجعة في المنظمات غير الربحية (د. تقرير المراجعة الداخلية وإقفال الملاحظات) — صفحة 19"
+      },
+
+      // --- 5 مسائل حسابية مبنية على الأمثلة والقوانين في الملف ---
+      {
+        id: 38,
+        type: "calc",
+        difficulty: "متوسط",
+        section: "ثانياً: الدورة المالية والمبادئ",
+        question: "تلقت جمعية تبرعاً مستحقاً قدره 100,000 ريال، ثم اقترضت 20,000 ريال، واشترت أجهزة بمبلغ 40,000 ريال، ودفعت أجوراً بمبلغ 10,000 ريال. كم يبلغ إجمالي الأصول وإجمالي صافي الأصول قبل احتساب الاستهلاك؟",
+        options: [
+          "إجمالي الأصول 110,000 ريال (نقد 70,000 + أجهزة 40,000)، وصافي الأصول 90,000 ريال",
+          "إجمالي الأصول 120,000 ريال (نقد 80,000 + أجهزة 40,000)، وصافي الأصول 100,000 ريال",
+          "إجمالي الأصول 90,000 ريال، وصافي الأصول 70,000 ريال",
+          "إجمالي الأصول 110,000 ريال، وصافي الأصول 110,000 ريال"
+        ],
+        correctAnswer: "إجمالي الأصول 110,000 ريال (نقد 70,000 + أجهزة 40,000)، وصافي الأصول 90,000 ريال",
+        explanation: "هذا هو المثال الرقمي المباشر في صفحة 2: النقد المتبقي = 100,000 + 20,000 - 40,000 - 10,000 = 70,000 ريال، والأجهزة 40,000 ريال (إجمالي الأصول 110,000)، والالتزامات 20,000 ريال، وبذلك يبلغ صافي الأصول (110,000 - 20,000) = 90,000 ريال قبل الاستهلاك.",
+        source: "ثانياً: الدورة المالية والمبادئ (2. عناصر العملية المالية والمعادلة المحاسبية) — صفحة 2"
+      },
+      {
+        id: 39,
+        type: "calc",
+        difficulty: "سهل",
+        section: "ثانياً: الدورة المالية والمبادئ",
+        question: "جهاز تكلفته 30,000 ريال وعمره الإنتاجي خمس سنوات وقيمته المتبقية صفر. كم يبلغ استهلاكه السنوي بطريقة القسط الثابت؟",
+        options: [
+          "6,000 ريال",
+          "5,000 ريال",
+          "7,500 ريال",
+          "3,000 ريال"
+        ],
+        correctAnswer: "6,000 ريال",
+        explanation: "بتطبيق تعريف الاستهلاك والمثال الوارد في صفحة 3: القيمة القابلة للاستهلاك (30,000 - 0) ÷ العمر الإنتاجي (5 سنوات) = 6,000 ريال سنوياً.",
+        source: "ثانياً: الدورة المالية والمبادئ (4. الاعتراف والقياس والعرض والإفصاح) — صفحة 3"
+      },
+      {
+        id: 40,
+        type: "calc",
+        difficulty: "سهل",
+        section: "رابعاً: الدليل المحاسبي الموحد",
+        question: "إذا تم بيع أصل بمبلغ 25,000 ريال وكانت قيمته الدفترية 20,000 ريال، فما الأثر المحاسبي لهذه العملية؟",
+        options: [
+          "تحقيق مكسب قدره 5,000 ريال",
+          "تحقيق خسارة قدرها 5,000 ريال",
+          "تحقيق إيراد تشغيلي قدره 25,000 ريال",
+          "تحويل مبلغ 5,000 ريال بين فئات صافي الأصول"
+        ],
+        correctAnswer: "تحقيق مكسب قدره 5,000 ريال",
+        explanation: "المثال الرقمي الوارد في صفحة 7 ضمن بند المكاسب: بيع أصل بـ 25,000 ريال وقيمته الدفترية 20,000 ريال يحقق مكسباً قدره 5,000 ريال.",
+        source: "رابعاً: الدليل المحاسبي الموحد (المجموعة الثالثة: د. المكاسب) — صفحة 7"
+      },
+      {
+        id: 41,
+        type: "calc",
+        difficulty: "متوسط",
+        section: "خامساً: الموازنة والميزانية",
+        question: "بلغت التكلفة المقدرة لأحد البرامج في الموازنة 100,000 ريال، وبلغت التكلفة الفعلية 110,000 ريال. ما نسبة الانحراف؟",
+        options: [
+          "انحراف بالزيادة قدره 10%",
+          "انحراف بالنقص قدره 10%",
+          "انحراف بالزيادة قدره 9.09%",
+          "انحراف بالزيادة قدره 11%"
+        ],
+        correctAnswer: "انحراف بالزيادة قدره 10%",
+        explanation: "قانون الملف: نسبة الانحراف = (الفعلي - المقدر) ÷ المقدر × 100 = (110,000 - 100,000) ÷ 100,000 × 100 = 10% بالزيادة (مثال صفحة 9).",
+        source: "خامساً: الموازنة والميزانية (3. متابعة التنفيذ والانحرافات) — صفحة 9"
+      },
+      {
+        id: 42,
+        type: "calc",
+        difficulty: "متوسط",
+        section: "سادساً: دورة المصروفات",
+        question: "موظف راتبه 10,000 ريال، خصص 60% من وقته لأحد البرامج و40% للإدارة، كيف يُوزع راتبه في التصنيف الوظيفي للمصروفات؟",
+        options: [
+          "يُحمّل البرنامج 6,000 ريال وتُحمّل الإدارة 4,000 ريال",
+          "يُحمّل البرنامج 4,000 ريال وتُحمّل الإدارة 6,000 ريال",
+          "يُحمّل البرنامج كامل المبلغ 10,000 ريال باعتباره النشاط الرئيس",
+          "يُوزع بالتساوي 5,000 ريال للبرنامج و5,000 ريال للإدارة"
+        ],
+        correctAnswer: "يُحمّل البرنامج 6,000 ريال وتُحمّل الإدارة 4,000 ريال",
+        explanation: "المثال الرقمي في صفحة 9: توزيع التكاليف المشتركة على أساس وقت العمل: 10,000 × 60% = 6,000 ريال للبرنامج، و10,000 × 40% = 4,000 ريال للإدارة.",
+        source: "سادساً: دورة المصروفات في القطاع غير الربحي (2. تصنيف المصروفات) — صفحة 9"
+      },
+
+      // --- أسئلة إضافية لتغطية كل فقرات وبنود الملف حرفياً (من ص 1 إلى ص 19) ---
+      {
+        id: 43,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "أولاً: البيئة المحاسبية",
+        question: "ما المقصود بـ «البيئة المحاسبية» في القطاعين الحكومي وغير الربحي؟",
+        options: [
+          "مجموعة العوامل النظامية والاقتصادية والإدارية المؤثرة في إدارة أموال الجهة ومعالجة عملياتها وإعداد تقاريرها",
+          "النظام الإلكتروني المستخدم في تسجيل القيود اليومية وإصدار ميزان المراجعة",
+          "مجموعة المعايير الدولية الخاصة بإعداد القوائم المالية للشركات التجارية",
+          "الهيكل التنظيمي لإدارة البرامج والمشروعات داخل المنظمة فقط"
+        ],
+        correctAnswer: "مجموعة العوامل النظامية والاقتصادية والإدارية المؤثرة في إدارة أموال الجهة ومعالجة عملياتها وإعداد تقاريرها",
+        explanation: "عرّف الملف البيئة المحاسبية بأنها مجموعة العوامل النظامية والاقتصادية والإدارية المؤثرة في إدارة أموال الجهة ومعالجة عملياتها وإعداد تقاريرها، وتشمل أهدافها ومصادر تمويلها والقيود على مواردها وصلاحيات المسؤولين فيها والجهات المشرفة عليها.",
+        source: "أولاً: البيئة المحاسبية (1. مفهوم البيئة المحاسبية وخصائص القطاعين) — صفحة 1"
+      },
+      {
+        id: 44,
+        type: "mcq",
+        difficulty: "سهل",
+        section: "أولاً: البيئة المحاسبية",
+        question: "ما الفرق بين «المساءلة» و«الشفافية»؟",
+        options: [
+          "المساءلة التزام المسؤول بتفسير قراراته وتصرفاته ونتائج أعماله وتحمل تبعاتها، والشفافية إتاحة معلومات واضحة وموثوقة وملائمة في الوقت المناسب",
+          "الشفافية التزام المسؤول بتحمل تبعات قراراته، والمساءلة إتاحة معلومات مالية للمتبرعين فقط",
+          "المساءلة تقتصر على المراجع الخارجي، والشفافية تقتصر على الإدارة التنفيذية",
+          "لا فرق بينهما فكلاهما يعني نشر الميزانية العمومية في الصحف"
+        ],
+        correctAnswer: "المساءلة التزام المسؤول بتفسير قراراته وتصرفاته ونتائج أعماله وتحمل تبعاتها، والشفافية إتاحة معلومات واضحة وموثوقة وملائمة في الوقت المناسب",
+        explanation: "ورد التعريفان نصاً في البند (3. المساءلة والشفافية والمسؤوليات المالية) في صفحة 1.",
+        source: "أولاً: البيئة المحاسبية (3. المساءلة والشفافية والمسؤوليات المالية) — صفحة 1"
+      },
+      {
+        id: 45,
+        type: "mcq",
+        difficulty: "سهل",
+        section: "ثانياً: الدورة المالية والمبادئ",
+        question: "ما المقصود بـ «الأساس النقدي» في إثبات العمليات؟",
+        options: [
+          "إثبات العمليات عند قبض النقد أو دفعه",
+          "إثبات آثار العمليات في الفترة التي تتحقق فيها شروط الاعتراف بصرف النظر عن توقيت القبض والدفع",
+          "إثبات الإيرادات عند التعاقد والمصروفات عند نهاية السنة المالية",
+          "إثبات الأصول الثابتة فقط دون الالتزامات"
+        ],
+        correctAnswer: "إثبات العمليات عند قبض النقد أو دفعه",
+        explanation: "عرّف الملف في صفحة 2 الأساس النقدي بأنه إثبات العمليات عند قبض النقد أو دفعه، مقابل أساس الاستحقاق الذي يثبت آثار العمليات عند تحقق شروط الاعتراف.",
+        source: "ثانياً: الدورة المالية والمبادئ (3. أساس الاستحقاق والأساس النقدي) — صفحة 2"
+      },
+      {
+        id: 46,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "ثانياً: الدورة المالية والمبادئ",
+        question: "ما المبدأ المحاسبي الذي يعني «توخي الحذر عند التقدير في ظروف عدم التأكد، دون مبالغة أو تحيز»؟",
+        options: [
+          "الحيطة",
+          "الاتساق",
+          "الأهمية النسبية",
+          "استقلال الوحدة المحاسبية"
+        ],
+        correctAnswer: "الحيطة",
+        explanation: "نص الملف في صفحة 3 على المبادئ الستة: استقلال الوحدة المحاسبية، الاستمرارية، الفترة المحاسبية، الأهمية النسبية، الاتساق، والحيطة (توخي الحذر عند التقدير في ظروف عدم التأكد، دون مبالغة أو تحيز).",
+        source: "ثانياً: الدورة المالية والمبادئ (5. المبادئ المحاسبية الأساسية) — صفحة 3"
+      },
+      {
+        id: 47,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "ثالثاً: العلاقة بالجهات الحكومية",
+        question: "ما الفرق بين «الإعانة» و«الإسناد» في علاقة المنظمات غير الربحية بالجهات الحكومية؟",
+        options: [
+          "الإعانة دعم مالي للمنظمة أو لبعض احتياجاتها وفق شروط الجهة الداعمة، أما الإسناد فتكليف المنظمة بتنفيذ خدمة أو مهمة وفق ترتيب يحدد نطاقها وتمويلها ومسؤولياتها",
+          "الإسناد دعم مالي دون مقابل، أما الإعانة فتعني الرقابة والمتابعة الفنية فقط",
+          "الإعانة لا تخضع لأي شروط، أما الإسناد فيعني تحول المنظمة إلى جهة حكومية",
+          "كلاهما اتفاق على بيع سلع تجارية بعوض"
+        ],
+        correctAnswer: "الإعانة دعم مالي للمنظمة أو لبعض احتياجاتها وفق شروط الجهة الداعمة، أما الإسناد فتكليف المنظمة بتنفيذ خدمة أو مهمة وفق ترتيب يحدد نطاقها وتمويلها ومسؤولياتها",
+        explanation: "ورد التعريفان نصاً في صفحة 4 ضمن صور العلاقة الخمس بين المنظمة والجهات الحكومية.",
+        source: "ثالثاً: علاقة المنظمات غير الربحية بالجهات الحكومية — صفحة 4"
+      },
+      {
+        id: 48,
+        type: "mcq",
+        difficulty: "سهل",
+        section: "رابعاً: الدليل المحاسبي الموحد",
+        question: "ما المجموعات الأربع الرئيسة التي يضمها الدليل المحاسبي الموحد؟",
+        options: [
+          "الأصول، والالتزامات وصافي الأصول، والإيرادات والتبرعات والدعم والمنح، والمصروفات والخسائر",
+          "النقدية، والمخزون، والمبيعات، والمشتريات",
+          "الأصول الثابتة، والقروض، والتبرعات، والزكوات",
+          "قائمة المركز المالي، وقائمة الأنشطة، والتدفقات النقدية، والإيضاحات"
+        ],
+        correctAnswer: "الأصول، والالتزامات وصافي الأصول، والإيرادات والتبرعات والدعم والمنح، والمصروفات والخسائر",
+        explanation: "ورد نصاً في صفحة 4: يضم الدليل أربع مجموعات رئيسة: (1) الأصول، (2) الالتزامات وصافي الأصول، (3) الإيرادات والتبرعات والدعم والمنح، (4) المصروفات والخسائر.",
+        source: "رابعاً: الدليل المحاسبي الموحد (2. شجرة الحسابات ومستوياتها) — صفحة 4"
+      },
+      {
+        id: 49,
+        type: "mcq",
+        difficulty: "صعب",
+        section: "رابعاً: الدليل المحاسبي الموحد",
+        question: "كيف تختلف «الدفعة المقدمة للمورد» عن «المصروف المقدم»؟",
+        options: [
+          "الدفعة المقدمة للمورد تُدفع انتظاراً لتوريد سلعة أو تنفيذ خدمة، أما المصروف المقدم فيتعلق بمنفعة تخص فترة مقبلة",
+          "المصروف المقدم يدفع انتظاراً لتوريد سلعة، أما الدفعة المقدمة فتخص الإيجار فقط",
+          "الدفعة المقدمة للمورد تصنف ضمن الالتزامات المتداولة، والمصروف المقدم ضمن الإيرادات",
+          "لا فرق بينهما فكلاهما يعد مصروفاً فور الدفع"
+        ],
+        correctAnswer: "الدفعة المقدمة للمورد تُدفع انتظاراً لتوريد سلعة أو تنفيذ خدمة، أما المصروف المقدم فيتعلق بمنفعة تخص فترة مقبلة",
+        explanation: "نص الملف في صفحة 5: «وتختلف الدفعة المقدمة للمورد عن المصروف المقدم، فالأولى تدفع انتظاراً لتوريد سلعة أو تنفيذ خدمة، والثاني يتعلق بمنفعة تخص فترة مقبلة».",
+        source: "رابعاً: الدليل المحاسبي الموحد (المجموعة الأولى: الأصول المتداولة) — صفحة 5"
+      },
+      {
+        id: 50,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "رابعاً: الدليل المحاسبي الموحد",
+        question: "ما المقصود بـ «الأعمال الرأسمالية تحت الإنشاء» ضمن الأصول غير المتداولة؟",
+        options: [
+          "تكاليف إنشاء الأصول وتجهيزها قبل جاهزيتها للاستخدام، وتنقل عند اكتمالها إلى حساب الأصل المناسب",
+          "الأراضي والمباني المحتفظ بها لتحقيق عائد إيجاري أو زيادة في قيمتها",
+          "الحيوانات والنباتات الحية التي تدخل ضمن أصول المنظمة",
+          "البرامج والتراخيص التي تستوفي شروط الاعتراف"
+        ],
+        correctAnswer: "تكاليف إنشاء الأصول وتجهيزها قبل جاهزيتها للاستخدام، وتنقل عند اكتمالها إلى حساب الأصل المناسب",
+        explanation: "ورد التعريف نصاً في صفحة 5 ضمن بند الأصول غير المتداولة.",
+        source: "رابعاً: الدليل المحاسبي الموحد (المجموعة الأولى: ب. الأصول غير المتداولة) — صفحة 5"
+      },
+      {
+        id: 51,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "رابعاً: الدليل المحاسبي الموحد",
+        question: "كيف يُفرّق في الدليل المحاسبي الموحد بين «أصل الوقف» و«غلته»؟",
+        options: [
+          "المبنى الموقوف أصل، والإيجار الناتج عنه غلة تصرف وفق شرط الواقف",
+          "المبنى الموقوف غلة، والإيجار الناتج عنه أصل وقف لا يجوز صرفه",
+          "كلاهما يُدمج مع الأصول غير المقيدة للمنظمة وتصرف بحرية",
+          "يُصنف أصل الوقف ضمن الالتزامات المتداولة وغلته ضمن المخصصات"
+        ],
+        correctAnswer: "المبنى الموقوف أصل، والإيجار الناتج عنه غلة تصرف وفق شرط الواقف",
+        explanation: "نص الملف في صفحة 6: «ويختلف أصل الوقف عن غلته، فالمبنى الموقوف أصل، والإيجار الناتج عنه غلة تصرف وفق شرط الواقف».",
+        source: "رابعاً: الدليل المحاسبي الموحد (المجموعة الأولى: ج. أصول الأوقاف) — صفحة 6"
+      },
+      {
+        id: 52,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "رابعاً: الدليل المحاسبي الموحد",
+        question: "ما المقصود بـ «المخصصات» ضمن الالتزامات؟",
+        options: [
+          "التزامات يحيط عدم التأكد بمقدارها أو توقيت تسويتها، وتثبت عند استيفاء شروطها، وتصنف بحسب موعد التسوية المتوقع",
+          "مبالغ مقبوضة قبل استيفاء شروط الاعتراف بالإيراد",
+          "حسابات تخفض القيمة الدفترية للأصول وتمثل ديوناً مستحقة للغير",
+          "أموال يخصصها مجلس الإدارة من الموارد العامة لمشروع معين"
+        ],
+        correctAnswer: "التزامات يحيط عدم التأكد بمقدارها أو توقيت تسويتها، وتثبت عند استيفاء شروطها، وتصنف بحسب موعد التسوية المتوقع",
+        explanation: "ورد تعريف المخصصات نصاً في صفحة 6 ضمن الالتزامات غير المتداولة.",
+        source: "رابعاً: الدليل المحاسبي الموحد (المجموعة الثانية: ب. الالتزامات غير المتداولة) — صفحة 6"
+      },
+      {
+        id: 53,
+        type: "mcq",
+        difficulty: "سهل",
+        section: "رابعاً: الدليل المحاسبي الموحد",
+        question: "إلى كم فئة ينقسم «صافي الأصول» في المنظمات غير الربحية؟",
+        options: [
+          "ثلاث فئات: صافي الأصول غير المقيدة، وصافي الأصول المقيدة، وصافي أصول الأوقاف",
+          "فئتان فقط: صافي الأصول المتداولة، وصافي الأصول غير المتداولة",
+          "أربع فئات: الأصول، الالتزامات، الإيرادات، المصروفات",
+          "فئة واحدة تشمل جميع موارد المنظمة دون تمييز"
+        ],
+        correctAnswer: "ثلاث فئات: صافي الأصول غير المقيدة، وصافي الأصول المقيدة، وصافي أصول الأوقاف",
+        explanation: "نص الملف في صفحة 7: ينقسم صافي الأصول إلى ثلاث فئات: صافي الأصول غير المقيدة، وصافي الأصول المقيدة، وصافي أصول الأوقاف.",
+        source: "رابعاً: الدليل المحاسبي الموحد (المجموعة الثانية: ج. صافي الأصول) — صفحة 7"
+      },
+      {
+        id: 54,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "رابعاً: الدليل المحاسبي الموحد",
+        question: "ما المقصود بـ «التبرع بتخفيض التزام» ضمن التبرعات والإيرادات غير المقيدة؟",
+        options: [
+          "تنازل صاحب الحق عن مستحقاته بقصد التبرع",
+          "سداد المنظمة لقرض طويل الأجل قبل موعد استحقاقه",
+          "تحويل مبلغ من صافي الأصول المقيدة إلى غير المقيدة",
+          "تقديم خدمة للمتبرع بمقابل مادي مكافئ"
+        ],
+        correctAnswer: "تنازل صاحب الحق عن مستحقاته بقصد التبرع",
+        explanation: "ورد نصاً في صفحة 7 ضمن التبرعات والإيرادات غير المقيدة: «ومنها التبرع بتخفيض التزام، وهو تنازل صاحب الحق عن مستحقاته بقصد التبرع».",
+        source: "رابعاً: الدليل المحاسبي الموحد (المجموعة الثالثة: ب. التبرعات والإيرادات غير المقيدة) — صفحة 7"
+      },
+      {
+        id: 55,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "خامساً: الموازنة والميزانية",
+        question: "بماذا يبدأ إعداد الموازنة التقديرية في المنظمات غير الربحية، وعلى ماذا تستند تقديراتها؟",
+        options: [
+          "يبدأ بتحديد الأهداف والأنشطة والمخرجات وتقدير تكاليفها ومصادر تمويلها ومواعيد تحصيلها، وتستند التقديرات إلى بيانات واقعية كعدد المستفيدين وساعات العمل وأسعار المواد والخدمات",
+          "يبدأ بإقفال الحسابات الختامية للعام الماضي، وتستند التقديرات إلى توقعات شخصية دون بيانات",
+          "يبدأ بصرف العهد والسلف للموظفين، وتستند التقديرات إلى كشوف البنك فقط",
+          "يبدأ باعتماد تقرير المراجع الخارجي ثم توزيع الفائض"
+        ],
+        correctAnswer: "يبدأ بتحديد الأهداف والأنشطة والمخرجات وتقدير تكاليفها ومصادر تمويلها ومواعيد تحصيلها، وتستند التقديرات إلى بيانات واقعية كعدد المستفيدين وساعات العمل وأسعار المواد والخدمات",
+        explanation: "ورد ذلك نصاً في البند (2. إعداد الموازنة واعتمادها) في صفحة 8.",
+        source: "خامساً: الموازنة والميزانية (2. إعداد الموازنة واعتمادها) — صفحة 8"
+      },
+      {
+        id: 56,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "سادساً: دورة المصروفات",
+        question: "كيف يُضبط الإنفاق في دورة المصروفات من حيث الرقابة والفصل بين المسؤوليات؟",
+        options: [
+          "بفصل مسؤوليات الطلب والاعتماد والاستلام والتسجيل والدفع، ومطابقة العقد أو أمر الشراء مع مستند الاستلام والفاتورة",
+          "بإسناد الطلب والاعتماد والاستلام والدفع لموظف واحد لسرعة الإنجاز",
+          "بالاكتفاء بالفاتورة دون الحاجة إلى مستند استلام أو أمر شراء",
+          "بدفع المبالغ نقداً قبل توقيع العقد أو تحديد المواصفات"
+        ],
+        correctAnswer: "بفصل مسؤوليات الطلب والاعتماد والاستلام والتسجيل والدفع، ومطابقة العقد أو أمر الشراء مع مستند الاستلام والفاتورة",
+        explanation: "ورد ذلك نصاً في البند (3. الرقابة والفصل بين المسؤوليات) في صفحة 10.",
+        source: "سادساً: دورة المصروفات في القطاع غير الربحي (3. الرقابة والفصل بين المسؤوليات) — صفحة 10"
+      },
+      {
+        id: 57,
+        type: "tf",
+        difficulty: "متوسط",
+        section: "سابعاً: موارد المنظمة غير الربحية",
+        question: "يكفي مجرد توقع التبرع لإثباته محاسبياً كمورد في دفاتر المنظمة، كما أن المبلغ المقبوض مقابل خدمة مستقبلية يثبت فوراً كإيراد غير مقيد.",
+        options: ["صح", "خطأ"],
+        correctAnswer: "خطأ",
+        explanation: "خطأ؛ نص الملف في صفحة 10 على أنه «يتوقف الاعتراف بالمورد على حقيقته واستيفاء شروط إثباته، فمجرد توقع التبرع لا يكفي لإثباته، والمبلغ المقبوض مقابل خدمة مستقبلية قد يمثل التزاماً».",
+        source: "سابعاً: موارد المنظمة غير الربحية (3. الاعتراف بالموارد وتتبعها) — صفحة 10"
+      },
+      {
+        id: 58,
+        type: "calc",
+        difficulty: "سهل",
+        section: "ثامناً: الدورة المستندية والسجلات",
+        question: "تسلم موظف عهدة قدرها 5,000 ريال، وأنفق 4,000 ريال بمستندات صحيحة، وأعاد 1,000 ريال. كيف تُعالج هذه العهدة محاسبياً؟",
+        options: [
+          "تُثبت المصروفات بمبلغ 4,000 ريال وتُقفل العهدة بالكامل",
+          "تُثبت المصروفات بمبلغ 5,000 ريال وتُرحّل 1,000 ريال كسلفة",
+          "تبقى العهدة مفتوحة بمبلغ 1,000 ريال في الأصول الثابتة",
+          "تُثبت المصروفات بمبلغ 1,000 ريال فقط"
+        ],
+        correctAnswer: "تُثبت المصروفات بمبلغ 4,000 ريال وتُقفل العهدة بالكامل",
+        explanation: "المثال الرقمي المباشر في صفحة 11: «فإذا تسلم الموظف عهدة بخمسة آلاف ريال، وأنفق أربعة آلاف بمستندات صحيحة وأعاد ألفاً، أثبتت المصروفات بأربعة آلاف وأقفلت العهدة».",
+        source: "ثامناً: الدورة المستندية والسجلات (2. مستندات القبض والصرف والعهد والسلف) — صفحة 11"
+      },
+      {
+        id: 59,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "ثامناً: الدورة المستندية والسجلات",
+        question: "ما المقصود بـ «التسوية البنكية»؟",
+        options: [
+          "مقارنة رصيد البنك في الدفاتر برصيده في كشف الحساب، وتفسير الفروق الناتجة عن الرسوم والعمليات المعلقة والأخطاء، وإجراء القيود اللازمة",
+          "حفظ مستندات الصرف والقبض في أرشيف ورقي دون ربطها بالقيود",
+          "تجميع أرصدة الحسابات في نهاية السنة للتحقق من تساوي المدين والدائن",
+          "تسجيل العمليات زمنياً في دفتر اليومية العام"
+        ],
+        correctAnswer: "مقارنة رصيد البنك في الدفاتر برصيده في كشف الحساب، وتفسير الفروق الناتجة عن الرسوم والعمليات المعلقة والأخطاء، وإجراء القيود اللازمة",
+        explanation: "ورد تعريف التسوية البنكية نصاً في البند (4. التسوية البنكية وحفظ الوثائق) في صفحة 11.",
+        source: "ثامناً: الدورة المستندية والسجلات (4. التسوية البنكية وحفظ الوثائق) — صفحة 11"
+      },
+      {
+        id: 60,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "تاسعاً: التقارير والتحليل المالي",
+        question: "في قائمة التدفقات النقدية، كيف يُصنف اقتناء الأصول طويلة الأجل والاستثمارات غير المصنفة ضمن معادلات النقد والتصرف فيها؟",
+        options: [
+          "تدفقات استثمارية",
+          "تدفقات تشغيلية",
+          "تدفقات تمويلية",
+          "إيضاحات مرفقة غير نقدية"
+        ],
+        correctAnswer: "تدفقات استثمارية",
+        explanation: "تصنف التدفقات النقدية إلى: تشغيلية (الأنشطة الرئيسة)، واستثمارية (اقتناء الأصول طويلة الأجل والاستثمارات غير المصنفة ضمن معادلات النقد والتصرف فيها)، وتمويلية (الحصول على التمويل وسداد أصله كالقروض).",
+        source: "تاسعاً: التقارير المالية (1. د. قائمة التدفقات النقدية) — صفحة 12"
+      },
+      {
+        id: 61,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "تاسعاً: التقارير والتحليل المالي",
+        question: "أي من المعادلات الآتية تمثل «نسبة التغطية النقدية للالتزامات المتداولة» وفق مؤشرات السيولة؟",
+        options: [
+          "النقد وما في حكمه المتاح للسداد ÷ الالتزامات المتداولة × 100",
+          "الأصول المتداولة ÷ الالتزامات المتداولة",
+          "النقد وما في حكمه المتاح للتشغيل ÷ متوسط المدفوعات التشغيلية الشهرية",
+          "مصروفات البرامج ÷ إجمالي المصروفات × 100"
+        ],
+        correctAnswer: "النقد وما في حكمه المتاح للسداد ÷ الالتزامات المتداولة × 100",
+        explanation: "وردت المعادلة نصاً في صفحة 13 ضمن (أ. مؤشرات السيولة)، بينما (الأصول المتداولة ÷ الالتزامات المتداولة) هي نسبة التداول.",
+        source: "تاسعاً: التقارير المالية (5. أ. مؤشرات السيولة) — صفحة 13"
+      },
+      {
+        id: 62,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "تاسعاً: التقارير والتحليل المالي",
+        question: "في التقرير المالي الإداري، ماذا يستدعي «انخفاض النقد مع تحقق فائض»، وماذا يستدعي «الاعتماد على ممول واحد»؟",
+        options: [
+          "الأول يستدعي دراسة التحصيل والمدفوعات وشراء الأصول، والثاني يستدعي بحث تنويع التمويل",
+          "الأول يستدعي زيادة الرواتب الإدارية، والثاني يستدعي إيقاف جميع البرامج",
+          "كلاهما يستدعي تغيير المراجع الخارجي فوراً",
+          "الأول يعني وجود غش مالي، والثاني يعني عجزاً في الموازنة النقدية"
+        ],
+        correctAnswer: "الأول يستدعي دراسة التحصيل والمدفوعات وشراء الأصول، والثاني يستدعي بحث تنويع التمويل",
+        explanation: "ورد نصاً في صفحة 14: «فانخفاض النقد مع تحقق فائض يستدعي دراسة التحصيل والمدفوعات وشراء الأصول، وارتفاع تكلفة المستفيد يستدعي دراسة الخدمة وتكاليفها، والاعتماد على ممول واحد يستدعي بحث تنويع التمويل».",
+        source: "تاسعاً: التقارير المالية (6. التقرير المالي الإداري) — صفحة 14"
+      },
+      {
+        id: 63,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "عاشراً: المراجعة في المنظمات غير الربحية",
+        question: "على من تقع المسؤولية الأساسية عن منع الغش واكتشافه في المنظمة غير الربحية؟",
+        options: [
+          "على الإدارة والمكلفين بالحوكمة (كالمجلس)",
+          "على المراجع الخارجي وحده دون الإدارة",
+          "على المركز الوطني لتنمية القطاع غير الربحي",
+          "على الموردين والداعمين الخارجيين"
+        ],
+        correctAnswer: "على الإدارة والمكلفين بالحوكمة (كالمجلس)",
+        explanation: "نص الملف في صفحة 16: «وتتولى الإدارة إعداد القوائم وتنظيم السجلات والرقابة الداخلية، وتقع المسؤولية الأساسية عن منع الغش واكتشافه عليها وعلى المكلفين بالحوكمة، وهم المسؤولون عن الإشراف والمساءلة، كالمجلس».",
+        source: "عاشراً: المراجعة في المنظمات غير الربحية (ب. المراجع الخارجي) — صفحة 16"
+      },
+      {
+        id: 64,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "عاشراً: المراجعة في المنظمات غير الربحية",
+        question: "خلال كم شهر من نهاية السنة المالية يُزوّد المركز الوطني لتنمية القطاع غير الربحي بالحساب الختامي والتقارير المالية المدققة بعد إقرارها؟",
+        options: [
+          "خلال أربعة أشهر من نهاية السنة المالية",
+          "خلال شهر واحد من نهاية السنة المالية",
+          "خلال اثني عشر شهراً من نهاية السنة المالية",
+          "خلال عشر سنوات من تاريخ إصدار التقرير"
+        ],
+        correctAnswer: "خلال أربعة أشهر من نهاية السنة المالية",
+        explanation: "ورد نصاً في صفحة 16: «ويزود مجلس الإدارة أو الأمناء المركز الوطني لتنمية القطاع غير الربحي بالحساب الختامي والتقارير المالية المدققة بعد إقرارها، خلال أربعة أشهر من نهاية السنة المالية».",
+        source: "عاشراً: المراجعة في المنظمات غير الربحية (ج. تعيين المراجعين وارتباطهم) — صفحة 16"
+      },
+      {
+        id: 65,
+        type: "mcq",
+        difficulty: "صعب",
+        section: "عاشراً: المراجعة في المنظمات غير الربحية",
+        question: "ما شروط صرف التبرعات في غير غرضها، وكيف يكون التوقيع على الصرف من الحسابات البنكية المعتمدة؟",
+        options: [
+          "لا يجوز صرف التبرعات في غير غرضها إلا بموافقة الجهة المرخِّصة مع مراعاة شرط المتبرع وتقديم المسوغات والمستندات المؤيدة، ويكون الصرف بتوقيع مشترك من اثنين على الأقل من أصحاب الصلاحية أحدهما المسؤول المالي",
+          "يجوز صرف التبرعات في أي غرض بقرار من المدير التنفيذي منفرداً وبتوقيعه وحده",
+          "يجوز تغيير غرض التبرع تلقائياً دون موافقة الجهة المرخصة، ويكفي توقيع أمين الصندوق",
+          "يُشترط توقيع المراجع الخارجي على كل شيك صرف بنكي"
+        ],
+        correctAnswer: "لا يجوز صرف التبرعات في غير غرضها إلا بموافقة الجهة المرخِّصة مع مراعاة شرط المتبرع وتقديم المسوغات والمستندات المؤيدة، ويكون الصرف بتوقيع مشترك من اثنين على الأقل من أصحاب الصلاحية أحدهما المسؤول المالي",
+        explanation: "ورد الحكم كاملاً في أسفل صفحة 17 وأعلى صفحة 18.",
+        source: "عاشراً: المراجعة في المنظمات غير الربحية (د. حكم تغيير غرض التبرع) — صفحتا 17 و 18"
+      },
+      {
+        id: 66,
+        type: "mcq",
+        difficulty: "متوسط",
+        section: "عاشراً: المراجعة في المنظمات غير الربحية",
+        question: "ما طبيعة «تقرير الإجراءات المتفق عليها»؟",
+        options: [
+          "يصف الإجراءات التي اتفق المحاسب القانوني والطرف المكلف على تنفيذها والنتائج المتحققة منها، ويستخلص المستخدمون أحكامهم دون أن يقدم الممارس رأي مراجعة أو استنتاج تأكيد",
+          "يقدم المراجع الخارجي فيه رأياً غير معدل بأن القوائم خالية من التحريف الجوهري",
+          "يصدره المراجع الداخلي لإقفال ملاحظات الإدارة بعد التحقق من المعالجة",
+          "يصدر عند امتناع المراجع عن إبداء الرأي بسبب تعذر الحصول على الأدلة"
+        ],
+        correctAnswer: "يصف الإجراءات التي اتفق المحاسب القانوني والطرف المكلف على تنفيذها والنتائج المتحققة منها، ويستخلص المستخدمون أحكامهم دون أن يقدم الممارس رأي مراجعة أو استنتاج تأكيد",
+        explanation: "ورد التعريف نصاً في نهاية صفحة 19 ضمن البند (هـ. تقرير الإجراءات المتفق عليها).",
+        source: "عاشراً: المراجعة في المنظمات غير الربحية (هـ. تقرير الإجراءات المتفق عليها) — صفحة 19"
+      }
+    ];
+
+    // =========================================================================
+    // حالة التطبيق والمتغيرات
+    // =========================================================================
+    const TOTAL_SECONDS = 90 * 60;
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let sessionQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let flaggedIds = new Set();
+    let isSubmitted = false;
+    let currentFilter = "all";
+
+    // عناصر DOM
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerText = document.getElementById("timerText");
+    const timerAlertBanner = document.getElementById("timerAlertBanner");
+    const examView = document.getElementById("examView");
+    const resultsView = document.getElementById("resultsView");
+    const progressText = document.getElementById("progressText");
+    const answeredCountText = document.getElementById("answeredCountText");
+    const progressFill = document.getElementById("progressFill");
+    const questionBadges = document.getElementById("questionBadges");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const flagBtn = document.getElementById("flagBtn");
+    const finishBtn = document.getElementById("finishBtn");
+    const sidebarFinishBtn = document.getElementById("sidebarFinishBtn");
+    const navGrid = document.getElementById("navGrid");
+    const retakeBtn = document.getElementById("retakeBtn");
+    const summaryGrid = document.getElementById("summaryGrid");
+    const resultSubtext = document.getElementById("resultSubtext");
+    const sectionAnalysisContainer = document.getElementById("sectionAnalysisContainer");
+    const reviewList = document.getElementById("reviewList");
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      localStorage.setItem("exam_theme", theme);
+      themeToggleBtn.textContent = theme === "dark" ? "☀️ الوضع النهاري" : "🌙 الوضع الليلي";
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem("exam_theme");
+      if (saved === "dark" || saved === "light") {
+        applyTheme(saved);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        applyTheme("dark");
+      } else {
+        applyTheme("light");
+      }
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      const current = htmlEl.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      remainingSeconds = TOTAL_SECONDS;
+      timerAlertBanner.className = "alert-banner";
+      timerAlertBanner.textContent = "";
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (isSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        remainingSeconds--;
+        updateTimerUI();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      timerText.textContent = formatTime(Math.max(0, remainingSeconds));
+      timerDisplay.classList.remove("warning", "critical");
+
+      if (remainingSeconds <= 300) {
+        timerDisplay.classList.add("critical");
+        timerAlertBanner.className = "alert-banner show critical";
+        timerAlertBanner.textContent = "تنبيه عاجل: تبقى أقل من 5 دقائق على انتهاء وقت الاختبار!";
+      } else if (remainingSeconds <= 600) {
+        timerDisplay.classList.add("warning");
+        timerAlertBanner.className = "alert-banner show warning";
+        timerAlertBanner.textContent = "تنبيه: تبقى أقل من 10 دقائق على انتهاء وقت الاختبار.";
+      }
+    }
+
+    function getStartPage(source) {
+      const m = String(source || "").match(/(?:صفحة|صفحتا)\s*(\d+)/);
+      return m ? parseInt(m[1], 10) : 999;
+    }
+
+    function prepareSession() {
+      sessionQuestions = [...QUESTION_BANK]
+        .sort((a, b) => getStartPage(a.source) - getStartPage(b.source) || a.id - b.id)
+        .map((q) => {
+          const shuffledOptions = q.type === "tf" ? [...q.options] : shuffleArray(q.options);
+          return { ...q, shuffledOptions };
+        });
+      currentIndex = 0;
+      userAnswers = {};
+      flaggedIds = new Set();
+      isSubmitted = false;
+      currentFilter = "all";
+
+      examView.classList.remove("hidden");
+      resultsView.classList.add("hidden");
+      renderNavGrid();
+      renderQuestion();
+      startTimer();
+    }
+
+    function getTypeLabel(type) {
+      if (type === "mcq") return "اختيار من متعدد";
+      if (type === "tf") return "صح / خطأ";
+      return "مسألة حسابية";
+    }
+
+    function getDiffClass(diff) {
+      if (diff === "سهل") return "badge-diff-easy";
+      if (diff === "متوسط") return "badge-diff-medium";
+      return "badge-diff-hard";
+    }
+
+    function renderQuestion() {
+      const q = sessionQuestions[currentIndex];
+      const total = sessionQuestions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+
+      progressText.textContent = `السؤال ${currentIndex + 1} من ${total}`;
+      answeredCountText.textContent = `تمت الإجابة عن ${answeredCount} من ${total} سؤالاً`;
+      progressFill.style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+      questionBadges.innerHTML = `
+        <span class="badge badge-type">${getTypeLabel(q.type)}</span>
+        <span class="badge ${getDiffClass(q.difficulty)}">المستوى: ${q.difficulty}</span>
+        <span class="badge badge-section">${q.section}</span>
+      `;
+
+      questionText.textContent = `${currentIndex + 1}. ${q.question}`;
+
+      optionsContainer.innerHTML = "";
+      q.shuffledOptions.forEach((opt, idx) => {
+        const inputId = `q_${q.id}_opt_${idx}`;
+        const label = document.createElement("label");
+        label.className = "option-label";
+        label.setAttribute("for", inputId);
+
+        const isChecked = userAnswers[q.id] === opt;
+        if (isChecked) label.classList.add("selected");
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `question_${q.id}`;
+        radio.id = inputId;
+        radio.value = opt;
+        radio.checked = isChecked;
+
+        radio.addEventListener("change", () => {
+          userAnswers[q.id] = opt;
+          renderQuestion();
+          renderNavGrid();
+        });
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = opt;
+
+        label.appendChild(radio);
+        label.appendChild(textSpan);
+        optionsContainer.appendChild(label);
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === total - 1;
+
+      const isFlagged = flaggedIds.has(q.id);
+      flagBtn.classList.toggle("active", isFlagged);
+      flagBtn.textContent = isFlagged ? "🚩 مُعلّم للمراجعة (إلغاء)" : "🚩 تعليم للمراجعة";
+
+      renderNavGrid();
+    }
+
+    function renderNavGrid() {
+      navGrid.innerHTML = "";
+      sessionQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-btn";
+        btn.textContent = idx + 1;
+        btn.setAttribute("aria-label", `الانتقال إلى السؤال ${idx + 1}`);
+
+        if (userAnswers[q.id] !== undefined) btn.classList.add("answered");
+        if (flaggedIds.has(q.id)) btn.classList.add("flagged");
+        if (idx === currentIndex) btn.classList.add("current");
+
+        btn.addEventListener("click", () => {
+          currentIndex = idx;
+          renderQuestion();
+        });
+
+        navGrid.appendChild(btn);
+      });
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < sessionQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    flagBtn.addEventListener("click", () => {
+      const q = sessionQuestions[currentIndex];
+      if (flaggedIds.has(q.id)) {
+        flaggedIds.delete(q.id);
+      } else {
+        flaggedIds.add(q.id);
+      }
+      renderQuestion();
+    });
+
+    function getGrade(percentage) {
+      if (percentage >= 90) return "ممتاز";
+      if (percentage >= 80) return "جيد جداً";
+      if (percentage >= 70) return "جيد";
+      if (percentage >= 60) return "مقبول";
+      return "راسب";
+    }
+
+    function handleFinishClick() {
+      const unanswered = sessionQuestions.length - Object.keys(userAnswers).length;
+      const msg = unanswered > 0
+        ? `لديك ${unanswered} سؤالاً لم تتم الإجابة عنه بعد. هل تريد إنهاء الاختبار وتسليم الإجابات؟`
+        : "هل أنت متأكد من إنهاء الاختبار وعرض النتيجة؟";
+      if (window.confirm(msg)) {
+        submitExam(false);
+      }
+    }
+
+    finishBtn.addEventListener("click", handleFinishClick);
+    sidebarFinishBtn.addEventListener("click", handleFinishClick);
+
+    function submitExam(autoSubmitted) {
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      timerAlertBanner.className = "alert-banner";
+
+      examView.classList.add("hidden");
+      resultsView.classList.remove("hidden");
+
+      const total = sessionQuestions.length;
+      let correctCount = 0;
+      const sectionStats = {};
+
+      sessionQuestions.forEach((q) => {
+        if (!sectionStats[q.section]) {
+          sectionStats[q.section] = { total: 0, correct: 0 };
+        }
+        sectionStats[q.section].total++;
+        if (userAnswers[q.id] === q.correctAnswer) {
+          correctCount++;
+          sectionStats[q.section].correct++;
+        }
+      });
+
+      const percentage = Math.round((correctCount / total) * 100);
+      const grade = getGrade(percentage);
+      const spentSeconds = TOTAL_SECONDS - Math.max(0, remainingSeconds);
+      const spentMin = Math.floor(spentSeconds / 60);
+      const spentSec = spentSeconds % 60;
+
+      resultSubtext.textContent = autoSubmitted
+        ? "انتهى الوقت المحدد (90 دقيقة) وتم تسليم الاختبار تلقائياً."
+        : `تم تسليم الاختبار في ${spentMin} دقيقة و ${spentSec} ثانية.`;
+
+      summaryGrid.innerHTML = `
+        <div class="stat-box">
+          <div class="stat-value">${correctCount} / ${total}</div>
+          <div class="stat-label">الدرجة النهائية</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">${percentage}%</div>
+          <div class="stat-label">النسبة المئوية</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">${grade}</div>
+          <div class="stat-label">التقدير</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">${total - correctCount}</div>
+          <div class="stat-label">إجابات خاطئة / متروكة</div>
+        </div>
+      `;
+
+      sectionAnalysisContainer.innerHTML = "";
+      Object.entries(sectionStats).forEach(([sec, stat]) => {
+        const pct = Math.round((stat.correct / stat.total) * 100);
+        const row = document.createElement("div");
+        row.className = "section-row";
+        row.innerHTML = `
+          <div class="section-row-head">
+            <span>${sec}</span>
+            <span>${stat.correct} من ${stat.total} (${pct}%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${pct}%; background-color: ${pct >= 60 ? "var(--success)" : "var(--danger)"};"></div>
+          </div>
+        `;
+        sectionAnalysisContainer.appendChild(row);
+      });
+
+      renderReviewList();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList() {
+      reviewList.innerHTML = "";
+      const filtered = sessionQuestions.filter((q) => {
+        const isCorrect = userAnswers[q.id] === q.correctAnswer;
+        if (currentFilter === "incorrect") return !isCorrect;
+        if (currentFilter === "flagged") return flaggedIds.has(q.id);
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        reviewList.innerHTML = `<p style="color: var(--text-muted);">لا توجد أسئلة مطابقة لهذا الفلتر.</p>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const userAns = userAnswers[q.id];
+        const isCorrect = userAns === q.correctAnswer;
+        const originalNum = sessionQuestions.indexOf(q) + 1;
+
+        const item = document.createElement("div");
+        item.className = `review-item ${isCorrect ? "correct" : "incorrect"}`;
+        item.innerHTML = `
+          <div class="question-badges">
+            <span class="badge badge-type">${getTypeLabel(q.type)}</span>
+            <span class="badge ${getDiffClass(q.difficulty)}">${q.difficulty}</span>
+            <span class="badge badge-section">${q.section}</span>
+            <span class="badge" style="background-color: ${isCorrect ? "var(--success-soft)" : "var(--danger-soft)"}; color: ${isCorrect ? "var(--success)" : "var(--danger)"};">
+              ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}
+            </span>
+          </div>
+          <p style="font-weight: 700; margin: 8px 0;">${originalNum}. ${q.question}</p>
+          <p style="margin: 4px 0;"><strong>إجابتك:</strong> ${userAns !== undefined ? userAns : "لم تتم الإجابة"}</p>
+          <p style="margin: 4px 0; color: var(--success);"><strong>الإجابة الصحيحة:</strong> ${q.correctAnswer}</p>
+          <div class="review-explanation">
+            <strong>الشرح والتبرير:</strong> ${q.explanation}
+            <div class="review-source">الموضع في الملف: ${q.source}</div>
+          </div>
+        `;
+        reviewList.appendChild(item);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderReviewList();
+      });
+    });
+
+    retakeBtn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelector('.filter-btn[data-filter="all"]').classList.add("active");
+      prepareSession();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // تشغيل مبدئي
+    initTheme();
+    prepareSession();
+  </script>
+</body>
+</html>
