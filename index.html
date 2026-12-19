@@ -403,6 +403,30 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .instant-feedback {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .instant-feedback.correct {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .instant-feedback.incorrect {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
     }
 
     /* Sidebar Navigator */
@@ -642,6 +666,7 @@
             <div class="nav-group">
               <button id="prevBtn" type="button" class="btn">السابق</button>
               <button id="nextBtn" type="button" class="btn btn-primary">التالي</button>
+              <span id="instantFeedbackBadge" class="instant-feedback hidden" aria-live="polite"></span>
             </div>
             <div class="nav-group">
               <button id="flagBtn" type="button" class="btn btn-flag">🚩 تعليم للمراجعة</button>
@@ -1774,6 +1799,7 @@
     const optionsContainer = document.getElementById("optionsContainer");
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
+    const instantFeedbackBadge = document.getElementById("instantFeedbackBadge");
     const flagBtn = document.getElementById("flagBtn");
     const finishBtn = document.getElementById("finishBtn");
     const sidebarFinishBtn = document.getElementById("sidebarFinishBtn");
@@ -1944,6 +1970,16 @@
 
       prevBtn.disabled = currentIndex === 0;
       nextBtn.disabled = currentIndex === total - 1;
+
+      const userAns = userAnswers[q.id];
+      if (userAns !== undefined) {
+        const isCorrect = userAns === q.correctAnswer;
+        instantFeedbackBadge.className = `instant-feedback ${isCorrect ? "correct" : "incorrect"}`;
+        instantFeedbackBadge.textContent = isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة خاطئة";
+      } else {
+        instantFeedbackBadge.className = "instant-feedback hidden";
+        instantFeedbackBadge.textContent = "";
+      }
 
       const isFlagged = flaggedIds.has(q.id);
       flagBtn.classList.toggle("active", isFlagged);
