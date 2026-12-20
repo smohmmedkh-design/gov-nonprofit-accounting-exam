@@ -676,14 +676,17 @@
         </article>
 
         <aside class="card sidebar-card">
-          <h3 class="sidebar-title">لوحة التنقل بين الأسئلة</h3>
-          <div class="legend">
-            <span class="legend-item"><i class="dot current"></i> الحالي</span>
-            <span class="legend-item"><i class="dot answered"></i> مجاب</span>
-            <span class="legend-item"><i class="dot flagged"></i> للمراجعة</span>
-            <span class="legend-item"><i class="dot unanswered"></i> غير مجاب</span>
+          <h3 class="sidebar-title">التنقل بين الأسئلة</h3>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0;">
+            <button id="sidePrevBtn" type="button" class="btn" aria-label="السؤال السابق" style="font-size: 1.2rem; padding: 10px 16px;">→</button>
+            <div style="text-align: center; flex: 1;">
+              <div id="sideCurrentNum" style="font-size: 1.6rem; font-weight: 800; color: var(--primary); line-height: 1.2;">1</div>
+              <div id="sideTotalText" style="font-size: 0.82rem; color: var(--text-muted);">من 69</div>
+            </div>
+            <button id="sideNextBtn" type="button" class="btn btn-primary" aria-label="السؤال التالي" style="font-size: 1.2rem; padding: 10px 16px;">←</button>
           </div>
-          <div id="navGrid" class="nav-grid"></div>
+          <div id="sideStatusText" style="text-align: center; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;"></div>
+          <div id="navGrid" class="hidden"></div>
           <button id="sidebarFinishBtn" type="button" class="btn btn-danger" style="width: 100%;">
             تسليم وإنهاء الاختبار
           </button>
@@ -2033,25 +2036,24 @@
     }
 
     function renderNavGrid() {
-      navGrid.innerHTML = "";
-      sessionQuestions.forEach((q, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "nav-btn";
-        btn.textContent = idx + 1;
-        btn.setAttribute("aria-label", `الانتقال إلى السؤال ${idx + 1}`);
-
-        if (userAnswers[q.id] !== undefined) btn.classList.add("answered");
-        if (flaggedIds.has(q.id)) btn.classList.add("flagged");
-        if (idx === currentIndex) btn.classList.add("current");
-
-        btn.addEventListener("click", () => {
-          currentIndex = idx;
-          renderQuestion();
-        });
-
-        navGrid.appendChild(btn);
-      });
+      const sidePrevBtn = document.getElementById("sidePrevBtn");
+      const sideNextBtn = document.getElementById("sideNextBtn");
+      const sideCurrentNum = document.getElementById("sideCurrentNum");
+      const sideTotalText = document.getElementById("sideTotalText");
+      const sideStatusText = document.getElementById("sideStatusText");
+      const total = sessionQuestions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      if (sideCurrentNum) sideCurrentNum.textContent = currentIndex + 1;
+      if (sideTotalText) sideTotalText.textContent = `من ${total}`;
+      if (sideStatusText) sideStatusText.textContent = `مجاب: ${answeredCount} | للمراجعة: ${flaggedIds.size}`;
+      if (sidePrevBtn) {
+        sidePrevBtn.disabled = currentIndex === 0;
+        sidePrevBtn.onclick = () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } };
+      }
+      if (sideNextBtn) {
+        sideNextBtn.disabled = currentIndex === total - 1;
+        sideNextBtn.onclick = () => { if (currentIndex < total - 1) { currentIndex++; renderQuestion(); } };
+      }
     }
 
     prevBtn.addEventListener("click", () => {
