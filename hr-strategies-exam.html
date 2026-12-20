@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار اليوم — استراتيجيات الموارد البشرية — المنظمات غير الربحية</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-muted: #f0f3f7;
+      --bg-hover: #e8eef5;
+      --text-main: #18212f;
+      --text-secondary: #4a5568;
+      --text-muted: #6b7280;
+      --border-color: #dbe2ea;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --flag: #7c3aed;
+      --flag-soft: #ede9fe;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0f172a;
+      --bg-card: #1e293b;
+      --bg-muted: #273449;
+      --bg-hover: #334155;
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --flag: #a78bfa;
+      --flag-soft: rgba(167, 139, 250, 0.18);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin-inline: auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid transparent;
+      font-size: 1rem;
+    }
+
+    .timer-badge.warning {
+      background-color: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .timer-badge.critical {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--bg-hover);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-flag.active {
+      background-color: var(--flag-soft);
+      color: var(--flag);
+      border-color: var(--flag);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin-inline: auto;
+      padding: 20px;
+    }
+
+    .alert-banner {
+      display: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      font-weight: 600;
+      border: 1px solid;
+    }
+
+    .alert-banner.show {
+      display: block;
+    }
+
+    .alert-banner.warning {
+      background-color: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .alert-banner.critical {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* Progress Bar */
+    .progress-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--bg-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Exam Layout */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .question-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .badge-type {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-section {
+      background-color: var(--bg-muted);
+      color: var(--text-secondary);
+    }
+
+    .badge-diff-easy {
+      background-color: var(--success-soft);
+      color: var(--success);
+    }
+
+    .badge-diff-medium {
+      background-color: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .badge-diff-hard {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .question-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 0 0 18px;
+      color: var(--text-main);
+    }
+
+    fieldset.options-fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      background-color: var(--bg-card);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-label:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .option-label.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .question-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .instant-feedback {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .instant-feedback.correct {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .instant-feedback.incorrect {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card {
+      position: sticky;
+      top: 86px;
+    }
+
+    .sidebar-title {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid var(--border-color);
+    }
+
+    .dot.answered { background-color: var(--success); border-color: var(--success); }
+    .dot.flagged { background-color: var(--flag); border-color: var(--flag); }
+    .dot.current { background-color: var(--primary); border-color: var(--primary); }
+    .dot.unanswered { background-color: var(--bg-muted); }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .nav-btn {
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-muted);
+      color: var(--text-main);
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.answered {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .nav-btn.flagged {
+      background-color: var(--flag-soft);
+      color: var(--flag);
+      border-color: var(--flag);
+    }
+
+    .nav-btn.current {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 1px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Results Screen */
+    .hidden {
+      display: none !important;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .stat-box {
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .section-analysis {
+      margin: 24px 0;
+    }
+
+    .section-row {
+      margin-bottom: 12px;
+    }
+
+    .section-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      gap: 10px;
+    }
+
+    .review-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0 16px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .review-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+      background-color: var(--bg-card);
+    }
+
+    .review-item.correct {
+      border-inline-start: 5px solid var(--success);
+    }
+
+    .review-item.incorrect {
+      border-inline-start: 5px solid var(--danger);
+    }
+
+    .review-explanation {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: var(--bg-muted);
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .review-source {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">اختبار اليوم — استراتيجيات الموارد البشرية — المنظمات غير الربحية</h1>
+        <p class="brand-sub">اختبار تجريبي نهائي شامل (58 سؤالاً) مرتب تسلسلياً من بداية المقرر حتى نهايته</p>
+      </div>
+      <div class="header-controls">
+        <div id="timerDisplay" class="timer-badge" aria-live="polite" title="الوقت المتبقي">
+          <span>⏱</span>
+          <span id="timerText">90:00</span>
+        </div>
+        <button id="themeToggleBtn" type="button" class="btn" aria-label="تبديل الوضع الليلي والنهاري">
+          🌙 الوضع الليلي
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="timerAlertBanner" class="alert-banner" role="alert"></div>
+
+    <!-- Exam View -->
+    <section id="examView">
+      <div class="progress-card">
+        <div class="progress-meta">
+          <span id="progressText">السؤال 1 من 67</span>
+          <span id="answeredCountText">تمت الإجابة عن 0 من 58 سؤالاً</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="exam-layout">
+        <article class="card" aria-live="polite">
+          <div id="questionBadges" class="question-badges"></div>
+          <h2 id="questionText" class="question-title"></h2>
+
+          <fieldset class="options-fieldset">
+            <legend class="sr-only">خيارات الإجابة</legend>
+            <div id="optionsContainer" class="options-list"></div>
+          </fieldset>
+
+          <div class="question-actions">
+            <div class="nav-group">
+              <button id="prevBtn" type="button" class="btn">السابق</button>
+              <button id="nextBtn" type="button" class="btn btn-primary">التالي</button>
+              <span id="instantFeedbackBadge" class="instant-feedback hidden" aria-live="polite"></span>
+            </div>
+            <div class="nav-group">
+              <button id="flagBtn" type="button" class="btn btn-flag">🚩 تعليم للمراجعة</button>
+              <button id="finishBtn" type="button" class="btn btn-danger">إنهاء الاختبار</button>
+            </div>
+          </div>
+        </article>
+
+        <aside class="card sidebar-card">
+          <h3 class="sidebar-title">التنقل بين الأسئلة</h3>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0;">
+            <button id="sidePrevBtn" type="button" class="btn" aria-label="السؤال السابق" style="font-size: 1.2rem; padding: 10px 16px;">→</button>
+            <div style="text-align: center; flex: 1;">
+              <div id="sideCurrentNum" style="font-size: 1.6rem; font-weight: 800; color: var(--primary); line-height: 1.2;">1</div>
+              <div id="sideTotalText" style="font-size: 0.82rem; color: var(--text-muted);">من 58</div>
+            </div>
+            <button id="sideNextBtn" type="button" class="btn btn-primary" aria-label="السؤال التالي" style="font-size: 1.2rem; padding: 10px 16px;">←</button>
+          </div>
+          <div id="sideStatusText" style="text-align: center; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;"></div>
+          <div id="navGrid" class="hidden"></div>
+          <button id="sidebarFinishBtn" type="button" class="btn btn-danger" style="width: 100%;">
+            تسليم وإنهاء الاختبار
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Results View -->
+    <section id="resultsView" class="card hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2 style="margin: 0;">نتيجة الاختبار التجريبي النهائي</h2>
+          <p id="resultSubtext" style="margin: 4px 0 0; color: var(--text-secondary);"></p>
+        </div>
+        <button id="retakeBtn" type="button" class="btn btn-primary">🔄 إعادة الاختبار</button>
+      </div>
+
+      <div id="summaryGrid" class="summary-grid"></div>
+
+      <div class="section-analysis">
+        <h3>تحليل الأداء حسب القسم</h3>
+        <div id="sectionAnalysisContainer"></div>
+      </div>
+
+      <div class="review-controls">
+        <h3 style="margin: 0;">المراجعة الكاملة للأسئلة والإجابات</h3>
+        <div class="filter-group">
+          <button type="button" class="btn filter-btn active" data-filter="all">الكل</button>
+          <button type="button" class="btn filter-btn" data-filter="incorrect">الخاطئة فقط</button>
+          <button type="button" class="btn filter-btn" data-filter="flagged">المعلّمة للمراجعة</button>
+        </div>
+      </div>
+
+      <div id="reviewList"></div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // بنك الأسئلة الشامل (58 سؤالاً تغطي كل فقرات الملف الـ 19 صفحة تسلسلياً)
+    // =========================================================================
+    const QUESTION_BANK = [
+      {
+            "id": 1,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "1. مقدمة في الموارد البشرية",
+            "question": "ما المقصود بـ «الموارد البشرية» في المنظمات، وكيف يمتد نطاقها في المنظمات غير الربحية؟",
+            "options": [
+                  "مجموع الأفراد العاملين في المنظمة وما يمتلكونه من معارف ومهارات وقدرات وخبرات وقيم واتجاهات ودوافع، وتشمل في المنظمات غير الربحية المتطوعين وغيرهم ممن يسهمون في تحقيق رسالتها مع اختلاف طبيعة العلاقات والمسؤوليات",
+                  "الموظفون الذين تربطهم بالمنظمة عقود عمل مكتوبة بدوام كامل فقط دون المتطوعين",
+                  "الأموال والتجهيزات والأنظمة الإدارية التي تمتلكها المنظمة لتحقيق أهدافها",
+                  "مجلس الإدارة واللجان التطوعية الاستشارية دون الموظفين التنفيذيين"
+            ],
+            "correctAnswer": "مجموع الأفراد العاملين في المنظمة وما يمتلكونه من معارف ومهارات وقدرات وخبرات وقيم واتجاهات ودوافع، وتشمل في المنظمات غير الربحية المتطوعين وغيرهم ممن يسهمون في تحقيق رسالتها مع اختلاف طبيعة العلاقات والمسؤوليات",
+            "explanation": "الموارد البشرية تشير إلى مجموع الأفراد العاملين وما يمتلكونه من معارف ومهارات وقدرات وخبرات وقيم واتجاهات ودوافع، ولا تقتصر على أصحاب عقود العمل بل تشمل المتطوعين في المنظمات غير الربحية.",
+            "source": "مقدمة في الموارد البشرية (أولاً: مفهوم الموارد البشرية) — صفحة 1"
+      },
+      {
+            "id": 2,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "1. مقدمة في الموارد البشرية",
+            "question": "كيف تختلف «الإدارة الاستراتيجية للموارد البشرية» عن «الإدارة التشغيلية»؟",
+            "options": [
+                  "الإدارة الاستراتيجية لا تقتصر على تسيير شؤون العاملين، بل تهتم بتحديد القدرات البشرية التي تحتاج إليها المنظمة مستقبلاً وبناء السياسات والممارسات التي تجعل رأس المال البشري مصدراً لتحقيق أهدافها واستدامة أدائها",
+                  "الإدارة التشغيلية تهتم برسم المستقبل المؤسسي، بينما تقتصر الإدارة الاستراتيجية على تسجيل الحضور والانصراف",
+                  "الإدارة الاستراتيجية تقتصر على صرف الرواتب الشهرية وإعداد الإجازات السنوية",
+                  "لا يوجد فرق بينهما فكلاهما يقتصر على تسيير شؤون الموظفين اليومية"
+            ],
+            "correctAnswer": "الإدارة الاستراتيجية لا تقتصر على تسيير شؤون العاملين، بل تهتم بتحديد القدرات البشرية التي تحتاج إليها المنظمة مستقبلاً وبناء السياسات والممارسات التي تجعل رأس المال البشري مصدراً لتحقيق أهدافها واستدامة أدائها",
+            "explanation": "الإدارة الاستراتيجية تتجاوز تسيير شؤون العاملين إلى تحديد القدرات البشرية المستقبلية وبناء السياسات التي تجعل رأس المال البشري مصدراً لتحقيق الأهداف والاستدامة.",
+            "source": "مقدمة في الموارد البشرية (أولاً: مفهوم الموارد البشرية) — صفحة 1"
+      },
+      {
+            "id": 3,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "1. مقدمة في الموارد البشرية",
+            "question": "من أين تنبع أهمية دراسة الموارد البشرية، وما الجوانب الخمسة التي تساعد عليها؟",
+            "options": [
+                  "تنبع من أن نجاح المنظمات لا يعتمد على توفر الأموال والتجهيزات والأنظمة وحدها بل على قدرة الإنسان على توظيفها؛ وتساعد على: فهم السلوك البشري، وتحسين القرارات الإدارية، وبناء القدرات المؤسسية، ورفع الإنتاجية والجودة، وتحقيق الاستدامة",
+                  "تنبع من كثرة اللوائح الحكومية؛ وتساعد على زيادة الأرباح المالية فقط",
+                  "تنبع من تقليل عدد الموظفين؛ وتساعد على تقليص النفقات التشغيلية فقط",
+                  "تنبع من وجود التقنيات الرقمية؛ وتساعد على الاستغناء عن القيادات البشرية"
+            ],
+            "correctAnswer": "تنبع من أن نجاح المنظمات لا يعتمد على توفر الأموال والتجهيزات والأنظمة وحدها بل على قدرة الإنسان على توظيفها؛ وتساعد على: فهم السلوك البشري، وتحسين القرارات الإدارية، وبناء القدرات المؤسسية، ورفع الإنتاجية والجودة، وتحقيق الاستدامة",
+            "explanation": "نجاح المنظمات يعتمد على قدرة الإنسان على توظيف الأموال والتجهيزات والأنظمة وتحويلها لنتائج ذات قيمة، وتساعد دراسة الموارد البشرية على هذه الجوانب الخمسة.",
+            "source": "مقدمة في الموارد البشرية (ثانياً: أهمية دراسة الموارد البشرية) — صفحتا 1 و 2"
+      },
+      {
+            "id": 4,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "1. مقدمة في الموارد البشرية",
+            "question": "بماذا يبدأ الاهتمام الاستراتيجي بالموارد البشرية في الجمعيات الأهلية، وما الفارق بين جمعية تسعى للتوسع وأخرى تواجه محدودية مالية؟",
+            "options": [
+                  "يبدأ بسؤال: ما القدرات البشرية التي تحتاج إليها الجمعية لتحقيق رسالتها وأثرها الاجتماعي مستقبلاً؟ فالساعية للتوسع تحتاج استراتيجيات لتنمية القيادات واستقطاب الكفاءات، بينما التي تواجه محدودية مالية تحتاج لتطوير مهارات العاملين وتحسين توزيع الأدوار وتعزيز التطوع والشراكات",
+                  "يبدأ بسؤال: كم عدد الموظفين الحاليين؟ وتحتاج كلتا الجمعيتين إلى إيقاف التوظيف والتدريب",
+                  "يبدأ بتقليص البرامج الاجتماعية وتحويل الجمعية إلى شركة ربحية",
+                  "يقتصر البعد الاستراتيجي على الجمعيات ذات الميزانيات الضخمة فقط"
+            ],
+            "correctAnswer": "يبدأ بسؤال: ما القدرات البشرية التي تحتاج إليها الجمعية لتحقيق رسالتها وأثرها الاجتماعي مستقبلاً؟ فالساعية للتوسع تحتاج استراتيجيات لتنمية القيادات واستقطاب الكفاءات، بينما التي تواجه محدودية مالية تحتاج لتطوير مهارات العاملين وتحسين توزيع الأدوار وتعزيز التطوع والشراكات",
+            "explanation": "يوضح البعد الاستراتيجي أن الموارد البشرية شريك في صناعة المستقبل المؤسسي، وتختلف استراتيجيتها بحسب وضع الجمعية (توسع أم محدودية مالية).",
+            "source": "مقدمة في الموارد البشرية (رابعاً: البعد الاستراتيجي) — صفحة 3"
+      },
+      {
+            "id": 5,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "2. جدارة التعلّم",
+            "question": "ما الترتيب الصحيح للسمات الخمس لـ «جدارة التعلّم» من البداية حتى النهاية؟",
+            "options": [
+                  "الاستعداد، ثم الاهتمام، ثم المعرفة، ثم تطوير الذات، ثم الابتكار",
+                  "المعرفة، ثم الاستعداد، ثم الابتكار، ثم الاهتمام، ثم تطوير الذات",
+                  "الاهتمام، ثم الاستعداد، ثم تطوير الذات، ثم المعرفة، ثم الابتكار",
+                  "الاستعداد، ثم المعرفة، ثم التقييم، ثم التحفيز، ثم الابتكار"
+            ],
+            "correctAnswer": "الاستعداد، ثم الاهتمام، ثم المعرفة، ثم تطوير الذات، ثم الابتكار",
+            "explanation": "تمثل السمات الخمس تدرجاً تعليمياً يبدأ بالتهيؤ للتعلّم (الاستعداد) وينتهي بالقدرة على الابتكار، وقد تتداخل وتتطور بالتوازي وليست بالضرورة مراحل خطية.",
+            "source": "جدارة التعلّم (ثانياً: السمات الخمس لجدارة التعلّم) — صفحات 3 و 4"
+      },
+      {
+            "id": 6,
+            "type": "tf",
+            "difficulty": "متوسط",
+            "section": "2. جدارة التعلّم",
+            "question": "التدرج المقترح للسمات الخمس لجدارة التعلّم يمثل مراحل خطية جامدة لا يمكن أن تتداخل أو تتطور بالتوازي.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ هذا التدرج إطار تعليمي لتنظيم السمات الخمس، وليس بالضرورة مراحل خطية؛ فقد تتداخل السمات وتتطور بالتوازي.",
+            "source": "جدارة التعلّم (التدرج المقترح لاكتساب جدارة التعلّم) — صفحة 4"
+      },
+      {
+            "id": 7,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "2. جدارة التعلّم",
+            "question": "في السمات الخمس لجدارة التعلّم، ما الفرق بين «المعرفة» و«تطوير الذات»؟",
+            "options": [
+                  "المعرفة اكتساب المعلومات والمفاهيم والمهارات وفهم العلاقات بينها وتوظيفها، أما تطوير الذات فتحويل المعرفة المكتسبة إلى تحسين مستمر في القدرات والسلوك والأداء بالممارسة والتجريب والتغذية الراجعة",
+                  "المعرفة تقتصر على الحفظ والاسترجاع فقط، أما تطوير الذات فيعني ابتكار حلول جديدة",
+                  "المعرفة هي الرغبة والفضول تجاه موضوع التعلّم، أما تطوير الذات فهو تهيئة النفس",
+                  "لا فرق بينهما فكلاهما يعني حضور الدورات التدريبية"
+            ],
+            "correctAnswer": "المعرفة اكتساب المعلومات والمفاهيم والمهارات وفهم العلاقات بينها وتوظيفها، أما تطوير الذات فتحويل المعرفة المكتسبة إلى تحسين مستمر في القدرات والسلوك والأداء بالممارسة والتجريب والتغذية الراجعة",
+            "explanation": "المعرفة لا تقتصر على الحفظ بل تشمل التفسير والتحليل والتوظيف، بينما تطوير الذات هو تحويل المعرفة إلى تحسين مستمر في القدرات والسلوك والأداء.",
+            "source": "جدارة التعلّم (ثانياً: السمات الخمس) — صفحة 4"
+      },
+      {
+            "id": 8,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "2. جدارة التعلّم",
+            "question": "ما الخطوات الثلاث لتطبيق جدارة التعلّم على المستوى المؤسسي من قِبل مدير الموارد البشرية؟",
+            "options": [
+                  "تشخيص جاهزية العاملين واحتياجاتهم، وتصميم برامج تطويرية محفزة، وقياس انتقال أثر التعلّم",
+                  "إعداد خطة تعلّم شخصية، والممارسة الأسبوعية، والمراجعة الشهرية",
+                  "إلزام الموظفين بدورات عامة، وصرف مكافآت مالية متساوية، وتقليص الميزانية",
+                  "الاكتفاء بحصر عدد الحاضرين في نهاية كل دورة تدريبية"
+            ],
+            "correctAnswer": "تشخيص جاهزية العاملين واحتياجاتهم، وتصميم برامج تطويرية محفزة، وقياس انتقال أثر التعلّم",
+            "explanation": "على المستوى الشخصي (خطة تعلّم، ممارسة وتطبيق، تقويم وابتكار)، أما على المستوى المؤسسي لمدير الموارد البشرية فهي: تشخيص الجاهزية والاحتياجات، وتصميم برامج محفزة، وقياس انتقال أثر التعلّم.",
+            "source": "جدارة التعلّم (إجراءات تطبيق جدارة التعلّم) — صفحة 5"
+      },
+      {
+            "id": 9,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "3. تصميم برامج التطوير ونظرياتها",
+            "question": "ما السؤال الاستراتيجي الذي يوجّه تصميم برامج تطوير الموارد البشرية؟",
+            "options": [
+                  "كيف نختار تجربة التعلّم التي تُحدث التغيير المطلوب في أداء العاملين، لا مجرد زيادة معلوماتهم؟",
+                  "كيف نقلص عدد الدورات التدريبية لتوفير الميزانية السنوية؟",
+                  "ما عدد الساعات التدريبية الإلزامية لكل موظف خلال العام؟",
+                  "كيف نختار الفنادق والقاعات التدريبية المناسبة لتنفيذ الدورات؟"
+            ],
+            "correctAnswer": "كيف نختار تجربة التعلّم التي تُحدث التغيير المطلوب في أداء العاملين، لا مجرد زيادة معلوماتهم؟",
+            "explanation": "تصميم البرامج التطويرية لا يقتصر على إعداد الدورات التدريبية، بل يهدف إلى إحداث التغيير المطلوب في أداء العاملين.",
+            "source": "مفهوم تصميم برامج تطوير الموارد البشرية — صفحات 6 و 7"
+      },
+      {
+            "id": 10,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "3. تصميم برامج التطوير ونظرياتها",
+            "question": "كيف تتوزع نسب خبرات التعلّم في «نموذج 70–20–10»؟",
+            "options": [
+                  "70% للتعلّم من خلال التجارب والممارسات العملية، و20% للتعلّم من الآخرين بالتوجيه وتبادل الخبرات، و10% للتعلّم المنظم من خلال الدورات والبرامج التدريبية (وهي نسب إرشادية وليست قاعدة علمية ثابتة)",
+                  "70% للدورات التدريبية النظرية، و20% للقراءة الذاتية، و10% للممارسة العملية",
+                  "70% للتوجيه الفردي، و20% للدورات الرسمية، و10% للتجارب العملية",
+                  "نسب علمية ثابتة وإلزامية لا يجوز تعديلها في أي برنامج تطويري"
+            ],
+            "correctAnswer": "70% للتعلّم من خلال التجارب والممارسات العملية، و20% للتعلّم من الآخرين بالتوجيه وتبادل الخبرات، و10% للتعلّم المنظم من خلال الدورات والبرامج التدريبية (وهي نسب إرشادية وليست قاعدة علمية ثابتة)",
+            "explanation": "يقوم نموذج 70–20–10 على تنويع خبرات التعلّم بهذه النسب الإرشادية مع تأكيد أهمية ربط التعلّم ببيئة العمل.",
+            "source": "نظريات ومناهج تصميم البرامج (1. نموذج 70–20–10) — صفحة 7"
+      },
+      {
+            "id": 11,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "3. تصميم برامج التطوير ونظرياتها",
+            "question": "من العالم الذي ترتبط به «نظرية التعزيز» وما فكرتها الأساسية؟",
+            "options": [
+                  "سكينر، وتقوم على أن النتائج المترتبة على سلوك الفرد تؤثر في احتمال تكراره مستقبلاً؛ فالسلوك الذي يعقبه تعزيز إيجابي تزداد احتمالية تكراره",
+                  "ألبرت باندورا، وتقوم على التعلّم من خلال ملاحظة سلوك الآخرين ومحاكاته",
+                  "ديفيد كولب، وتقوم على اكتساب المعرفة من خلال الخبرة المباشرة والتأمل",
+                  "ألان بايفيو، وتقوم على معالجة المعلومات عبر قناتين لفظية وبصرية"
+            ],
+            "correctAnswer": "سكينر، وتقوم على أن النتائج المترتبة على سلوك الفرد تؤثر في احتمال تكراره مستقبلاً؛ فالسلوك الذي يعقبه تعزيز إيجابي تزداد احتمالية تكراره",
+            "explanation": "ترتبط نظرية التعزيز بأعمال سكينر وتستخدم التغذية الراجعة والتقدير والمكافآت لترسيخ السلوكيات المرغوبة.",
+            "source": "نظريات ومناهج تصميم البرامج (3. نظرية التعزيز) — صفحة 8"
+      },
+      {
+            "id": 12,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "3. تصميم برامج التطوير ونظرياتها",
+            "question": "بمن ترتبط «نظرية التعلّم الاجتماعي» وما أبرز تطبيقاتها في البرامج التطويرية؟",
+            "options": [
+                  "ألبرت باندورا، وتؤكد أن الأفراد يتعلمون من خلال ملاحظة سلوك الآخرين ونتائجه ثم محاكاته وتطويره، وتبرز أهمية القدوة المهنية والتفاعل والتوجيه",
+                  "سكينر، وتعتمد على العقاب الفوري عند الخطأ",
+                  "ألان بايفيو، وتعتمد على الرسوم التوضيحية والخرائط الذهنية",
+                  "ديفيد كولب، وتعتمد على القراءة الفردية المنعزلة"
+            ],
+            "correctAnswer": "ألبرت باندورا، وتؤكد أن الأفراد يتعلمون من خلال ملاحظة سلوك الآخرين ونتائجه ثم محاكاته وتطويره، وتبرز أهمية القدوة المهنية والتفاعل والتوجيه",
+            "explanation": "نظرية التعلّم الاجتماعي لألبرت باندورا تبرز دور القدوة المهنية والمحاكاة والتفاعل الاجتماعي في اكتساب المهارات القيادية والإدارية.",
+            "source": "نظريات ومناهج تصميم البرامج (5. نظرية التعلّم الاجتماعي) — صفحات 8 و 9"
+      },
+      {
+            "id": 13,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "3. تصميم برامج التطوير ونظرياتها",
+            "question": "على ماذا يقوم نموذج «ديفيد كولب» في «نظرية التعلّم التجريبي»؟",
+            "options": [
+                  "اكتساب المعرفة من خلال الخبرة المباشرة، ثم التأمل في التجربة وتحليلها واستخلاص المفاهيم والدروس، ثم اختبار ما توصل إليه المتعلم في مواقف جديدة",
+                  "حفظ المفاهيم والنظريات واسترجاعها في اختبارات تحريرية دون تطبيق عملي",
+                  "الجمع بين الشرح اللفظي والصور البصرية فقط",
+                  "ربط التعلّم بالمكافآت المالية الخارجية فقط"
+            ],
+            "correctAnswer": "اكتساب المعرفة من خلال الخبرة المباشرة، ثم التأمل في التجربة وتحليلها واستخلاص المفاهيم والدروس، ثم اختبار ما توصل إليه المتعلم في مواقف جديدة",
+            "explanation": "طوّر ديفيد كولب نموذج التعلّم التجريبي كعملية مستمرة تربط بين الممارسة والتأمل والتطوير وإعادة التطبيق.",
+            "source": "نظريات ومناهج تصميم البرامج (6. نظرية التعلّم التجريبي) — صفحة 9"
+      },
+      {
+            "id": 14,
+            "type": "mcq",
+            "difficulty": "صعب",
+            "section": "3. تصميم برامج التطوير ونظرياتها",
+            "question": "ما الشرط الأساسي لنجاح «نظرية الترميز المزدوج» التي طورها ألان بايفيو (Allan Paivio)؟",
+            "options": [
+                  "تقديم المعلومات عبر قناتين مترابطتين (لفظية وبصرية)، بشرط أن تكون العناصر البصرية مرتبطة بالمحتوى العلمي وليست مجرد إضافات زخرفية",
+                  "استخدام الصور والرسوم الزخرفية الملونة لتجميل الشرائح حتى لو لم ترتبط بالمحتوى",
+                  "الاقتصار على الشرح اللفظي التفصيلي دون أي رسوم أو خرائط بصرية",
+                  "تكرار القراءة الصامتة للمفاهيم دون مناقشة"
+            ],
+            "correctAnswer": "تقديم المعلومات عبر قناتين مترابطتين (لفظية وبصرية)، بشرط أن تكون العناصر البصرية مرتبطة بالمحتوى العلمي وليست مجرد إضافات زخرفية",
+            "explanation": "تؤكد نظرية الترميز المزدوج أن الربط بين التمثيلين اللفظي والبصري يعمّق الفهم ويسهل الاسترجاع بشرط ارتباط العناصر البصرية بالمحتوى العلمي.",
+            "source": "نظريات ومناهج تصميم البرامج (7. نظرية الترميز المزدوج) — صفحة 9"
+      },
+      {
+            "id": 15,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "4. دراسة الاحتياجات التدريبية",
+            "question": "ما المقصود بـ «دراسة الاحتياجات التدريبية والتطويرية»، وما موقعها في تصميم البرامج؟",
+            "options": [
+                  "عملية منهجية تهدف إلى تحديد الفجوة بين المعارف والمهارات والجدارات التي يمتلكها العاملون حالياً وتلك التي يحتاجون إليها لأداء أعمالهم بكفاءة وتحقيق أهداف المنظمة، وتُعد الخطوة الأولى في تصميم برامج التطوير",
+                  "استطلاع رأي الموظفين حول الدورات التي يرغبون في حضورها سنوياً فقط",
+                  "الخطوة الأخيرة التي تُنفذ بعد انتهاء البرامج التدريبية",
+                  "تقييم أداء الموظفين السنوي بغرض صرف المكافآت"
+            ],
+            "correctAnswer": "عملية منهجية تهدف إلى تحديد الفجوة بين المعارف والمهارات والجدارات التي يمتلكها العاملون حالياً وتلك التي يحتاجون إليها لأداء أعمالهم بكفاءة وتحقيق أهداف المنظمة، وتُعد الخطوة الأولى في تصميم برامج التطوير",
+            "explanation": "تُعد دراسة الاحتياجات الخطوة الأولى في تصميم البرامج التطويرية، ولا تقتصر على سؤال الموظفين عن رغباتهم بل تميز بين ما يعالج بالتدريب وما يتطلب حلولاً إدارية.",
+            "source": "دراسة الاحتياجات التدريبية والتطويرية — صفحة 11"
+      },
+      {
+            "id": 16,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "4. دراسة الاحتياجات التدريبية",
+            "question": "ما الميزة والقيود الرئيسة لاستخدام «الاستبانات» في تحديد الاحتياجات التدريبية، وما الأفضل عند بنائها؟",
+            "options": [
+                  "تمتاز بسهولة تطبيقها وتحليل نتائجها ومقارنة الأقسام، لكن دقتها تتأثر بوعي المشاركين وموضوعية إجاباتهم، ويُفضل بناؤها على جدارات وظيفية محددة بدل الاكتفاء بطلب أسماء الدورات",
+                  "توفر معلومات أعمق من المقابلات الفردية ولا تتأثر بموضوعية المشاركين",
+                  "تصلح فقط لعدد قليل جداً من الموظفين وتستغرق وقتاً طويلاً في التحليل",
+                  "الأفضل أن تقتصر على سؤال الموظف عن الدورات التي يريد حضورها"
+            ],
+            "correctAnswer": "تمتاز بسهولة تطبيقها وتحليل نتائجها ومقارنة الأقسام، لكن دقتها تتأثر بوعي المشاركين وموضوعية إجاباتهم، ويُفضل بناؤها على جدارات وظيفية محددة بدل الاكتفاء بطلب أسماء الدورات",
+            "explanation": "الاستبانات سهلة التطبيق والتحليل، لكن دقتها تتأثر بوعي المشاركين، ويفضل بناؤها على جدارات وظيفية محددة.",
+            "source": "وسائل تحديد الاحتياجات التدريبية (1. الاستبانات) — صفحة 12"
+      },
+      {
+            "id": 17,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "4. دراسة الاحتياجات التدريبية",
+            "question": "أي وسيلة من وسائل تحديد الاحتياجات تساعد على استكشاف معلومات عميقة والتمييز بين نقص الجدارات والمشكلات الناتجة عن بيئة العمل أو التنظيم الإداري؟",
+            "options": [
+                  "المقابلات الفردية والجماعية (ومجموعات النقاش المركزة)",
+                  "الاستبانات المغلقة فقط",
+                  "جداول الحضور والانصراف",
+                  "الإعلانات الوظيفية"
+            ],
+            "correctAnswer": "المقابلات الفردية والجماعية (ومجموعات النقاش المركزة)",
+            "explanation": "تتيح المقابلات الحصول على معلومات عميقة يصعب اكتشافها بالاستبانات وتساعد على التمييز بين نقص الجدارات والمشكلات التنظيمية مثل غموض الصلاحيات.",
+            "source": "وسائل تحديد الاحتياجات التدريبية (2. المقابلات) — صفحة 12"
+      },
+      {
+            "id": 18,
+            "type": "tf",
+            "difficulty": "متوسط",
+            "section": "4. دراسة الاحتياجات التدريبية",
+            "question": "تكفي تقارير تأخر المشاريع وشكاوى المستفيدين وحدها لإثبات وجود احتياج تدريبي دون الحاجة إلى تحليل أسباب القصور.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ تنص الوسيلة الخامسة (تحليل الوثائق وتقارير العمل) صراحة على أنه «لا تكفي هذه البيانات وحدها لإثبات وجود احتياج تدريبي، بل يجب تحليل أسباب القصور قبل اتخاذ القرار».",
+            "source": "وسائل تحديد الاحتياجات التدريبية (5. تحليل الوثائق وتقارير العمل) — صفحة 13"
+      },
+      {
+            "id": 19,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "4. دراسة الاحتياجات التدريبية",
+            "question": "ما الوسيلة التي تركز على استشراف القدرات البشرية التي ستحتاج إليها الجمعية مستقبلاً لإطلاق مشاريع أو خدمات رقمية جديدة قبل ظهور فجوات الأداء؟",
+            "options": [
+                  "تحليل الخطط الاستراتيجية والتغيرات المستقبلية",
+                  "الملاحظة المباشرة للأداء اليومي",
+                  "مراجعة تقارير شكاوى المستفيدين السابقة",
+                  "استبانة الرضا الوظيفي"
+            ],
+            "correctAnswer": "تحليل الخطط الاستراتيجية والتغيرات المستقبلية",
+            "explanation": "يركز تحليل الخطط الاستراتيجية والتغيرات المستقبلية على استشراف القدرات البشرية المستقبلية وإعداد العاملين مسبقاً للتغيرات التقنية والتنظيمية.",
+            "source": "وسائل تحديد الاحتياجات التدريبية (7. تحليل الخطط الاستراتيجية) — صفحة 14"
+      },
+      {
+            "id": 20,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "5. وسائل التعلم والتطوير المهني",
+            "question": "يؤكد مايكل أرمسترونج أهمية الاقتصار على الدورات التدريبية الرسمية باعتبارها الوسيلة الوحيدة الفعالة لبناء القدرات البشرية.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ يؤكد مايكل أرمسترونج أهمية عدم الاقتصار على الدورات التدريبية، بل توظيف خبرات العمل والتفاعل مع الآخرين والتعلم الموجه ذاتياً.",
+            "source": "وسائل التعلم والتطوير المهني — صفحة 16"
+      },
+      {
+            "id": 21,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "5. وسائل التعلم والتطوير المهني",
+            "question": "ما الفرق الجوهري بين «الكوتشينج (Coaching)» و«الإرشاد المهني (Mentoring)»؟",
+            "options": [
+                  "الكوتشينج يعتمد على الحوار والأسئلة الهادفة والتأمل لمساعدة الموظف على اكتشاف إمكاناته وحل تحدياته بدلاً من تقديم إجابات جاهزة، بينما يعتمد الإرشاد المهني بصورة أكبر على خبرة المرشد ونصائحه وتجاربه ويركز على النمو المهني طويل المدى",
+                  "الإرشاد المهني يركز على مهارة قصيرة المدى فقط، بينما الكوتشينج يمتد لعدة سنوات",
+                  "الكوتشينج يُقدم في مجموعات كبيرة، بينما الإرشاد المهني يكون عبر دورات إلكترونية",
+                  "لا فرق بينهما فكلاهما يعني مرافقة موظف أثناء عمله دون توجيه"
+            ],
+            "correctAnswer": "الكوتشينج يعتمد على الحوار والأسئلة الهادفة والتأمل لمساعدة الموظف على اكتشاف إمكاناته وحل تحدياته بدلاً من تقديم إجابات جاهزة، بينما يعتمد الإرشاد المهني بصورة أكبر على خبرة المرشد ونصائحه وتجاربه ويركز على النمو المهني طويل المدى",
+            "explanation": "يوضح النص في الوسيلتين (2 و 3) أن الكوتشينج يعتمد على الأسئلة الهادفة والتأمل، بينما يختلف الإرشاد المهني عنه في اعتماده بصورة أكبر على خبرة المرشد ونصائحه وتجاربه وتركيزه على النمو طويل المدى.",
+            "source": "وسائل التعلم والتطوير المهني (2. الكوتشينج و 3. الإرشاد المهني) — صفحات 16 و 17"
+      },
+      {
+            "id": 22,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "5. وسائل التعلم والتطوير المهني",
+            "question": "ما الفرق بين «المعايشة الوظيفية (Job Shadowing)» و«التدوير الوظيفي (Job Rotation)»؟",
+            "options": [
+                  "المعايشة الوظيفية مرافقة شخص أكثر خبرة أثناء أدائه لمهامه لملاحظة أساليبه واكتساب المعرفة الضمنية، أما التدوير الوظيفي فنقل الموظف بصورة مخططة بين وظائف أو أقسام مختلفة لفترات محددة لتوسيع خبراته",
+                  "التدوير الوظيفي يقتصر على الملاحظة دون ممارسة مهام، أما المعايشة فتتطلب نقل الموظف لقسم آخر لستة أشهر",
+                  "المعايشة الوظيفية خاصة بالمديرين التنفيذيين فقط",
+                  "التدوير الوظيفي يعني فصل الموظف من قسمه الأصلي نهائياً"
+            ],
+            "correctAnswer": "المعايشة الوظيفية مرافقة شخص أكثر خبرة أثناء أدائه لمهامه لملاحظة أساليبه واكتساب المعرفة الضمنية، أما التدوير الوظيفي فنقل الموظف بصورة مخططة بين وظائف أو أقسام مختلفة لفترات محددة لتوسيع خبراته",
+            "explanation": "المعايشة الوظيفية تهدف لاكتساب المعرفة الضمنية بالملاحظة، بينما التدوير الوظيفي ينقل الموظف بين وظائف أو أقسام لبناء جدارات متعددة وفهم التكامل المؤسسي.",
+            "source": "وسائل التعلم والتطوير المهني (4. المعايشة و 5. التدوير الوظيفي) — صفحات 17 و 18"
+      },
+      {
+            "id": 23,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "5. وسائل التعلم والتطوير المهني",
+            "question": "ما الفرق بين «التعلّم من خلال المشاريع» و«التعلّم بالعمل وحل المشكلات (Action Learning)»؟",
+            "options": [
+                  "التعلّم بالمشاريع يكلف الموظفين بتنفيذ مشاريع أو مهام حقيقية، أما التعلّم بالعمل فيعتمد على تكوين مجموعات صغيرة تتعامل مع مشكلات مؤسسية حقيقية تبحث أسبابها وتطور حلولاً عملية وتختبر نتائجها مع التخصيص للتأمل والمراجعة",
+                  "التعلّم بالعمل يكون فردياً فقط عبر القراءة الذاتية",
+                  "التعلّم بالمشاريع لا يتضمن أي ممارسة حقيقية بل يكتفي بدراسة نظريات افتراضية",
+                  "التعلّم بالعمل يقتصر على المنصات الرقمية غير المتزامنة"
+            ],
+            "correctAnswer": "التعلّم بالمشاريع يكلف الموظفين بتنفيذ مشاريع أو مهام حقيقية، أما التعلّم بالعمل فيعتمد على تكوين مجموعات صغيرة تتعامل مع مشكلات مؤسسية حقيقية تبحث أسبابها وتطور حلولاً عملية وتختبر نتائجها مع التخصيص للتأمل والمراجعة",
+            "explanation": "توضح الوسيلتان (6 و 7) طبيعة كل أسلوب، حيث يركز Action Learning على مجموعات صغيرة تحل مشكلات مؤسسية حقيقية وتختبر الحلول وتتأمل فيها.",
+            "source": "وسائل التعلم والتطوير المهني (6 و 7) — صفحة 18"
+      },
+      {
+            "id": 24,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "5. وسائل التعلم والتطوير المهني",
+            "question": "ما الفائدة الرئيسة لـ «التعلّم الاجتماعي وتبادل الخبرات» مثل لقاء «تجربة من الميدان»؟",
+            "options": [
+                  "نشر المعرفة المؤسسية والاستفادة من الخبرات المتراكمة، خاصة المعرفة التي يصعب توثيقها في الأدلة والإجراءات",
+                  "الاستغناء التام عن توثيق السياسات والإجراءات في الجمعية",
+                  "تقليل التواصل بين الموظفين في الأقسام المختلفة",
+                  "الاقتصار على المحاضرات النظرية الخارجية"
+            ],
+            "correctAnswer": "نشر المعرفة المؤسسية والاستفادة من الخبرات المتراكمة، خاصة المعرفة التي يصعب توثيقها في الأدلة والإجراءات",
+            "explanation": "الوسيلة (10): التعلّم الاجتماعي يساعد على نشر المعرفة المؤسسية والخبرات الضمنية عبر مجتمعات الممارسة وجلسات تبادل الخبرات.",
+            "source": "وسائل التعلم والتطوير المهني (10. التعلّم الاجتماعي) — صفحات 19 و 20"
+      },
+      {
+            "id": 25,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "6. الانتماء الوظيفي",
+            "question": "ما المقصود بـ «الانتماء الوظيفي»، وبأي نوع من الالتزام التنظيمي يرتبط بصورة خاصة؟",
+            "options": [
+                  "شعور الموظف بأنه جزء أصيل من المنظمة وأنه مقبول ومحترم فيها ويرتبط برسالتها وقيمها وأهدافها ويحرص على نجاحها، ويرتبط خاصة بالالتزام العاطفي",
+                  "بقاء الموظف في المنظمة خوفاً من عدم وجود وظيفة بديلة فقط",
+                  "الالتزام الشكلي بساعات الحضور والانصراف دون ارتباط نفسي",
+                  "موافقة الموظف على جميع قرارات الإدارة دون مناقشة"
+            ],
+            "correctAnswer": "شعور الموظف بأنه جزء أصيل من المنظمة وأنه مقبول ومحترم فيها ويرتبط برسالتها وقيمها وأهدافها ويحرص على نجاحها، ويرتبط خاصة بالالتزام العاطفي",
+            "explanation": "يرتبط الانتماء بمفهوم الالتزام التنظيمي، خاصة الالتزام العاطفي الذي يعبر عن الارتباط النفسي بالمنظمة والرغبة في الاستمرار والمساهمة في نجاحها.",
+            "source": "الانتماء الوظيفي وأثره في أداء الموارد البشرية — صفحة 21"
+      },
+      {
+            "id": 26,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "6. الانتماء الوظيفي",
+            "question": "هل الانتماء الوظيفي مسؤولية الجمعية أم نتيجة تتحقق لديها؟",
+            "options": [
+                  "نتيجة تسهم الجمعية في بنائها عبر توفير بيئة عادلة ومحفزة ومحترمة، ويتشكل الانتماء داخل الموظف نتيجة تفاعله مع هذه البيئة وخبراته وقيمه وتوقعاته",
+                  "مهمة إدارية تفرضها الجمعية على الموظفين عبر لائحة الجزاءات",
+                  "مسؤولية الموظف وحده ولا علاقة لبيئة العمل أو العدالة التنظيمية بها",
+                  "نتيجة حتمية لكون رسالة الجمعية إنسانية وخيرية حتى لو غابت العدالة"
+            ],
+            "correctAnswer": "نتيجة تسهم الجمعية في بنائها عبر توفير بيئة عادلة ومحفزة ومحترمة، ويتشكل الانتماء داخل الموظف نتيجة تفاعله مع هذه البيئة وخبراته وقيمه وتوقعاته",
+            "explanation": "الانتماء نتيجة تسهم الجمعية في بنائها وليس مهمة إدارية يمكن فرضها، ولا تكفي الرسالة النبيلة وحدها إذا ساد الظلم أو غاب التقدير.",
+            "source": "الانتماء الوظيفي (مسؤولية أم نتيجة؟) — صفحات 22 و 23"
+      },
+      {
+            "id": 27,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "6. الانتماء الوظيفي",
+            "question": "ما العوامل الستة التي تحقق بها الجمعية الانتماء الوظيفي تنظيمياً (وتتوافق مع إرشادات CIPD)؟",
+            "options": [
+                  "العدالة التنظيمية، والقيادة الداعمة والمحترمة، والمشاركة في القرارات، والتقدير والاعتراف بالإنجاز، والتطوير والنمو المهني، والارتباط برسالة الجمعية وقيمها",
+                  "زيادة ساعات العمل، ومنع النقد، وإخفاء معايير المكافآت، والرقابة الصارمة، وتقليص الصلاحيات، والدورات النظرية",
+                  "الرواتب المرتفعة فقط دون مشاركة أو تطوير أو قيادة داعمة",
+                  "تنظيم الحفلات الترفيهية وتوزيع الهدايا المتساوية فقط"
+            ],
+            "correctAnswer": "العدالة التنظيمية، والقيادة الداعمة والمحترمة، والمشاركة في القرارات، والتقدير والاعتراف بالإنجاز، والتطوير والنمو المهني، والارتباط برسالة الجمعية وقيمها",
+            "explanation": "تتوافق هذه الممارسات الست مع العوامل التي يبرزها المعهد المعتمد للأفراد والتنمية (CIPD) في بناء الاندماج والالتزام التنظيمي.",
+            "source": "كيف تحقق الجمعية الانتماء الوظيفي تنظيمياً؟ — صفحات 23 و 24"
+      },
+      {
+            "id": 28,
+            "type": "tf",
+            "difficulty": "صعب",
+            "section": "6. الانتماء الوظيفي",
+            "question": "تُعد كثرة ساعات العمل وقبول جميع تعليمات الإدارة وعدم المطالبة بالحقوق علامات مؤكدة على الانتماء الوظيفي، بينما يُعد النقد البناء دليلاً على ضعف الانتماء.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ يحذر التنبيه العلمي صراحة من اعتبار كثرة ساعات العمل أو قبول جميع التعليمات أو عدم المطالبة بالحقوق علامات على الانتماء، بل إن النقد البناء من علامات الانتماء، وقد يعترض الموظف شديد الانتماء على قرارات الإدارة.",
+            "source": "علامات الانتماء الوظيفي (تنبيه علمي) — صفحة 25"
+      },
+      {
+            "id": 29,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "7. الكفاءة المهنية والاستقطاب",
+            "question": "ما المقصود بـ «الكفاءة المهنية»، وبماذا تُقاس؟",
+            "options": [
+                  "قدرة الفرد على توظيف معارفه ومهاراته وخبراته وسلوكياته في أداء مهام محددة بالمستوى المطلوب وتحقيق النتائج المستهدفة في ظروف العمل الفعلية، وتُقاس بالقدرة على تحويل المعرفة إلى ممارسة ونتائج",
+                  "عدد الشهادات الأكاديمية التي حصل عليها الفرد فقط",
+                  "عدد سنوات الخبرة الطويلة بغض النظر عن مستوى الإنجاز",
+                  "المعرفة النظرية بالأنظمة واللوائح دون تطبيق عملي"
+            ],
+            "correctAnswer": "قدرة الفرد على توظيف معارفه ومهاراته وخبراته وسلوكياته في أداء مهام محددة بالمستوى المطلوب وتحقيق النتائج المستهدفة في ظروف العمل الفعلية، وتُقاس بالقدرة على تحويل المعرفة إلى ممارسة ونتائج",
+            "explanation": "تتميز الكفاءة المهنية بأنها نسبية ومتعددة الأبعاد ومرتبطة بسياق العمل، وتقاس بتحويل المعرفة إلى ممارسة ونتائج.",
+            "source": "الكفاءة المهنية والاستقطاب والاختيار (أولاً: مفهوم الكفاءة) — صفحة 27"
+      },
+      {
+            "id": 30,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "7. الكفاءة المهنية والاستقطاب",
+            "question": "ما المراحل الخمس لـ «الاختيار المبني على الكفاءة (Competency-Based Selection)»؟",
+            "options": [
+                  "تحديد النتائج المطلوبة من الوظيفة، تحديد الجدارات المطلوبة، تصميم أدوات قياس الكفاءة، تقييم المرشحين والمفاضلة بينهم بالأدلة، والتحقق من الكفاءة بعد التعيين خلال فترة التجربة",
+                  "نشر الإعلان، فرز الشهادات الجامعية، التعيين الفوري، وتوقيع العقد دون أدوات قياس",
+                  "الاعتماد على شهرة الجامعة وطول الخبرة وانطباع المقابل الشخصي فقط",
+                  "إجراء اختبار معرفي نظري فقط وإنهاء عملية التقييم بقرار التعيين"
+            ],
+            "correctAnswer": "تحديد النتائج المطلوبة من الوظيفة، تحديد الجدارات المطلوبة، تصميم أدوات قياس الكفاءة، تقييم المرشحين والمفاضلة بينهم بالأدلة، والتحقق من الكفاءة بعد التعيين خلال فترة التجربة",
+            "explanation": "لا ينتهي التحقق من الكفاءة بقرار التوظيف، بل يتطلب متابعة أداء الموظف خلال فترة التجربة ومقارنته بالتوقعات.",
+            "source": "كيف تختار الجمعية الموظفين بناءً على الكفاءة؟ — صفحة 28"
+      },
+      {
+            "id": 31,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "7. الكفاءة المهنية والاستقطاب",
+            "question": "ما الفرق بين «الاستقطاب (Recruitment)» و«الاختيار»؟",
+            "options": [
+                  "الاستقطاب يهدف إلى جذب المرشحين المناسبين وتوسيع فرص الوصول إلى الكفاءات، بينما يهدف الاختيار إلى تقييم المرشحين والمفاضلة بينهم بأدوات موضوعية لتحديد الشخص الأكثر ملاءمة",
+                  "الاستقطاب يعني توقيع العقد مع المرشح، والاختيار يعني نشر الإعلان الوظيفي",
+                  "الاختيار يسبق الاستقطاب دائماً في إجراءات التوظيف",
+                  "لا فرق بينهما فكلاهما يعني إجراء المقابلة الشخصية"
+            ],
+            "correctAnswer": "الاستقطاب يهدف إلى جذب المرشحين المناسبين وتوسيع فرص الوصول إلى الكفاءات، بينما يهدف الاختيار إلى تقييم المرشحين والمفاضلة بينهم بأدوات موضوعية لتحديد الشخص الأكثر ملاءمة",
+            "explanation": "الاستقطاب يسعى للوصول إلى مجموعة مناسبة من المرشحين، والاختيار يحدد الشخص الأكثر ملاءمة بأدوات تقييم موضوعية.",
+            "source": "مفهوم الاستقطاب وعلاقته بالاختيار — صفحة 29"
+      },
+      {
+            "id": 32,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "7. الكفاءة المهنية والاستقطاب",
+            "question": "كيف نميز بين «المؤهل الأكاديمي» و«الخبرة المهنية» و«الكفاءة المهنية»؟",
+            "options": [
+                  "المؤهل الأكاديمي ما درسه الفرد وحصل على شهادة فيه، والخبرة ما مارسه من مهام ومواقف، والكفاءة ما يستطيع أداءه بالمستوى المطلوب استناداً لمعارفه ومهاراته وقدراته وسلوكياته",
+                  "الخبرة الطويلة تعني بالضرورة كفاءة مرتفعة والمؤهل العالي يضمن الإتقان المهني دائماً",
+                  "الكفاءة المهنية هي الشهادة الجامعية فقط ولا علاقة لها بالسلوك أو الممارسة",
+                  "التخصص الأكاديمي دليل كافٍ بمفرده على الكفاءة المهنية في كل الوظائف"
+            ],
+            "correctAnswer": "المؤهل الأكاديمي ما درسه الفرد وحصل على شهادة فيه، والخبرة ما مارسه من مهام ومواقف، والكفاءة ما يستطيع أداءه بالمستوى المطلوب استناداً لمعارفه ومهاراته وقدراته وسلوكياته",
+            "explanation": "التخصص الأكاديمي مؤشر محتمل لكنه ليس دليلاً كافياً وحده (مع مراعاة المهن التي تشترط تأهيلاً أو ترخيصاً نظامياً)، كما أن الخبرة الطويلة لا تعني بالضرورة كفاءة مرتفعة.",
+            "source": "هل التخصص الدراسي يعبر عن الكفاءة المهنية؟ — صفحات 29 و 30"
+      },
+      {
+            "id": 33,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "8. التغيير التنظيمي (نموذج كوتر)",
+            "question": "بماذا تبدأ وبماذا تنتهي خطوات نموذج «جون كوتر» الثماني للتغيير التنظيمي (المقدم في كتابه عام 1996م)؟",
+            "options": [
+                  "تبدأ بإيجاد الشعور بضرورة التغيير، وتنتهي بترسيخ التغيير في الثقافة التنظيمية",
+                  "تبدأ بترسيخ الثقافة، وتنتهي بتشكيل التحالف القيادي",
+                  "تبدأ بتحقيق المكاسب قصيرة المدى، وتنتهي بصياغة الرؤية",
+                  "تبدأ بإلزام الموظفين بالعقوبات، وتنتهي بإنشاء نظام رقمي"
+            ],
+            "correctAnswer": "تبدأ بإيجاد الشعور بضرورة التغيير، وتنتهي بترسيخ التغيير في الثقافة التنظيمية",
+            "explanation": "خطوات كوتر الثماني: (1) إيجاد الشعور بضرورة التغيير، (2) بناء التحالف القيادي، (3) صياغة الرؤية، (4) حشد العاملين، (5) إزالة العوائق والتمكين، (6) تحقيق مكاسب قصيرة المدى، (7) المحافظة على التغيير وتعزيز النجاح، (8) ترسيخ التغيير في الثقافة التنظيمية.",
+            "source": "التغيير التنظيمي وفق نموذج كوتر — صفحات 32 إلى 35"
+      },
+      {
+            "id": 34,
+            "type": "tf",
+            "difficulty": "متوسط",
+            "section": "8. التغيير التنظيمي (نموذج كوتر)",
+            "question": "يُشترط في خطوة «بناء التحالف القيادي للتغيير» أن يقتصر الفريق على القيادات العليا في المنظمة فقط دون مشاركة الموظفين المؤثرين من الإدارات الأخرى.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ تنص الخطوة الثانية صراحة على أنه «لا يشترط أن يقتصر الفريق على القيادات العليا، بل يمكن أن يضم موظفين مؤثرين من مختلف الإدارات».",
+            "source": "نموذج كوتر (2. بناء التحالف القيادي للتغيير) — صفحة 33"
+      },
+      {
+            "id": 35,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "8. التغيير التنظيمي (نموذج كوتر)",
+            "question": "ما الفرق بين الخطوة الرابعة «حشد العاملين» والخطوة الخامسة «إزالة العوائق وتمكين التنفيذ» في نموذج كوتر؟",
+            "options": [
+                  "حشد العاملين يقوم على إشراك أكبر عدد منهم في دعم الرؤية والمبادرة، بينما تركز إزالة العوائق على معالجة ما يمنع التنفيذ مثل ضعف المهارات أو غموض الصلاحيات أو تعقيد الإجراءات",
+                  "حشد العاملين يركز على صرف المكافآت، وإزالة العوائق تعني فصل المعارضين للتغيير",
+                  "إزالة العوائق تسبق صياغة الرؤية الاستراتيجية وبناء التحالف",
+                  "كلاهما يعني إبلاغ الموظفين بالقرارات النهائية عبر البريد الإلكتروني"
+            ],
+            "correctAnswer": "حشد العاملين يقوم على إشراك أكبر عدد منهم في دعم الرؤية والمبادرة، بينما تركز إزالة العوائق على معالجة ما يمنع التنفيذ مثل ضعف المهارات أو غموض الصلاحيات أو تعقيد الإجراءات",
+            "explanation": "توضح الخطوتان (4 و 5) أن حشد العاملين يبني القناعة الجماعية، بينما التمكين يعالج العوائق المهارية والإجرائية والتنظيمية.",
+            "source": "نموذج كوتر (الخطوتان 4 و 5) — صفحات 33 و 34"
+      },
+      {
+            "id": 36,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "8. التغيير التنظيمي (نموذج كوتر)",
+            "question": "ما الغرض من خطوة «تحقيق مكاسب قصيرة المدى» في نموذج كوتر، وما الذي يجب تجنبه فيها؟",
+            "options": [
+                  "تحقيق نتائج إيجابية مبكرة يمكن ملاحظتها وقياسها لإثبات جدوى التغيير وتعزيز ثقة العاملين، مع تجنب الاكتفاء بإعلان إنجازات شكلية لا تعكس تحسناً حقيقياً",
+                  "إلغاء جميع الخطط طويلة المدى والاكتفاء بالنتائج المؤقتة",
+                  "إعلان نجاح التغيير فور شراء النظام التقني قبل تدريب الموظفين",
+                  "تأجيل تقييم النتائج حتى نهاية السنة الخامسة من التغيير"
+            ],
+            "correctAnswer": "تحقيق نتائج إيجابية مبكرة يمكن ملاحظتها وقياسها لإثبات جدوى التغيير وتعزيز ثقة العاملين، مع تجنب الاكتفاء بإعلان إنجازات شكلية لا تعكس تحسناً حقيقياً",
+            "explanation": "الخطوة السادسة: التخطيط المسبق لمكاسب ملموسة وقابلة للقياس وتقدير المشاركين، وتجنب الإنجازات الشكلية.",
+            "source": "نموذج كوتر (6. تحقيق مكاسب قصيرة المدى) — صفحة 34"
+      },
+      {
+            "id": 37,
+            "type": "mcq",
+            "difficulty": "صعب",
+            "section": "8. التغيير التنظيمي (نموذج كوتر)",
+            "question": "كيف تتحقق الخطوة الثامنة «ترسيخ التغيير في الثقافة التنظيمية»، وما دور إدارة الموارد البشرية في قيادة التغيير؟",
+            "options": [
+                  "تتحقق بتحديث السياسات والأدلة الوظيفية وربط الممارسات الجديدة بتقييم الأداء والتطوير والتوظيف؛ وتشمل أدوار الموارد البشرية تشخيص الاستعداد ومعالجة المقاومة والتمكين وترسيخ السلوكيات وليس الدورات التدريبية فقط",
+                  "تتحقق بتكرار إرسال التوجيهات الشفهية دون تحديث الأدلة أو أنظمة التقييم",
+                  "يقتصر دور إدارة الموارد البشرية على تنفيذ الدورات التدريبية المرتبطة بالنظام الجديد",
+                  "تتحقق بمجرد تركيب البرمجيات والأجهزة التقنية داخل المنظمة"
+            ],
+            "correctAnswer": "تتحقق بتحديث السياسات والأدلة الوظيفية وربط الممارسات الجديدة بتقييم الأداء والتطوير والتوظيف؛ وتشمل أدوار الموارد البشرية تشخيص الاستعداد ومعالجة المقاومة والتمكين وترسيخ السلوكيات وليس الدورات التدريبية فقط",
+            "explanation": "الخطوة الثامنة ورابعاً (دور الموارد البشرية): تضمن استمرار التغيير حتى لو تغيرت القيادات عبر إدماجه في الأدلة والوصف الوظيفي والتقييم.",
+            "source": "نموذج كوتر (الخطوة 8 ودور الموارد البشرية) — صفحة 35"
+      },
+      {
+            "id": 38,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "9. تقييم الأداء الوظيفي",
+            "question": "ما الفرق بين «تقييم الأداء الوظيفي» و«إدارة الأداء» كما يؤكد أرمسترونج؟",
+            "options": [
+                  "التقييم عملية قياس ومراجعة تتم في أوقات محددة، بينما إدارة الأداء عملية مستمرة تشمل تحديد الأهداف والمتابعة والتوجيه والتغذية الراجعة والتطوير وهي أوسع من مجرد حكم سنوي",
+                  "التقييم عملية مستمرة يومياً، بينما إدارة الأداء تتم مرة واحدة عند نهاية العقد",
+                  "إدارة الأداء تقتصر على إصدار درجة رقمية سنوية للموظف",
+                  "لا يوجد فرق بينهما فكلاهما يعني حصر الغياب والحضور"
+            ],
+            "correctAnswer": "التقييم عملية قياس ومراجعة تتم في أوقات محددة، بينما إدارة الأداء عملية مستمرة تشمل تحديد الأهداف والمتابعة والتوجيه والتغذية الراجعة والتطوير وهي أوسع من مجرد حكم سنوي",
+            "explanation": "يؤكد أرمسترونج أن إدارة الأداء عملية مستمرة وأوسع من مجرد إصدار حكم سنوي على الموظف.",
+            "source": "تقييم الأداء الوظيفي (أولاً: مفهوم تقييم الأداء) — صفحة 37"
+      },
+      {
+            "id": 39,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "9. تقييم الأداء الوظيفي",
+            "question": "ما الفرق بين «التقييم بالأهداف (MBO)» و«التقييم بالجدارات (Competency-Based)»؟",
+            "options": [
+                  "التقييم بالأهداف يركز على ما حققه الموظف من نتائج مقارنة بمستهدفات متفق عليها، بينما التقييم بالجدارات يقيس المعارف والمهارات والسلوكيات المهنية ليوضح كيف يؤدي الموظف عمله",
+                  "التقييم بالجدارات يقيس الأرقام المالية فقط، بينما التقييم بالأهداف يقيس الأخلاق والسلوك",
+                  "التقييم بالأهداف يعتمد على ملاحظات الزملاء والمرؤوسين دون أهداف مسبقة",
+                  "كلاهما يهمل النتائج ويركز على الالتزام بالحضور"
+            ],
+            "correctAnswer": "التقييم بالأهداف يركز على ما حققه الموظف من نتائج مقارنة بمستهدفات متفق عليها، بينما التقييم بالجدارات يقيس المعارف والمهارات والسلوكيات المهنية ليوضح كيف يؤدي الموظف عمله",
+            "explanation": "MBO يركز على النتائج والمستهدفات، أما التقييم بالجدارات فيركز على المعارف والمهارات والسلوكيات وكيفية الأداء.",
+            "source": "أساليب تقييم الأداء الوظيفي (1 و 3) — صفحات 38 و 39"
+      },
+      {
+            "id": 40,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "9. تقييم الأداء الوظيفي",
+            "question": "على ماذا يعتمد أسلوب «التقييم متعدد المصادر 360 درجة»، وفي أي مجال يُستخدم بصورة خاصة؟",
+            "options": [
+                  "جمع ملاحظات عن السلوكيات والجدارات من مصادر متعددة (المدير، الزملاء، المرؤوسين، والموظف نفسه، وقد يشمل المستفيدين)، ويُستخدم خاصة لتطوير القيادات والمهارات السلوكية مع ضمان السرية",
+                  "تقييم الموظف من قِبل المدير المباشر وحده دون أي مصادر أخرى",
+                  "مقارنة الأرقام المالية فقط دون النظر للسلوكيات",
+                  "استخدامه حصراً لتوقيع الجزاءات التأديبية وفصل الموظفين"
+            ],
+            "correctAnswer": "جمع ملاحظات عن السلوكيات والجدارات من مصادر متعددة (المدير، الزملاء، المرؤوسين، والموظف نفسه، وقد يشمل المستفيدين)، ويُستخدم خاصة لتطوير القيادات والمهارات السلوكية مع ضمان السرية",
+            "explanation": "يعتمد تقييم 360 درجة على مصادر متعددة لتطوير القيادات والمهارات السلوكية مع ضمان السرية وجودة الأسئلة وتقليل التحيز.",
+            "source": "أساليب تقييم الأداء الوظيفي (4. التقييم 360 درجة) — صفحة 39"
+      },
+      {
+            "id": 41,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "9. تقييم الأداء الوظيفي",
+            "question": "ما الترتيب الصحيح لمراحل دورة إدارة وتقييم الأداء الست؟",
+            "options": [
+                  "تحديد الأهداف ومعايير الأداء، متابعة الأداء وجمع الشواهد، قياس النتائج والجدارات، مناقشة نتائج التقييم، إعداد خطة تحسين وتطوير، متابعة التحسن بصورة مستمرة",
+                  "قياس النتائج، ثم تحديد الأهداف في نهاية العام، ثم صرف المكافآت",
+                  "مناقشة النتائج دون جمع شواهد، ثم تحديد المعايير",
+                  "إعداد خطة التحسين قبل تحديد الأهداف ومعايير الأداء"
+            ],
+            "correctAnswer": "تحديد الأهداف ومعايير الأداء، متابعة الأداء وجمع الشواهد، قياس النتائج والجدارات، مناقشة نتائج التقييم، إعداد خطة تحسين وتطوير، متابعة التحسن بصورة مستمرة",
+            "explanation": "تبدأ الدورة بتحديد الأهداف والمعايير وتنتهي بمتابعة التحسن بصورة مستمرة بعد مناقشة النتائج وإعداد خطة التطوير.",
+            "source": "رابعاً: مراحل تقييم الأداء الوظيفي — صفحات 39 و 40"
+      },
+      {
+            "id": 42,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "9. تقييم الأداء الوظيفي",
+            "question": "ما الخطأ الذي يُعرف في تقييم الأداء بـ «تأثير الهالة»؟",
+            "options": [
+                  "الحكم على جميع جوانب أداء الموظف بناءً على تميزه أو ضعفه في جانب واحد",
+                  "إهمال أداء الموظف طوال العام والتركيز على ما حدث قبل موعد التقييم",
+                  "تأثر المقيم بعلاقته الشخصية بالموظف بدل الاستناد إلى شواهد محددة",
+                  "إصدار درجة نهائية دون مناقشة أسبابها مع الموظف"
+            ],
+            "correctAnswer": "الحكم على جميع جوانب أداء الموظف بناءً على تميزه أو ضعفه في جانب واحد",
+            "explanation": "من الأخطاء الستة الشائعة: التحيز الشخصي، وتأثير الهالة (التعميم من جانب واحد)، والتركيز على الأحداث الأخيرة، وغياب المعايير، وإهمال التغذية الراجعة، وعدم مراعاة ظروف العمل.",
+            "source": "سادساً: الأخطاء الشائعة في تقييم الأداء — صفحات 40 و 41"
+      },
+      {
+            "id": 43,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "9. تقييم الأداء الوظيفي",
+            "question": "التقييم المتوازن يجمع بين النتائج التي حققها الموظف، وكيفية تحقيقها (السلوك)، والقدرات التي يحتاج إلى تطويرها، مع مراعاة ظروف العمل والصلاحيات.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "صح",
+            "explanation": "صحيح؛ فالتقييم المتوازن لا يحوّل التقييم إلى مقارنة رقمية مجردة تتجاهل جودة السلوك أو ظروف العمل ونقص الموارد.",
+            "source": "خامساً: ما الذي ينبغي تقييمه؟ — صفحة 40"
+      },
+      {
+            "id": 44,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "10. الوصف الوظيفي",
+            "question": "بماذا يميز أرمسترونج بين «الوصف الوظيفي التقليدي» و«ملف الدور الوظيفي (Role Profile)»؟",
+            "options": [
+                  "الوصف التقليدي يركز على المهام، بينما يركز ملف الدور الوظيفي بدرجة أكبر على المسؤوليات والنتائج والجدارات المطلوبة",
+                  "ملف الدور الوظيفي يقتصر على المسمى الوظيفي والراتب فقط",
+                  "الوصف التقليدي يركز على النتائج والمؤشرات، وملف الدور يركز على الأنشطة اليومية",
+                  "لا فرق بينهما فكلاهما وثيقة واحدة للرواتب"
+            ],
+            "correctAnswer": "الوصف التقليدي يركز على المهام، بينما يركز ملف الدور الوظيفي بدرجة أكبر على المسؤوليات والنتائج والجدارات المطلوبة",
+            "explanation": "يميز أرمسترونج بين الوصف التقليدي (يركز على المهام) وملف الدور الوظيفي (يركز على المسؤوليات والنتائج والجدارات).",
+            "source": "الوصف الوظيفي (أولاً: مفهوم الوصف الوظيفي) — صفحة 42"
+      },
+      {
+            "id": 45,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "10. الوصف الوظيفي",
+            "question": "ما المكونات السبعة لبطاقة الوصف الوظيفي؟",
+            "options": [
+                  "البيانات التعريفية، الهدف العام، المسؤوليات والمهام الرئيسة، الصلاحيات الوظيفية، العلاقات الوظيفية، المؤهلات والخبرات والجدارات، ومؤشرات الأداء الرئيسة",
+                  "الاسم والراتب وساعات الدوام والإجازات والجزاءات فقط",
+                  "الهدف العام والمؤهلات الأكاديمية فقط دون صلاحيات أو مؤشرات أداء",
+                  "قائمة الأنشطة اليومية المعتادة منسوخة من منظمة أخرى"
+            ],
+            "correctAnswer": "البيانات التعريفية، الهدف العام، المسؤوليات والمهام الرئيسة، الصلاحيات الوظيفية، العلاقات الوظيفية، المؤهلات والخبرات والجدارات، ومؤشرات الأداء الرئيسة",
+            "explanation": "تتضمن بطاقة الوصف الوظيفي هذه المكونات السبعة المترابطة.",
+            "source": "ثالثاً: مكونات بطاقة الوصف الوظيفي — صفحات 43 و 44"
+      },
+      {
+            "id": 46,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "10. الوصف الوظيفي",
+            "question": "عند صياغة «المؤهلات والخبرات والجدارات» في الوصف الوظيفي، ما القاعدة المهنية الواجب مراعاتها؟",
+            "options": [
+                  "التمييز بين المتطلبات الأساسية والمفضلة، وألا تُفرض مؤهلات أكاديمية أو سنوات خبرة لا تقتضيها طبيعة العمل حتى لا تُستبعد كفاءات مناسبة دون مبرر مهني",
+                  "اشتراط أعلى شهادة أكاديمية وسنوات خبرة ممكنة لجميع الوظائف بغض النظر عن طبيعتها",
+                  "إهمال الجدارات السلوكية والاكتفاء بالمؤهل الأكاديمي",
+                  "استخدام عبارات عامة مثل القيام بجميع الأعمال اللازمة لنجاح الجمعية"
+            ],
+            "correctAnswer": "التمييز بين المتطلبات الأساسية والمفضلة، وألا تُفرض مؤهلات أكاديمية أو سنوات خبرة لا تقتضيها طبيعة العمل حتى لا تُستبعد كفاءات مناسبة دون مبرر مهني",
+            "explanation": "المبالغة في المؤهلات من الأخطاء الشائعة في كتابة الوصف الوظيفي لأنها تستبعد كفاءات مناسبة دون مبرر.",
+            "source": "مكونات الوصف الوظيفي والأخطاء الشائعة — صفحات 44 و 47"
+      },
+      {
+            "id": 47,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "10. الوصف الوظيفي",
+            "question": "ما الترتيب الصحيح لخطوات إعداد بطاقة الوصف الوظيفي الست؟",
+            "options": [
+                  "دراسة أهداف الجمعية وهيكلها، تحليل الوظيفة وجمع المعلومات، تحديد الغرض والنتائج، صياغة المهام والمسؤوليات والصلاحيات، تحديد المؤهلات والجدارات، ثم تحديد مؤشرات الأداء ومراجعة البطاقة",
+                  "نسخ بطاقة جاهزة، ثم تعيين الموظف، ثم تحديد أهداف الجمعية",
+                  "صياغة المهام أولاً قبل دراسة الهيكل التنظيمي أو تحليل الوظيفة",
+                  "تحديد المؤشرات قبل معرفة الغرض من الوظيفة"
+            ],
+            "correctAnswer": "دراسة أهداف الجمعية وهيكلها، تحليل الوظيفة وجمع المعلومات، تحديد الغرض والنتائج، صياغة المهام والمسؤوليات والصلاحيات، تحديد المؤهلات والجدارات، ثم تحديد مؤشرات الأداء ومراجعة البطاقة",
+            "explanation": "تبدأ المنهجية بفهم أهداف الجمعية وهيكلها حتى لا تُصاغ المسؤوليات بمعزل عن احتياجات المنظمة، وتنتهي بتحديد المؤشرات والمراجعة والتحديث الدوري.",
+            "source": "رابعاً: خطوات كتابة الوصف الوظيفي — صفحات 44 و 45"
+      },
+      {
+            "id": 48,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "10. الوصف الوظيفي",
+            "question": "من الأخطاء الشائعة في الوصف الوظيفي: النسخ من منظمات أخرى، والتركيز على الأنشطة دون النتائج، وعدم توافق المسؤوليات مع الصلاحيات.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "صح",
+            "explanation": "صحيح؛ فهذه من الأخطاء الستة الشائعة التي تؤدي إلى تداخل المهام وصعوبة تقييم الأداء.",
+            "source": "سادساً: أخطاء شائعة في كتابة الوصف الوظيفي — صفحة 47"
+      },
+      {
+            "id": 49,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "11. الرفاه الوظيفي",
+            "question": "ما المفهوم الشامل لـ «الرفاه الوظيفي (Employee Wellbeing)»؟",
+            "options": [
+                  "حالة من السلامة والرضا والتوازن يشعر بها الموظف نتيجة توافر ظروف عمل صحية ونفسية واجتماعية ومهنية مناسبة، ويشمل جودة القيادة وعدالة التعامل وملاءمة أعباء العمل والأمان الوظيفي والتوازن، ولا يقتصر على وسائل الراحة أو الترفيه",
+                  "توفير وجبات أسبوعية ورحلات ترفيهية وهدايا في المناسبات فقط",
+                  "إلغاء معايير تقييم الأداء وتخفيف جميع المهام الوظيفية",
+                  "زيادة الرواتب فقط دون النظر لضغوط العمل أو العلاقات المهنية"
+            ],
+            "correctAnswer": "حالة من السلامة والرضا والتوازن يشعر بها الموظف نتيجة توافر ظروف عمل صحية ونفسية واجتماعية ومهنية مناسبة، ويشمل جودة القيادة وعدالة التعامل وملاءمة أعباء العمل والأمان الوظيفي والتوازن، ولا يقتصر على وسائل الراحة أو الترفيه",
+            "explanation": "لا يقتصر الرفاه الوظيفي على الأنشطة الترفيهية أو المكاتب المريحة، بل يرتبط بجودة تجربة الموظف كاملة كما يؤكد مايكل أرمسترونج وإطار CIPD.",
+            "source": "الرفاه الوظيفي (أولاً: مفهوم الرفاه الوظيفي) — صفحات 48 و 49"
+      },
+      {
+            "id": 50,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "11. الرفاه الوظيفي",
+            "question": "كم عدد أبعاد الرفاه الوظيفي المستندة إلى إطار CIPD، وما هي؟",
+            "options": [
+                  "سبعة أبعاد: الصحي والجسدي، والنفسي والعاطفي، والاجتماعي والعلاقات المهنية، والمهني وجودة العمل، والمالي، والتوازن بين العمل والحياة الشخصية، والقيمي والأخلاقي",
+                  "ثلاثة أبعاد فقط: المالي والترفيهي والجسدي",
+                  "أربعة أبعاد: الرواتب، والإجازات، والمكاتب، والهدايا",
+                  "خمسة أبعاد تقتصر على الجانب الصحي والنفسي فقط"
+            ],
+            "correctAnswer": "سبعة أبعاد: الصحي والجسدي، والنفسي والعاطفي، والاجتماعي والعلاقات المهنية، والمهني وجودة العمل، والمالي، والتوازن بين العمل والحياة الشخصية، والقيمي والأخلاقي",
+            "explanation": "تتضمن الأطر المهنية المستندة إلى CIPD سبعة أبعاد متكاملة للرفاه الوظيفي.",
+            "source": "ثالثاً: أبعاد الرفاه الوظيفي — صفحات 49 إلى 52"
+      },
+      {
+            "id": 51,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "11. الرفاه الوظيفي",
+            "question": "ماذا يعني «الرفاه المالي» ضمن أبعاد الرفاه الوظيفي؟",
+            "options": [
+                  "قدرة الموظف على إدارة التزاماته المالية والشعور بدرجة مناسبة من الأمان المالي؛ ولا يعني بالضرورة رواتب مرتفعة بل يتضمن عدالة الرواتب وانتظام صرفها ووضوح المزايا والشفافية",
+                  "صرف رواتب مرتفعة تتجاوز إمكانات الجمعية المالية",
+                  "تقديم هدايا عينية في المناسبات دون وضوح سياسة المكافآت",
+                  "إلغاء البدلات والحوافز المرتبطة بالأداء"
+            ],
+            "correctAnswer": "قدرة الموظف على إدارة التزاماته المالية والشعور بدرجة مناسبة من الأمان المالي؛ ولا يعني بالضرورة رواتب مرتفعة بل يتضمن عدالة الرواتب وانتظام صرفها ووضوح المزايا والشفافية",
+            "explanation": "يرتبط الرفاه المالي بالعدالة والشفافية وانتظام الصرف وتوفير المساندة المناسبة وفق إمكانات الجمعية.",
+            "source": "أبعاد الرفاه الوظيفي (5. الرفاه المالي) — صفحة 51"
+      },
+      {
+            "id": 52,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "11. الرفاه الوظيفي",
+            "question": "من يتحمل المسؤولية عن الرفاه الوظيفي، وما الفرق بين «مبادرات الرفاه» و«استراتيجية الرفاه»؟",
+            "options": [
+                  "الرفاه مسؤولية مشتركة لكن الجمعية تتحمل المسؤولية الأساسية عن تصميم بيئة العمل؛ وتقتصر المبادرات على الأنشطة الاجتماعية والرياضية، بينما تعالج الاستراتيجية جذور المشكلات في تصميم العمل والقيادة والثقافة والأنظمة",
+                  "الرفاه مسؤولية الموظف وحده في إدارة ضغوطه دون تدخل من الجمعية",
+                  "استراتيجية الرفاه تعني تنظيم الرحلات الترفيهية فقط",
+                  "الجمعية غير مسؤولة عن أعباء العمل أو عدالة القيادة"
+            ],
+            "correctAnswer": "الرفاه مسؤولية مشتركة لكن الجمعية تتحمل المسؤولية الأساسية عن تصميم بيئة العمل؛ وتقتصر المبادرات على الأنشطة الاجتماعية والرياضية، بينما تعالج الاستراتيجية جذور المشكلات في تصميم العمل والقيادة والثقافة والأنظمة",
+            "explanation": "تؤكد إرشادات CIPD أهمية المنهج الشامل والوقائي الذي يعالج جذور المشكلات في القيادة وتصميم العمل والأنظمة.",
+            "source": "رابعاً: هل الرفاه مسؤولية الموظف أم الجمعية؟ — صفحة 52"
+      },
+      {
+            "id": 53,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "11. الرفاه الوظيفي",
+            "question": "يكفي الاعتماد على مؤشر واحد (مثل معدل الغياب) للحكم على مستوى الرفاه الوظيفي في الجمعية، ولا يلزم الحفاظ على سرية البيانات الصحية والشخصية.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ لا ينبغي الاعتماد على مؤشر واحد للحكم على الرفاه الوظيفي، كما يجب المحافظة على سرية المعلومات الشخصية والصحية عند جمع البيانات وتحليلها.",
+            "source": "سادساً: مؤشرات قياس الرفاه الوظيفي — صفحة 53"
+      },
+      {
+            "id": 54,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "12. استراتيجيات التحفيز والمكافآت",
+            "question": "ما الفرق بين «التحفيز» و«المكافآت» و«التعويضات»؟",
+            "options": [
+                  "التحفيز تنمية رغبة الموظف واستعداده لبذل الجهد والإنجاز، والمكافآت ما يحصل عليه مقابل أدائه أو مساهماته المتميزة، والتعويضات تشمل الرواتب والأجور والبدلات والمزايا",
+                  "التعويضات هي التحفيز غير المالي فقط، والمكافآت هي الراتب الأساسي",
+                  "التحفيز يقتصر على العقوبات والخصومات، والتعويضات تقتصر على مكافأة نهاية الخدمة",
+                  "لا فرق بينها فجميعها تعني الراتب الشهري الأساسي"
+            ],
+            "correctAnswer": "التحفيز تنمية رغبة الموظف واستعداده لبذل الجهد والإنجاز، والمكافآت ما يحصل عليه مقابل أدائه أو مساهماته المتميزة، والتعويضات تشمل الرواتب والأجور والبدلات والمزايا",
+            "explanation": "وضحت الفقرة الأولى الفروق الدقيقة بين المفاهيم الثلاثة ضمن استراتيجيات التحفيز والمكافآت والتعويضات.",
+            "source": "استراتيجيات التحفيز والمكافآت (أولاً: المفهوم) — صفحة 55"
+      },
+      {
+            "id": 55,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "12. استراتيجيات التحفيز والمكافآت",
+            "question": "ما المقصود بـ «استراتيجية المكافآت الشاملة (Total Reward Strategy)» التي يؤكد عليها أرمسترونج وإرشادات CIPD؟",
+            "options": [
+                  "منظومة متكاملة تجمع بين الرواتب والمكافآت والمزايا المالية وغير المالية، وفرص التطوير، وجودة بيئة العمل، والتقدير، والاستقلالية المهنية بما ينسجم مع أهداف المنظمة وقدرتها المالية",
+                  "الاعتماد على الرواتب والمكافآت المالية وحدها دون أي مزايا غير مالية",
+                  "استبدال الرواتب المستحقة بشهادات شكر وتقدير فقط",
+                  "توزيع المكافآت بالتساوي على جميع الموظفين بغض النظر عن أدائهم"
+            ],
+            "correctAnswer": "منظومة متكاملة تجمع بين الرواتب والمكافآت والمزايا المالية وغير المالية، وفرص التطوير، وجودة بيئة العمل، والتقدير، والاستقلالية المهنية بما ينسجم مع أهداف المنظمة وقدرتها المالية",
+            "explanation": "تجمع استراتيجية المكافآت الشاملة بين المقابل المالي والمزايا غير المالية وفرص النمو وبيئة العمل بدلاً من التعامل مع كل وسيلة بصورة منفصلة.",
+            "source": "استراتيجيات التحفيز والمكافآت (ثالثاً: 5. المكافآت الشاملة) — صفحات 55 و 58"
+      },
+      {
+            "id": 56,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "12. استراتيجيات التحفيز والمكافآت",
+            "question": "ما الشرط الأساسي لنجاح «استراتيجية المكافآت المرتبطة بالأداء» وتجنب آثارها السلبية؟",
+            "options": [
+                  "وجود مؤشرات عادلة وقابلة للتحقق تربط المكافأة بجودة الأداء والسلوك المهني والقيم، حتى لا تشجع الموظفين على تحقيق الأرقام على حساب الجودة أو التعاون",
+                  "ربط المكافأة بالأرقام الكمية وحدها دون النظر للجودة أو السلوك",
+                  "توزيعها بناءً على الأقدمية أو العلاقة الشخصية مع المدير",
+                  "منحها سراً دون معايير واضحة ومعلنة"
+            ],
+            "correctAnswer": "وجود مؤشرات عادلة وقابلة للتحقق تربط المكافأة بجودة الأداء والسلوك المهني والقيم، حتى لا تشجع الموظفين على تحقيق الأرقام على حساب الجودة أو التعاون",
+            "explanation": "إذا غابت المعايير العادلة والشاملة، قد تشجع المكافآت الموظفين على تحقيق النتائج الرقمية على حساب الجودة أو التعاون.",
+            "source": "استراتيجيات التحفيز والمكافآت (ثالثاً: 2. المكافآت المرتبطة بالأداء) — صفحات 56 و 57"
+      },
+      {
+            "id": 57,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "12. استراتيجيات التحفيز والمكافآت",
+            "question": "يجوز للجمعية استخدام التحفيز غير المالي (مثل التقدير والمشاركة) بديلاً عن الحقوق المالية المستحقة والعدالة في الأجور.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ ينص البند خامساً صراحة على أنه «من المهم ألا تستخدم الجمعية التحفيز غير المالي بديلًا عن الحقوق المالية المستحقة أو العدالة في الأجور، وإنما وسيلة مكملة لتعزيز تجربة الموظف وأدائه».",
+            "source": "خامساً: هل التحفيز مسؤولية الجمعية أم الموظف؟ — صفحة 59"
+      },
+      {
+            "id": 58,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "12. استراتيجيات التحفيز والمكافآت",
+            "question": "ما الخطوات الخمس لتصميم استراتيجية التحفيز والمكافآت في الجمعية؟",
+            "options": [
+                  "تشخيص واقع التحفيز والرضا، تحديد فلسفة المكافآت ومعايير العدالة، اختيار مزيج وسائل التحفيز المناسبة، ربط التحفيز بالأداء والقيم المؤسسية، وقياس النتائج والتحسين المستمر",
+                  "زيادة الرواتب عشوائياً ثم إقامة حفل تكريم سنوي",
+                  "توزيع أي فائض مالي بالتساوي على الجميع دون دراسة احتياجات",
+                  "الاقتصار على تقليد سلم رواتب القطاع التجاري دون مراعاة الاستدامة المالية"
+            ],
+            "correctAnswer": "تشخيص واقع التحفيز والرضا، تحديد فلسفة المكافآت ومعايير العدالة، اختيار مزيج وسائل التحفيز المناسبة، ربط التحفيز بالأداء والقيم المؤسسية، وقياس النتائج والتحسين المستمر",
+            "explanation": "تتدرج خطوات تصميم الاستراتيجية من التشخيص وتحديد معايير العدالة إلى اختيار المزيج المناسب وربطه بالأداء والقيم ثم قياس الأثر وضمان الاستدامة المالية.",
+            "source": "رابعاً: كيف تصمم الجمعية استراتيجية للتحفيز والمكافآت؟ — صفحات 58 و 59"
+      }
+];
+
+    // =========================================================================
+    // حالة التطبيق والمتغيرات
+    // =========================================================================
+    const TOTAL_SECONDS = 90 * 60;
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let sessionQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let flaggedIds = new Set();
+    let isSubmitted = false;
+    let currentFilter = "all";
+
+    // عناصر DOM
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerText = document.getElementById("timerText");
+    const timerAlertBanner = document.getElementById("timerAlertBanner");
+    const examView = document.getElementById("examView");
+    const resultsView = document.getElementById("resultsView");
+    const progressText = document.getElementById("progressText");
+    const answeredCountText = document.getElementById("answeredCountText");
+    const progressFill = document.getElementById("progressFill");
+    const questionBadges = document.getElementById("questionBadges");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const instantFeedbackBadge = document.getElementById("instantFeedbackBadge");
+    const flagBtn = document.getElementById("flagBtn");
+    const finishBtn = document.getElementById("finishBtn");
+    const sidebarFinishBtn = document.getElementById("sidebarFinishBtn");
+    const navGrid = document.getElementById("navGrid");
+    const retakeBtn = document.getElementById("retakeBtn");
+    const summaryGrid = document.getElementById("summaryGrid");
+    const resultSubtext = document.getElementById("resultSubtext");
+    const sectionAnalysisContainer = document.getElementById("sectionAnalysisContainer");
+    const reviewList = document.getElementById("reviewList");
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      localStorage.setItem("hr_strategies_theme", theme);
+      themeToggleBtn.textContent = theme === "dark" ? "☀️ الوضع النهاري" : "🌙 الوضع الليلي";
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem("hr_strategies_theme");
+      if (saved === "dark" || saved === "light") {
+        applyTheme(saved);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        applyTheme("dark");
+      } else {
+        applyTheme("light");
+      }
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      const current = htmlEl.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      remainingSeconds = TOTAL_SECONDS;
+      timerAlertBanner.className = "alert-banner";
+      timerAlertBanner.textContent = "";
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (isSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        remainingSeconds--;
+        updateTimerUI();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      timerText.textContent = formatTime(Math.max(0, remainingSeconds));
+      timerDisplay.classList.remove("warning", "critical");
+
+      if (remainingSeconds <= 300) {
+        timerDisplay.classList.add("critical");
+        timerAlertBanner.className = "alert-banner show critical";
+        timerAlertBanner.textContent = "تنبيه عاجل: تبقى أقل من 5 دقائق على انتهاء وقت الاختبار!";
+      } else if (remainingSeconds <= 600) {
+        timerDisplay.classList.add("warning");
+        timerAlertBanner.className = "alert-banner show warning";
+        timerAlertBanner.textContent = "تنبيه: تبقى أقل من 10 دقائق على انتهاء وقت الاختبار.";
+      }
+    }
+
+    function getStartPage(source) {
+      const m = String(source || "").match(/(?:صفحة|صفحتا|صفحات)\s*(\d+)/);
+      return m ? parseInt(m[1], 10) : 999;
+    }
+
+    function prepareSession() {
+      sessionQuestions = [...QUESTION_BANK]
+        .sort((a, b) => getStartPage(a.source) - getStartPage(b.source) || a.id - b.id)
+        .map((q) => {
+          const shuffledOptions = q.type === "tf" ? [...q.options] : shuffleArray(q.options);
+          return { ...q, shuffledOptions };
+        });
+      currentIndex = 0;
+      userAnswers = {};
+      flaggedIds = new Set();
+      isSubmitted = false;
+      currentFilter = "all";
+
+      examView.classList.remove("hidden");
+      resultsView.classList.add("hidden");
+      renderNavGrid();
+      renderQuestion();
+      startTimer();
+    }
+
+    function getTypeLabel(type) {
+      if (type === "mcq") return "اختيار من متعدد";
+      if (type === "tf") return "صح / خطأ";
+      return "مسألة حسابية";
+    }
+
+    function getDiffClass(diff) {
+      if (diff === "سهل") return "badge-diff-easy";
+      if (diff === "متوسط") return "badge-diff-medium";
+      return "badge-diff-hard";
+    }
+
+    function renderQuestion() {
+      const q = sessionQuestions[currentIndex];
+      const total = sessionQuestions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+
+      progressText.textContent = `السؤال ${currentIndex + 1} من ${total}`;
+      answeredCountText.textContent = `تمت الإجابة عن ${answeredCount} من ${total} سؤالاً`;
+      progressFill.style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+      questionBadges.innerHTML = `
+        <span class="badge badge-type">${getTypeLabel(q.type)}</span>
+        <span class="badge ${getDiffClass(q.difficulty)}">المستوى: ${q.difficulty}</span>
+        <span class="badge badge-section">${q.section}</span>
+      `;
+
+      questionText.textContent = `${currentIndex + 1}. ${q.question}`;
+
+      optionsContainer.innerHTML = "";
+      q.shuffledOptions.forEach((opt, idx) => {
+        const inputId = `q_${q.id}_opt_${idx}`;
+        const label = document.createElement("label");
+        label.className = "option-label";
+        label.setAttribute("for", inputId);
+
+        const isChecked = userAnswers[q.id] === opt;
+        if (isChecked) label.classList.add("selected");
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `question_${q.id}`;
+        radio.id = inputId;
+        radio.value = opt;
+        radio.checked = isChecked;
+
+        radio.addEventListener("change", () => {
+          userAnswers[q.id] = opt;
+          renderQuestion();
+          renderNavGrid();
+        });
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = opt;
+
+        label.appendChild(radio);
+        label.appendChild(textSpan);
+        optionsContainer.appendChild(label);
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === total - 1;
+
+      const userAns = userAnswers[q.id];
+      if (userAns !== undefined) {
+        const isCorrect = userAns === q.correctAnswer;
+        instantFeedbackBadge.className = `instant-feedback ${isCorrect ? "correct" : "incorrect"}`;
+        instantFeedbackBadge.textContent = isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة خاطئة";
+      } else {
+        instantFeedbackBadge.className = "instant-feedback hidden";
+        instantFeedbackBadge.textContent = "";
+      }
+
+      const isFlagged = flaggedIds.has(q.id);
+      flagBtn.classList.toggle("active", isFlagged);
+      flagBtn.textContent = isFlagged ? "🚩 مُعلّم للمراجعة (إلغاء)" : "🚩 تعليم للمراجعة";
+
+      renderNavGrid();
+    }
+
+    function renderNavGrid() {
+      const sidePrevBtn = document.getElementById("sidePrevBtn");
+      const sideNextBtn = document.getElementById("sideNextBtn");
+      const sideCurrentNum = document.getElementById("sideCurrentNum");
+      const sideTotalText = document.getElementById("sideTotalText");
+      const sideStatusText = document.getElementById("sideStatusText");
+      const total = sessionQuestions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      if (sideCurrentNum) sideCurrentNum.textContent = currentIndex + 1;
+      if (sideTotalText) sideTotalText.textContent = `من ${total}`;
+      if (sideStatusText) sideStatusText.textContent = `مجاب: ${answeredCount} | للمراجعة: ${flaggedIds.size}`;
+      if (sidePrevBtn) {
+        sidePrevBtn.disabled = currentIndex === 0;
+        sidePrevBtn.onclick = () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } };
+      }
+      if (sideNextBtn) {
+        sideNextBtn.disabled = currentIndex === total - 1;
+        sideNextBtn.onclick = () => { if (currentIndex < total - 1) { currentIndex++; renderQuestion(); } };
+      }
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < sessionQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    flagBtn.addEventListener("click", () => {
+      const q = sessionQuestions[currentIndex];
+      if (flaggedIds.has(q.id)) {
+        flaggedIds.delete(q.id);
+      } else {
+        flaggedIds.add(q.id);
+      }
+      renderQuestion();
+    });
+
+    function getGrade(percentage) {
+      if (percentage >= 90) return "ممتاز";
+      if (percentage >= 80) return "جيد جداً";
+      if (percentage >= 70) return "جيد";
+      if (percentage >= 60) return "مقبول";
+      return "راسب";
+    }
+
+    function handleFinishClick() {
+      const unanswered = sessionQuestions.length - Object.keys(userAnswers).length;
+      const msg = unanswered > 0
+        ? `لديك ${unanswered} سؤالاً لم تتم الإجابة عنه بعد. هل تريد إنهاء الاختبار وتسليم الإجابات؟`
+        : "هل أنت متأكد من إنهاء الاختبار وعرض النتيجة؟";
+      if (window.confirm(msg)) {
+        submitExam(false);
+      }
+    }
+
+    finishBtn.addEventListener("click", handleFinishClick);
+    sidebarFinishBtn.addEventListener("click", handleFinishClick);
+
+    function submitExam(autoSubmitted) {
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      timerAlertBanner.className = "alert-banner";
+
+      examView.classList.add("hidden");
+      resultsView.classList.remove("hidden");
+
+      const total = sessionQuestions.length;
+      let correctCount = 0;
+      const sectionStats = {};
+
+      sessionQuestions.forEach((q) => {
+        if (!sectionStats[q.section]) {
+          sectionStats[q.section] = { total: 0, correct: 0 };
+        }
+        sectionStats[q.section].total++;
+        if (userAnswers[q.id] === q.correctAnswer) {
+          correctCount++;
+          sectionStats[q.section].correct++;
+        }
+      });
+
+      const percentage = Math.round((correctCount / total) * 100);
+      const grade = getGrade(percentage);
+      const spentSeconds = TOTAL_SECONDS - Math.max(0, remainingSeconds);
+      const spentMin = Math.floor(spentSeconds / 60);
+      const spentSec = spentSeconds % 60;
+
+      resultSubtext.textContent = autoSubmitted
+        ? "انتهى الوقت المحدد (90 دقيقة) وتم تسليم الاختبار تلقائياً."
+        : `تم تسليم الاختبار في ${spentMin} دقيقة و ${spentSec} ثانية.`;
+
+      summaryGrid.innerHTML = `
+        <div class="stat-box">
+          <div class="stat-value">${correctCount} / ${total}</div>
+          <div class="stat-label">الدرجة النهائية</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">${percentage}%</div>
+          <div class="stat-label">النسبة المئوية</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">${grade}</div>
+          <div class="stat-label">التقدير</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">${total - correctCount}</div>
+          <div class="stat-label">إجابات خاطئة / متروكة</div>
+        </div>
+      `;
+
+      sectionAnalysisContainer.innerHTML = "";
+      Object.entries(sectionStats).forEach(([sec, stat]) => {
+        const pct = Math.round((stat.correct / stat.total) * 100);
+        const row = document.createElement("div");
+        row.className = "section-row";
+        row.innerHTML = `
+          <div class="section-row-head">
+            <span>${sec}</span>
+            <span>${stat.correct} من ${stat.total} (${pct}%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${pct}%; background-color: ${pct >= 60 ? "var(--success)" : "var(--danger)"};"></div>
+          </div>
+        `;
+        sectionAnalysisContainer.appendChild(row);
+      });
+
+      renderReviewList();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList() {
+      reviewList.innerHTML = "";
+      const filtered = sessionQuestions.filter((q) => {
+        const isCorrect = userAnswers[q.id] === q.correctAnswer;
+        if (currentFilter === "incorrect") return !isCorrect;
+        if (currentFilter === "flagged") return flaggedIds.has(q.id);
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        reviewList.innerHTML = `<p style="color: var(--text-muted);">لا توجد أسئلة مطابقة لهذا الفلتر.</p>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const userAns = userAnswers[q.id];
+        const isCorrect = userAns === q.correctAnswer;
+        const originalNum = sessionQuestions.indexOf(q) + 1;
+
+        const item = document.createElement("div");
+        item.className = `review-item ${isCorrect ? "correct" : "incorrect"}`;
+        item.innerHTML = `
+          <div class="question-badges">
+            <span class="badge badge-type">${getTypeLabel(q.type)}</span>
+            <span class="badge ${getDiffClass(q.difficulty)}">${q.difficulty}</span>
+            <span class="badge badge-section">${q.section}</span>
+            <span class="badge" style="background-color: ${isCorrect ? "var(--success-soft)" : "var(--danger-soft)"}; color: ${isCorrect ? "var(--success)" : "var(--danger)"};">
+              ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}
+            </span>
+          </div>
+          <p style="font-weight: 700; margin: 8px 0;">${originalNum}. ${q.question}</p>
+          <p style="margin: 4px 0;"><strong>إجابتك:</strong> ${userAns !== undefined ? userAns : "لم تتم الإجابة"}</p>
+          <p style="margin: 4px 0; color: var(--success);"><strong>الإجابة الصحيحة:</strong> ${q.correctAnswer}</p>
+          <div class="review-explanation">
+            <strong>الشرح والتبرير:</strong> ${q.explanation}
+            <div class="review-source">الموضع في الملف: ${q.source}</div>
+          </div>
+        `;
+        reviewList.appendChild(item);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderReviewList();
+      });
+    });
+
+    retakeBtn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelector('.filter-btn[data-filter="all"]').classList.add("active");
+      prepareSession();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // تشغيل مبدئي
+    initTheme();
+    prepareSession();
+  </script>
+</body>
+</html>
