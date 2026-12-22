@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة الأسئلة والإجابات — الابتكار وريادة الأعمال</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-muted: #f0f3f7;
+      --bg-hover: #e8eef5;
+      --text-main: #18212f;
+      --text-secondary: #4a5568;
+      --text-muted: #6b7280;
+      --border-color: #dbe2ea;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0f172a;
+      --bg-card: #1e293b;
+      --bg-muted: #273449;
+      --bg-hover: #334155;
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin-inline: auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { background-color: var(--bg-hover); }
+    .btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-reveal {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+      padding: 11px 22px;
+      font-size: 1rem;
+    }
+    .btn-reveal:hover:not(:disabled) {
+      filter: brightness(0.92);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin-inline: auto;
+      padding: 20px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .progress-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--bg-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .badge-type { background-color: var(--primary-soft); color: var(--primary); }
+    .badge-section { background-color: var(--bg-muted); color: var(--text-secondary); }
+    .badge-diff-easy { background-color: var(--success-soft); color: var(--success); }
+    .badge-diff-medium { background-color: var(--warning-soft); color: var(--warning); }
+    .badge-diff-hard { background-color: var(--danger-soft); color: var(--danger); }
+
+    .question-title {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin: 0 0 20px;
+      color: var(--text-main);
+    }
+
+    .answer-box {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background-color: var(--success-soft);
+      border: 1.5px solid var(--success);
+    }
+
+    .answer-box.hidden { display: none; }
+
+    .answer-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--success);
+      margin-bottom: 6px;
+    }
+
+    .answer-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 12px;
+    }
+
+    .answer-explanation {
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .answer-source {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .question-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sidebar-card {
+      position: sticky;
+      top: 86px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .nav-btn {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-muted);
+      color: var(--text-main);
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .nav-btn.revealed {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .nav-btn.current {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 1px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">مراجعة الأسئلة والإجابات — الابتكار وريادة الأعمال</h1>
+        <p class="brand-sub">وضع الاستذكار السريع (60 سؤالاً بدون اختيارات — إظهار الإجابة الصحيحة عند الطلب)</p>
+      </div>
+      <div class="header-controls">
+        <button id="toggleAllBtn" type="button" class="btn">👁️ إظهار إجابة دائماً: متوقف</button>
+        <button id="themeToggleBtn" type="button" class="btn">🌙 الوضع الليلي</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="progress-card">
+      <div class="progress-meta">
+        <span id="progressText">السؤال 1 من 67</span>
+        <span id="revealedCountText">تمت مراجعة 0 من 60 سؤالاً</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <article class="card" aria-live="polite">
+        <div id="questionBadges" class="question-badges"></div>
+        <h2 id="questionText" class="question-title"></h2>
+
+        <div>
+          <button id="revealBtn" type="button" class="btn btn-reveal">👁️ إظهار الإجابة الصحيحة</button>
+        </div>
+
+        <div id="answerBox" class="answer-box hidden">
+          <div class="answer-label">✓ الإجابة الصحيحة:</div>
+          <p id="answerText" class="answer-text"></p>
+          <div class="answer-explanation">
+            <strong>الشرح والتبرير:</strong> <span id="explanationText"></span>
+            <div id="sourceText" class="answer-source"></div>
+          </div>
+        </div>
+
+        <div class="question-actions">
+          <div class="nav-group">
+            <button id="prevBtn" type="button" class="btn">السابق</button>
+            <button id="nextBtn" type="button" class="btn btn-primary">التالي</button>
+          </div>
+        </div>
+      </article>
+
+      <aside class="card sidebar-card">
+        <h3 style="margin: 0 0 6px; font-size: 1rem;">التنقل بين الأسئلة</h3>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0;">
+          <button id="sidePrevBtn" type="button" class="btn" aria-label="السؤال السابق" style="font-size: 1.2rem; padding: 10px 16px;">→</button>
+          <div style="text-align: center; flex: 1;">
+            <div id="sideCurrentNum" style="font-size: 1.6rem; font-weight: 800; color: var(--primary); line-height: 1.2;">1</div>
+            <div id="sideTotalText" style="font-size: 0.82rem; color: var(--text-muted);">من 60</div>
+          </div>
+          <button id="sideNextBtn" type="button" class="btn btn-primary" aria-label="السؤال التالي" style="font-size: 1.2rem; padding: 10px 16px;">←</button>
+        </div>
+        <div id="navGrid" class="hidden"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const QUESTION_BANK = [
+      {
+            "id": 1,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "أولاً: الصح والخطأ",
+            "question": "تقتصر ريادة الأعمال على تأسيس المشروعات التجارية الجديدة.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "العبارة خاطئة؛ إذ لا تقتصر ريادة الأعمال على تأسيس المشروعات التجارية الجديدة، بل تشمل تطوير حلول ومبادرات مبتكرة في مجالات متعددة منها الريادة الاجتماعية والتنموية.",
+            "source": "أولاً: الصح والخطأ (سؤال 1) — صفحة 1"
+      },
+      {
+            "id": 2,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "أولاً: الصح والخطأ",
+            "question": "يمثل الإبداع توليد الأفكار الجديدة، بينما يمثل الابتكار تحويلها إلى حلول قابلة للتطبيق وتضيف قيمة فعلية.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "صح",
+            "explanation": "العبارة صحيحة؛ الإبداع يركز على توليد الأفكار الجديدة، أما الابتكار فيحوّل تلك الأفكار إلى منتجات أو خدمات أو عمليات أو ممارسات قابلة للاستخدام وتضيف قيمة فعلية.",
+            "source": "أولاً: الصح والخطأ (سؤال 2) — صفحة 1"
+      },
+      {
+            "id": 3,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "أولاً: الصح والخطأ",
+            "question": "تتمثل الأولوية الأساسية في ريادة الأعمال الاجتماعية في تعظيم الأرباح المالية بصرف النظر عن الأثر الاجتماعي.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "العبارة خاطئة؛ فالأولوية الأساسية في ريادة الأعمال الاجتماعية هي معالجة المشكلات الاجتماعية والتنموية وإنتاج أثر مستدام قابل للقياس.",
+            "source": "أولاً: الصح والخطأ (سؤال 3) — صفحة 1"
+      },
+      {
+            "id": 4,
+            "type": "tf",
+            "difficulty": "متوسط",
+            "section": "أولاً: الصح والخطأ",
+            "question": "تقوم الاستراتيجية الريادية على الجمع بين وضوح الاتجاه والمرونة في التنفيذ.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "صح",
+            "explanation": "العبارة صحيحة؛ الاستراتيجية الريادية تجمع بين وضوح الاتجاه والأهداف من جهة والمرونة في التنفيذ والتكيف مع الفرص من جهة أخرى.",
+            "source": "أولاً: الصح والخطأ (سؤال 4) — صفحة 1"
+      },
+      {
+            "id": 5,
+            "type": "tf",
+            "difficulty": "متوسط",
+            "section": "أولاً: الصح والخطأ",
+            "question": "يشترط التوسع في الأثر الاجتماعي زيادة عدد موظفي المنظمة وفروعها.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "العبارة خاطئة؛ يمكن التوسع في الأثر الاجتماعي عبر الشراكات أو الامتياز الاجتماعي أو الحلول الرقمية دون اشتراط زيادة عدد الموظفين والفروع.",
+            "source": "أولاً: الصح والخطأ (سؤال 5) — صفحة 1"
+      },
+      {
+            "id": 6,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "أولاً: الصح والخطأ",
+            "question": "يمكن للمشروعات الصغيرة والمتوسطة أن تسهم في التنمية المجتمعية وتوليد فرص العمل وتحسين الدخل.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "صح",
+            "explanation": "العبارة صحيحة؛ فمن أبرز الأدوار التنموية للمشروعات الصغيرة والمتوسطة توفير فرص العمل وتنويع مصادر الدخل وتحسين المستوى الاقتصادي.",
+            "source": "أولاً: الصح والخطأ (سؤال 6) — صفحة 1"
+      },
+      {
+            "id": 7,
+            "type": "tf",
+            "difficulty": "متوسط",
+            "section": "أولاً: الصح والخطأ",
+            "question": "تحتاج مراحل دورة حياة المشروع الريادي إلى القرارات الإدارية والمالية نفسها.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "العبارة خاطئة؛ فكل مرحلة من مراحل دورة حياة المشروع الريادي (التأسيس، النمو، التوسع، الاستدامة) تتطلب قرارات إدارية ومالية مختلفة تناسب طبيعتها.",
+            "source": "أولاً: الصح والخطأ (سؤال 7) — صفحة 1"
+      },
+      {
+            "id": 8,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "أولاً: الصح والخطأ",
+            "question": "تساعد خطة العمل على اختبار قدرة المشروع على الانتقال من الفكرة إلى التنفيذ والاستدامة.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "صح",
+            "explanation": "العبارة صحيحة؛ خطة العمل وثيقة متكاملة توضح فكرة المشروع وأهدافه وسوقه وخططه وموارده ومخاطره وتختبر قدرته على الانتقال للتنفيذ والاستدامة.",
+            "source": "أولاً: الصح والخطأ (سؤال 8) — صفحة 1"
+      },
+      {
+            "id": 9,
+            "type": "tf",
+            "difficulty": "متوسط",
+            "section": "أولاً: الصح والخطأ",
+            "question": "يكون المستفيد من المشروع الاجتماعي دائماً هو العميل الذي يدفع مقابل الخدمة.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "العبارة خاطئة؛ في المشروعات الاجتماعية قد يختلف المستفيد الذي يتلقى الأثر والخدمة عن العميل أو الممول الذي يدفع مقابلها.",
+            "source": "أولاً: الصح والخطأ (سؤال 9) — صفحة 1"
+      },
+      {
+            "id": 10,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "أولاً: الصح والخطأ",
+            "question": "تساعد التجزئة السوقية على تحديد الفئات المختلفة واختيار الشرائح الأكثر ملاءمة للمشروع.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "صح",
+            "explanation": "العبارة صحيحة؛ التجزئة السوقية تقسم السوق إلى مجموعات تتشابه في احتياجاتها أو خصائصها لاختيار الشرائح الأنسب للمشروع.",
+            "source": "أولاً: الصح والخطأ (سؤال 10) — صفحة 1"
+      },
+      {
+            "id": 11,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "أولاً: الصح والخطأ",
+            "question": "يكفي وجود رسالة اجتماعية نبيلة لنجاح المشروع تسويقياً مهما كان مستوى جودة منتجاته.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "العبارة خاطئة؛ لا تغني الرسالة الاجتماعية النبيلة عن جودة المنتج أو الخدمة لتلبية احتياجات العملاء وتحقيق النجاح التسويقي.",
+            "source": "أولاً: الصح والخطأ (سؤال 11) — صفحة 1"
+      },
+      {
+            "id": 12,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "أولاً: الصح والخطأ",
+            "question": "تهدف خطة العمليات إلى تحويل القيمة المقترحة إلى خدمات ومنتجات يمكن تقديمها بالجودة والتكلفة والوقت المناسبين.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "صح",
+            "explanation": "العبارة صحيحة؛ خطة العمليات تترجم القيمة المقترحة إلى إجراءات وتشغيل فعلي يضمن الجودة والتكلفة والوقت المناسبين.",
+            "source": "أولاً: الصح والخطأ (سؤال 12) — صفحة 1"
+      },
+      {
+            "id": 13,
+            "type": "tf",
+            "difficulty": "متوسط",
+            "section": "أولاً: الصح والخطأ",
+            "question": "تقاس الكفاءة التشغيلية بزيادة حجم الموارد المستخدمة دون النظر إلى النتائج المحققة.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "العبارة خاطئة؛ بل تتحقق الكفاءة التشغيلية عند خفض تكاليف تقديم الخدمة أو ترشيد الموارد مع المحافظة على مستوى جودتها وتحقيق النتائج.",
+            "source": "أولاً: الصح والخطأ (سؤال 13) — صفحة 1"
+      },
+      {
+            "id": 14,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "أولاً: الصح والخطأ",
+            "question": "يسهم تنويع مصادر التمويل والإيرادات في تعزيز الاستدامة المالية للمشروعات الاجتماعية.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "صح",
+            "explanation": "العبارة صحيحة؛ فالاستدامة المالية تعني قدرة المشروع على توفير الموارد اللازمة لاستمرار عملياته دون الاعتماد الدائم على مصدر تمويل واحد.",
+            "source": "أولاً: الصح والخطأ (سؤال 14) — صفحة 1"
+      },
+      {
+            "id": 15,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "أولاً: الصح والخطأ",
+            "question": "تتحقق نقطة التعادل عندما تتساوى الإيرادات الكلية مع التكاليف الكلية للمشروع.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "صح",
+            "explanation": "العبارة صحيحة؛ عند نقطة التعادل تتساوى الإيرادات الكلية مع التكاليف الكلية (الثابتة والمتغيرة) فلا يحقق المشروع ربحاً ولا خسارة.",
+            "source": "أولاً: الصح والخطأ (سؤال 15) — صفحة 1"
+      },
+      {
+            "id": 16,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "أولاً: الصح والخطأ",
+            "question": "يقتصر مفهوم الريادة الرقمية على إنشاء موقع إلكتروني للتعريف بالمشروع.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "العبارة خاطئة؛ الريادة الرقمية لا تقتصر على موقع تعريفي، بل توظف التقنية والمنصات الرقمية في خلق القيمة وتقديم الخدمات والبيع والمتابعة.",
+            "source": "أولاً: الصح والخطأ (سؤال 16) — صفحة 1"
+      },
+      {
+            "id": 17,
+            "type": "tf",
+            "difficulty": "متوسط",
+            "section": "أولاً: الصح والخطأ",
+            "question": "يتطلب نقل الابتكارات الاجتماعية إلى مجتمعات أخرى مراعاة الاختلافات الثقافية والتنظيمية والسوقية.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "صح",
+            "explanation": "العبارة صحيحة؛ عند نقل نموذج مشروع اجتماعي ناجح إلى بيئة أخرى يجب تكييف النموذج مع البيئة الجديدة مع المحافظة على جوهر الأثر.",
+            "source": "أولاً: الصح والخطأ (سؤال 17) — صفحة 1"
+      },
+      {
+            "id": 18,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "أولاً: الصح والخطأ",
+            "question": "تقوم منظومة الريادة الاجتماعية في المملكة على القطاع غير الربحي وحده دون مشاركة القطاعين الحكومي والخاص.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "العبارة خاطئة؛ تقوم منظومة الريادة الاجتماعية على التكامل والشراكة بين القطاعات الثلاثة: الحكومي والخاص وغير الربحي.",
+            "source": "أولاً: الصح والخطأ (سؤال 18) — صفحة 1"
+      },
+      {
+            "id": 19,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "أولاً: الصح والخطأ",
+            "question": "يبدأ التفكير التصميمي بفهم احتياجات المستخدمين والتعاطف معهم قبل تصميم الحلول.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "صح",
+            "explanation": "العبارة صحيحة؛ التفكير التصميمي يتمحور حول الإنسان وتبدأ مراحله بمرحلة التعاطف وفهم احتياجات المستخدمين.",
+            "source": "أولاً: الصح والخطأ (سؤال 19) — صفحة 1"
+      },
+      {
+            "id": 20,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "أولاً: الصح والخطأ",
+            "question": "يفضل إطلاق المشروع الاجتماعي على نطاق واسع قبل اختبار فرضياته وتجربة نموذجه الأولي.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "العبارة خاطئة؛ يجب بناء النموذج الأولي واختبار الفرضيات والتجربة أولاً قبل التوسع وإطلاق المشروع على نطاق واسع.",
+            "source": "أولاً: الصح والخطأ (سؤال 20) — صفحة 1"
+      },
+      {
+            "id": 21,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "يتمثل الفرق الجوهري بين ريادة الأعمال التجارية وريادة الأعمال الاجتماعية في:",
+            "options": [
+                  "طبيعة القيمة المركزية التي يسعى المشروع إلى تحقيقها",
+                  "حجم الموارد المالية المستخدمة",
+                  "عدد العاملين في المشروع"
+            ],
+            "correctAnswer": "طبيعة القيمة المركزية التي يسعى المشروع إلى تحقيقها",
+            "explanation": "الإجابة الصحيحة (ب): طبيعة القيمة المركزية التي يسعى المشروع إلى تحقيقها (قيمة اقتصادية/ربحية في التجارية مقابل أثر اجتماعي وتنموي مستدام في الاجتماعية).",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 1) — صفحة 2"
+      },
+      {
+            "id": 22,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "عندما تجمع المنظمة بين تحقيق عائد اقتصادي ومعالجة مشكلة اجتماعية، فإنها تحقق مفهوم:",
+            "options": [
+                  "القيمة المشتركة",
+                  "التوسع الجغرافي",
+                  "الكفاءة التشغيلية"
+            ],
+            "correctAnswer": "القيمة المشتركة",
+            "explanation": "الإجابة الصحيحة (أ): القيمة المشتركة هي بناء نموذج يحقق منافع اقتصادية ويسهم في الوقت نفسه في معالجة القضايا الاجتماعية والتنموية.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 2) — صفحة 2"
+      },
+      {
+            "id": 23,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "أي مما يلي يمثل الأبعاد الأربعة لمصفوفة تقييم الفرصة الريادية؟",
+            "options": [
+                  "الجاذبية السوقية والقدرة التنفيذية والاستدامة المالية والأثر التنموي",
+                  "التمويل والتسويق والتوظيف والرقابة",
+                  "التكلفة والجودة والوقت والإنتاجية"
+            ],
+            "correctAnswer": "الجاذبية السوقية والقدرة التنفيذية والاستدامة المالية والأثر التنموي",
+            "explanation": "الإجابة الصحيحة (ج): الأبعاد الأربعة لمصفوفة تقييم الفرصة الريادية هي الجاذبية السوقية، والقدرة التنفيذية، والاستدامة المالية، والأثر التنموي.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 3) — صفحة 2"
+      },
+      {
+            "id": 24,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "عندما تسمح منظمة اجتماعية لمنظمات أخرى باستخدام نموذجها وفق معايير محددة، فإنها تستخدم استراتيجية:",
+            "options": [
+                  "الامتياز الاجتماعي",
+                  "التوسع المباشر",
+                  "الدخول المحدود"
+            ],
+            "correctAnswer": "الامتياز الاجتماعي",
+            "explanation": "الإجابة الصحيحة (ب): الامتياز الاجتماعي هو منح منظمات أخرى حق استخدام نموذج المشروع ومعاييره لتوسيع الأثر.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 4) — صفحة 2"
+      },
+      {
+            "id": 25,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "من أبرز الأدوار التنموية للمشروعات الصغيرة والمتوسطة:",
+            "options": [
+                  "توفير فرص العمل وتنويع مصادر الدخل",
+                  "زيادة الاعتماد على المساعدات الاجتماعية",
+                  "الحد من المنافسة في الأسواق"
+            ],
+            "correctAnswer": "توفير فرص العمل وتنويع مصادر الدخل",
+            "explanation": "الإجابة الصحيحة (ج): توفير فرص العمل وتنويع مصادر الدخل من أبرز الأدوار التنموية للمشروعات الصغيرة والمتوسطة.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 5) — صفحة 2"
+      },
+      {
+            "id": 26,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "يتمثل الغرض الأساسي من بناء نموذج العمل في توضيح:",
+            "options": [
+                  "كيفية خلق القيمة وتقديمها وتحقيق العوائد منها",
+                  "كيفية إعداد الهيكل التنظيمي فقط",
+                  "كيفية تحديد أسماء العاملين ومسمياتهم الوظيفية"
+            ],
+            "correctAnswer": "كيفية خلق القيمة وتقديمها وتحقيق العوائد منها",
+            "explanation": "الإجابة الصحيحة (أ): نموذج العمل يوضح المنطق الذي يخلق به المشروع القيمة ويقدمها للعملاء والمستفيدين ويحقق العوائد اللازمة لاستمراره.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 6) — صفحة 2"
+      },
+      {
+            "id": 27,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "الجزء الذي يوضح المنافع التي يحصل عليها العميل أو المستفيد من المشروع يسمى:",
+            "options": [
+                  "القيمة المقترحة",
+                  "الهيكل الإداري",
+                  "الخطة المالية"
+            ],
+            "correctAnswer": "القيمة المقترحة",
+            "explanation": "الإجابة الصحيحة (ج): القيمة المقترحة هي مجموعة المنافع التي يعد المشروع بتقديمها للعميل أو المستفيد وتميزه عن البدائل المتاحة.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 7) — صفحة 2"
+      },
+      {
+            "id": 28,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "الجزء الذي يقدم صورة مختصرة ومتكاملة عن المشروع ومكوناته الأساسية في خطة العمل هو:",
+            "options": [
+                  "الملخص التنفيذي",
+                  "تحليل المخاطر",
+                  "الجدول التنفيذي"
+            ],
+            "correctAnswer": "الملخص التنفيذي",
+            "explanation": "الإجابة الصحيحة (ب): الملخص التنفيذي يقدم صورة مختصرة ومتكاملة عن المشروع ومكوناته الأساسية في خطة العمل.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 8) — صفحتا 2 و 3"
+      },
+      {
+            "id": 29,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "تقسيم السوق إلى مجموعات تتشابه في احتياجاتها أو خصائصها يسمى:",
+            "options": [
+                  "التجزئة السوقية",
+                  "التوسع السوقي",
+                  "التسعير الاجتماعي"
+            ],
+            "correctAnswer": "التجزئة السوقية",
+            "explanation": "الإجابة الصحيحة (أ): التجزئة السوقية هي تقسيم السوق إلى مجموعات متشابهة في احتياجاتها أو خصائصها.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 9) — صفحة 3"
+      },
+      {
+            "id": 30,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "يتمثل الهدف من استخدام القصة الاجتماعية في تسويق المشروع الاجتماعي في:",
+            "options": [
+                  "ربط المنتج أو الخدمة بالقضية الاجتماعية والأثر الناتج عنها",
+                  "الاستغناء عن جودة المنتج",
+                  "إخفاء التحديات التي يواجهها المشروع"
+            ],
+            "correctAnswer": "ربط المنتج أو الخدمة بالقضية الاجتماعية والأثر الناتج عنها",
+            "explanation": "الإجابة الصحيحة (ج): القصة الاجتماعية تربط المنتج أو الخدمة بالقضية الاجتماعية والأثر الناتج عنها لتعزيز القيمة والتأثير التسويقي.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 10) — صفحة 3"
+      },
+      {
+            "id": 31,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "يشير مفهوم الطاقة التشغيلية إلى:",
+            "options": [
+                  "حجم المنتجات أو الخدمات التي يستطيع المشروع تقديمها خلال مدة محددة",
+                  "إجمالي الموارد المالية المتاحة للمشروع",
+                  "عدد العملاء المحتملين في السوق"
+            ],
+            "correctAnswer": "حجم المنتجات أو الخدمات التي يستطيع المشروع تقديمها خلال مدة محددة",
+            "explanation": "الإجابة الصحيحة (ب): الطاقة التشغيلية تعبر عن حجم المنتجات أو الخدمات التي يستطيع المشروع تقديمها خلال مدة محددة.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 11) — صفحة 3"
+      },
+      {
+            "id": 32,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "عندما يخفض المشروع تكاليف تقديم الخدمة مع المحافظة على مستوى جودتها، فإنه يحقق:",
+            "options": [
+                  "الكفاءة التشغيلية",
+                  "التجزئة السوقية",
+                  "التوسع الجغرافي"
+            ],
+            "correctAnswer": "الكفاءة التشغيلية",
+            "explanation": "الإجابة الصحيحة (أ): الكفاءة التشغيلية تتحقق بخفض تكاليف تقديم الخدمة مع المحافظة على مستوى جودتها.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 12) — صفحة 3"
+      },
+      {
+            "id": 33,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "أي مما يلي يمثل مصدراً للإيرادات الذاتية في المشروع الاجتماعي؟",
+            "options": [
+                  "بيع المنتجات وتقديم الخدمات المدفوعة",
+                  "التبرعات غير المشروطة",
+                  "المنح المقدمة من المؤسسات المانحة"
+            ],
+            "correctAnswer": "بيع المنتجات وتقديم الخدمات المدفوعة",
+            "explanation": "الإجابة الصحيحة (ج): بيع المنتجات وتقديم الخدمات المدفوعة يمثل مصدراً للإيرادات الذاتية بخلاف المنح والتبرعات.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 13) — صفحة 3"
+      },
+      {
+            "id": 34,
+            "type": "calc",
+            "difficulty": "متوسط",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "إذا بلغت التكاليف الثابتة لمشروع اجتماعي 60,000 ريال، وكان سعر بيع المنتج 100 ريال، والتكلفة المتغيرة للوحدة 40 ريالاً، فإن نقطة التعادل تساوي:",
+            "options": [
+                  "1,000 وحدة",
+                  "600 وحدة",
+                  "1,500 وحدة"
+            ],
+            "correctAnswer": "1,000 وحدة",
+            "explanation": "الإجابة الصحيحة (ب): نقطة التعادل بالوحدات = التكاليف الثابتة ÷ (سعر بيع الوحدة - التكلفة المتغيرة للوحدة) = 60,000 ÷ (100 - 40) = 60,000 ÷ 60 = 1,000 وحدة.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 14) — صفحة 3"
+      },
+      {
+            "id": 35,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "أي مما يلي يمثل تطبيقاً للابتكار في نموذج الأعمال الرقمية؟",
+            "options": [
+                  "إنشاء منصة تربط الأسر المنتجة بالعملاء وتوفر خدمات البيع والمتابعة",
+                  "استخدام الحاسب الآلي لطباعة الخطابات الإدارية فقط",
+                  "نشر اسم المشروع على موقع إلكتروني دون تقديم خدمات"
+            ],
+            "correctAnswer": "إنشاء منصة تربط الأسر المنتجة بالعملاء وتوفر خدمات البيع والمتابعة",
+            "explanation": "الإجابة الصحيحة (أ): إنشاء منصة رقمية تربط الأسر المنتجة بالعملاء وتوفر خدمات البيع والمتابعة يمثل ابتكاراً حقيقياً في نموذج الأعمال الرقمية.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 15) — صفحتا 3 و 4"
+      },
+      {
+            "id": 36,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "عند نقل نموذج مشروع اجتماعي ناجح من دولة إلى أخرى، فإن الإجراء الأكثر ملاءمة هو:",
+            "options": [
+                  "تكييف النموذج مع البيئة الجديدة مع المحافظة على جوهر الأثر",
+                  "تطبيق النموذج دون إجراء أي تعديلات",
+                  "التخلي عن الرسالة الاجتماعية للمشروع"
+            ],
+            "correctAnswer": "تكييف النموذج مع البيئة الجديدة مع المحافظة على جوهر الأثر",
+            "explanation": "الإجابة الصحيحة (ج): يجب مراعاة الاختلافات الثقافية والتنظيمية والسوقية وتكييف النموذج مع البيئة الجديدة مع المحافظة على جوهر الأثر.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 16) — صفحة 4"
+      },
+      {
+            "id": 37,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "يتمثل الدور الأساسي لحاضنات الأعمال الاجتماعية في:",
+            "options": [
+                  "دعم تطوير الأفكار والنماذج الريادية وتوفير الإرشاد والموارد اللازمة",
+                  "ضمان تحقيق أرباح فورية لجميع المشروعات",
+                  "إدارة جميع المشروعات الاجتماعية بصورة دائمة"
+            ],
+            "correctAnswer": "دعم تطوير الأفكار والنماذج الريادية وتوفير الإرشاد والموارد اللازمة",
+            "explanation": "الإجابة الصحيحة (ب): حاضنات الأعمال الاجتماعية تدعم تطوير الأفكار والنماذج الريادية وتوفر الإرشاد والموارد اللازمة لانطلاقها.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 17) — صفحة 4"
+      },
+      {
+            "id": 38,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "أي مما يلي يمثل الأبعاد الثلاثة لنموذج تيم براون في التفكير التصميمي؟",
+            "options": [
+                  "الرغبة الإنسانية، والإمكان التقني، والجدوى الاقتصادية",
+                  "التخطيط والتنظيم والرقابة",
+                  "الموارد البشرية والمالية والتقنية"
+            ],
+            "correctAnswer": "الرغبة الإنسانية، والإمكان التقني، والجدوى الاقتصادية",
+            "explanation": "الإجابة الصحيحة (أ): الأبعاد الثلاثة لنموذج تيم براون في التفكير التصميمي هي الرغبة الإنسانية، والإمكان التقني، والجدوى الاقتصادية.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 18) — صفحة 4"
+      },
+      {
+            "id": 39,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "ما التسلسل الصحيح لمراحل التفكير التصميمي؟",
+            "options": [
+                  "التعاطف، تحديد المشكلة، توليد الأفكار، بناء النموذج الأولي، الاختبار",
+                  "توليد الأفكار، الاختبار، التعاطف، تحديد المشكلة، النموذج الأولي",
+                  "تحديد المشكلة، تنفيذ الحل، التعاطف، الاختبار، توليد الأفكار"
+            ],
+            "correctAnswer": "التعاطف، تحديد المشكلة، توليد الأفكار، بناء النموذج الأولي، الاختبار",
+            "explanation": "الإجابة الصحيحة (ج): التسلسل الصحيح هو: التعاطف، ثم تحديد المشكلة، ثم توليد الأفكار، ثم بناء النموذج الأولي، ثم الاختبار.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 19) — صفحة 4"
+      },
+      {
+            "id": 40,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثانياً: الاختيار من متعدد",
+            "question": "أي المؤشرات التالية يعد أكثر دلالة على تحقق الأثر الاجتماعي لمشروع يهدف إلى تمكين الأسر محدودة الدخل؟",
+            "options": [
+                  "نسبة الأسر التي تمكنت من تحقيق دخل مستقل ومستدام",
+                  "عدد الدورات التدريبية المنفذة",
+                  "عدد المنشورات التسويقية للمشروع"
+            ],
+            "correctAnswer": "نسبة الأسر التي تمكنت من تحقيق دخل مستقل ومستدام",
+            "explanation": "الإجابة الصحيحة (ب): الأثر الاجتماعي يقيس التغير الحقيقي في حياة المستفيدين (مثل تحقيق دخل مستقل ومستدام) وليس مجرد عدد الأنشطة أو المنشورات.",
+            "source": "ثانياً: الاختيار من متعدد (سؤال 20) — صفحة 4"
+      },
+      {
+            "id": 41,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثالثاً: المصطلحات والمفاهيم",
+            "question": "ما المصطلح الذي يعرّف بأنه: «منهج ريادي يهدف إلى تطوير حلول مبتكرة للمشكلات الاجتماعية والتنموية من خلال بناء نموذج قادر على إنتاج أثر قابل للقياس والاستمرار»؟",
+            "options": [
+                  "ريادة الأعمال الاجتماعية",
+                  "القيمة المقترحة",
+                  "نموذج العمل",
+                  "الاستدامة المالية"
+            ],
+            "correctAnswer": "ريادة الأعمال الاجتماعية",
+            "explanation": "هذا هو التعريف الدقيق لمصطلح «ريادة الأعمال الاجتماعية» الوارد في الجدول.",
+            "source": "ثالثاً: المصطلحات والمفاهيم (رقم 1) — صفحة 5"
+      },
+      {
+            "id": 42,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثالثاً: المصطلحات والمفاهيم",
+            "question": "ما المصطلح الذي يعرّف بأنه: «تحويل الأفكار الجديدة إلى منتجات أو خدمات أو عمليات أو ممارسات قابلة للاستخدام وتضيف قيمة فعلية»؟",
+            "options": [
+                  "الابتكار",
+                  "التفكير التصميمي",
+                  "القيمة المشتركة",
+                  "خطة العمل"
+            ],
+            "correctAnswer": "الابتكار",
+            "explanation": "هذا هو التعريف الدقيق لمصطلح «الابتكار» الوارد في الجدول.",
+            "source": "ثالثاً: المصطلحات والمفاهيم (رقم 2) — صفحة 5"
+      },
+      {
+            "id": 43,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "ثالثاً: المصطلحات والمفاهيم",
+            "question": "ما المصطلح الذي يعرّف بأنه: «مجموعة الاختيارات والقرارات التي تحدد كيفية اكتشاف الفرص وتوظيف الموارد وتطوير الحلول وبناء الميزة التنافسية وتحقيق النمو»؟",
+            "options": [
+                  "الاستراتيجية الريادية",
+                  "نموذج العمل",
+                  "الاستدامة المالية",
+                  "القيمة المقترحة"
+            ],
+            "correctAnswer": "الاستراتيجية الريادية",
+            "explanation": "هذا هو التعريف الدقيق لمصطلح «الاستراتيجية الريادية» الوارد في الجدول.",
+            "source": "ثالثاً: المصطلحات والمفاهيم (رقم 3) — صفحة 5"
+      },
+      {
+            "id": 44,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثالثاً: المصطلحات والمفاهيم",
+            "question": "ما المصطلح الذي يعرّف بأنه: «بناء نموذج يحقق منافع اقتصادية ويسهم في الوقت نفسه في معالجة القضايا الاجتماعية والتنموية»؟",
+            "options": [
+                  "القيمة المشتركة",
+                  "القيمة المقترحة",
+                  "الابتكار",
+                  "خطة العمل"
+            ],
+            "correctAnswer": "القيمة المشتركة",
+            "explanation": "هذا هو التعريف الدقيق لمصطلح «القيمة المشتركة» الوارد في الجدول.",
+            "source": "ثالثاً: المصطلحات والمفاهيم (رقم 4) — صفحة 5"
+      },
+      {
+            "id": 45,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثالثاً: المصطلحات والمفاهيم",
+            "question": "ما المصطلح الذي يعرّف بأنه: «مجموعة المنافع التي يعد المشروع بتقديمها للعميل أو المستفيد والتي تميزه عن البدائل المتاحة»؟",
+            "options": [
+                  "القيمة المقترحة",
+                  "القيمة المشتركة",
+                  "نموذج العمل",
+                  "الاستراتيجية الريادية"
+            ],
+            "correctAnswer": "القيمة المقترحة",
+            "explanation": "هذا هو التعريف الدقيق لمصطلح «القيمة المقترحة» الوارد في الجدول.",
+            "source": "ثالثاً: المصطلحات والمفاهيم (رقم 5) — صفحة 5"
+      },
+      {
+            "id": 46,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "ثالثاً: المصطلحات والمفاهيم",
+            "question": "ما المصطلح الذي يعرّف بأنه: «المنطق الذي يوضح كيفية خلق المشروع للقيمة وتقديمها للعملاء والمستفيدين وتحقيق العوائد اللازمة لاستمراره»؟",
+            "options": [
+                  "نموذج العمل",
+                  "خطة العمل",
+                  "الاستدامة المالية",
+                  "التفكير التصميمي"
+            ],
+            "correctAnswer": "نموذج العمل",
+            "explanation": "هذا هو التعريف الدقيق لمصطلح «نموذج العمل» الوارد في الجدول.",
+            "source": "ثالثاً: المصطلحات والمفاهيم (رقم 6) — صفحة 5"
+      },
+      {
+            "id": 47,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "ثالثاً: المصطلحات والمفاهيم",
+            "question": "ما المصطلح الذي يعرّف بأنه: «وثيقة متكاملة توضح فكرة المشروع وأهدافه وسوقه وموارده وخططه التشغيلية والتسويقية والمالية ومخاطره ومؤشرات نجاحه»؟",
+            "options": [
+                  "خطة العمل",
+                  "نموذج العمل",
+                  "الاستراتيجية الريادية",
+                  "القيمة المقترحة"
+            ],
+            "correctAnswer": "خطة العمل",
+            "explanation": "هذا هو التعريف الدقيق لمصطلح «خطة العمل» الوارد في الجدول.",
+            "source": "ثالثاً: المصطلحات والمفاهيم (رقم 7) — صفحة 5"
+      },
+      {
+            "id": 48,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "ثالثاً: المصطلحات والمفاهيم",
+            "question": "ما المصطلح الذي يعرّف بأنه: «قدرة المشروع على توفير الموارد المالية اللازمة لاستمرار عملياته وتحقيق رسالته دون الاعتماد الدائم على مصدر تمويل واحد»؟",
+            "options": [
+                  "الاستدامة المالية",
+                  "نقطة التعادل",
+                  "القيمة المشتركة",
+                  "خطة العمل"
+            ],
+            "correctAnswer": "الاستدامة المالية",
+            "explanation": "هذا هو التعريف الدقيق لمصطلح «الاستدامة المالية» الوارد في الجدول.",
+            "source": "ثالثاً: المصطلحات والمفاهيم (رقم 8) — صفحة 5"
+      },
+      {
+            "id": 49,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "ثالثاً: المصطلحات والمفاهيم",
+            "question": "ما المصطلح الذي يعرّف بأنه: «منهج لحل المشكلات وتطوير الحلول المبتكرة يتمحور حول الإنسان ويعتمد على التعاطف وتحديد المشكلة وتوليد الأفكار والتجريب والاختبار»؟",
+            "options": [
+                  "التفكير التصميمي",
+                  "الابتكار",
+                  "الاستراتيجية الريادية",
+                  "نموذج العمل"
+            ],
+            "correctAnswer": "التفكير التصميمي",
+            "explanation": "هذا هو التعريف الدقيق لمصطلح «التفكير التصميمي» الوارد في الجدول.",
+            "source": "ثالثاً: المصطلحات والمفاهيم (رقم 9) — صفحة 5"
+      },
+      {
+            "id": 50,
+            "type": "mcq",
+            "difficulty": "صعب",
+            "section": "ثالثاً: المصطلحات والمفاهيم",
+            "question": "في جدول المصطلحات بالملف، ورد المفهوم التالي: «التغير الاجتماعي أو التنموي الناتج عن تدخلات المشروع وأنشطته في حياة المستفيدين أو المجتمع»، فما المصطلح الذي كُتب أمامه في الجدول؟",
+            "options": [
+                  "ريادة الأعمال الاجتماعية (كما وردت في الجدول رقم 10، علماً أن المفهوم يشير إلى الأثر الاجتماعي)",
+                  "القيمة المقترحة",
+                  "الاستدامة المالية",
+                  "خطة العمل"
+            ],
+            "correctAnswer": "ريادة الأعمال الاجتماعية (كما وردت في الجدول رقم 10، علماً أن المفهوم يشير إلى الأثر الاجتماعي)",
+            "explanation": "تنبيه: في صفحة 5 رقم (10) كُتب أمام هذا المفهوم مصطلح «ريادة الأعمال الاجتماعية» مكرراً من رقم (1)، بينما نص المفهوم يصف الأثر الاجتماعي.",
+            "source": "ثالثاً: المصطلحات والمفاهيم (رقم 10) — صفحة 5"
+      },
+      {
+            "id": 51,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "رابعاً: دراسة حالة مشروع تمكين",
+            "question": "في دراسة حالة مشروع «تمكين»، ما «الرؤية» المحددة للمشروع؟",
+            "options": [
+                  "الريادة في التمكين الاقتصادي للأشخاص ذوي الإعاقة من خلال حلول ريادية مبتكرة ومستدامة",
+                  "تعزيز الاستقلال الاقتصادي للأشخاص ذوي الإعاقة من خلال تمكين 200 مستفيد من تحقيق دخل منتظم خلال ثلاث سنوات",
+                  "نسبة المستفيدين الذين تمكنوا من تحقيق دخل مستدام من إجمالي المشاركين",
+                  "إنشاء منصة إلكترونية تربط المستفيدين بالعملاء"
+            ],
+            "correctAnswer": "الريادة في التمكين الاقتصادي للأشخاص ذوي الإعاقة من خلال حلول ريادية مبتكرة ومستدامة",
+            "explanation": "وفق جدول الإجابات النموذجية لحالة مشروع «تمكين»: الرؤية هي «الريادة في التمكين الاقتصادي للأشخاص ذوي الإعاقة من خلال حلول ريادية مبتكرة ومستدامة».",
+            "source": "رابعاً: دراسة حالة مشروع تمكين (1. الرؤية) — صفحات 6 إلى 8"
+      },
+      {
+            "id": 52,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "رابعاً: دراسة حالة مشروع تمكين",
+            "question": "في دراسة حالة مشروع «تمكين»، ما «الهدف الاستراتيجي» المحدد للمشروع؟",
+            "options": [
+                  "تعزيز الاستقلال الاقتصادي للأشخاص ذوي الإعاقة من خلال تمكين 200 مستفيد من تحقيق دخل منتظم خلال ثلاث سنوات",
+                  "الريادة في التمكين الاقتصادي للأشخاص ذوي الإعاقة من خلال حلول ريادية مبتكرة ومستدامة",
+                  "التوسع الجغرافي في مناطق المملكة وإضافة خدمات رقمية جديدة",
+                  "تشكيل لجنة إشرافية وتحديد الصلاحيات والمسؤوليات"
+            ],
+            "correctAnswer": "تعزيز الاستقلال الاقتصادي للأشخاص ذوي الإعاقة من خلال تمكين 200 مستفيد من تحقيق دخل منتظم خلال ثلاث سنوات",
+            "explanation": "الهدف الاستراتيجي في مشروع «تمكين» محدد بتمكين 200 مستفيد من تحقيق دخل منتظم خلال ثلاث سنوات.",
+            "source": "رابعاً: دراسة حالة مشروع تمكين (2. هدف استراتيجي) — صفحات 6 إلى 8"
+      },
+      {
+            "id": 53,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "رابعاً: دراسة حالة مشروع تمكين",
+            "question": "في دراسة حالة مشروع «تمكين»، ما «مؤشر الأداء» المعتمد لقياس نجاح المشروع؟",
+            "options": [
+                  "نسبة المستفيدين الذين تمكنوا من تحقيق دخل مستدام من إجمالي المستفيدين المشاركين في المشروع",
+                  "إبرام عقود سنوية مع الشركات وتحصيل عمولات على الخدمات",
+                  "إنشاء المنصة الإلكترونية وتجهيز بيئة العمل",
+                  "عدد الشركات الصغيرة والمتوسطة في السوق"
+            ],
+            "correctAnswer": "نسبة المستفيدين الذين تمكنوا من تحقيق دخل مستدام من إجمالي المستفيدين المشاركين في المشروع",
+            "explanation": "مؤشر الأداء يقيس نسبة المستفيدين الذين تمكنوا من تحقيق دخل مستدام من إجمالي المشاركين.",
+            "source": "رابعاً: دراسة حالة مشروع تمكين (3. مؤشر أداء) — صفحات 6 إلى 8"
+      },
+      {
+            "id": 54,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "رابعاً: دراسة حالة مشروع تمكين",
+            "question": "في دراسة حالة مشروع «تمكين»، ما «المشكلة» التي يعالجها المشروع؟",
+            "options": [
+                  "ضعف وصول الأشخاص ذوي الإعاقة ممن يمتلكون المهارات والمواهب الرقمية إلى فرص العمل والعملاء، مما يحد من استقلالهم الاقتصادي",
+                  "تزايد الطلب السوقي على الخدمات الرقمية لدى الشركات",
+                  "نقص الشركات الصغيرة والمتوسطة في المملكة",
+                  "عدم وجود سياسات مالية وتشغيلية لدى الجهات الحكومية"
+            ],
+            "correctAnswer": "ضعف وصول الأشخاص ذوي الإعاقة ممن يمتلكون المهارات والمواهب الرقمية إلى فرص العمل والعملاء، مما يحد من استقلالهم الاقتصادي",
+            "explanation": "المشكلة المحددة في الحالة هي صعوبة وصول ذوي الإعاقة أصحاب المهارات الرقمية إلى فرص العمل والعملاء.",
+            "source": "رابعاً: دراسة حالة مشروع تمكين (4. تحديد المشكلة) — صفحات 6 إلى 8"
+      },
+      {
+            "id": 55,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "رابعاً: دراسة حالة مشروع تمكين",
+            "question": "في دراسة حالة مشروع «تمكين»، ما «الفرصة» التي استثمرتها الجمعية لتطوير المشروع؟",
+            "options": [
+                  "تزايد الطلب السوقي على الخدمات الرقمية وإمكانية استثماره في توظيف مهارات الأشخاص ذوي الإعاقة وتحويلها إلى خدمات ذات قيمة اقتصادية واجتماعية",
+                  "توفر تبرعات غير مشروطة تغطي جميع نفقات الجمعية للأبد",
+                  "تراجع حاجة المؤسسات للتسويق الرقمي والتصوير",
+                  "إغلاق المنصات الرقمية المنافسة في السوق"
+            ],
+            "correctAnswer": "تزايد الطلب السوقي على الخدمات الرقمية وإمكانية استثماره في توظيف مهارات الأشخاص ذوي الإعاقة وتحويلها إلى خدمات ذات قيمة اقتصادية واجتماعية",
+            "explanation": "تزايد طلب الشركات والمؤسسات على التصميم والتسويق الرقمي وإنتاج المحتوى أتاح فرصة للربط بين قدرات هذه الفئة واحتياجات السوق.",
+            "source": "رابعاً: دراسة حالة مشروع تمكين (5. تحديد الفرصة) — صفحات 6 إلى 8"
+      },
+      {
+            "id": 56,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "رابعاً: دراسة حالة مشروع تمكين",
+            "question": "في دراسة حالة مشروع «تمكين»، من هم «شرائح العملاء» المستهدفون بالخدمات المدفوعة؟",
+            "options": [
+                  "الشركات الصغيرة والمتوسطة، والمنظمات غير الربحية، والجهات الحكومية، والأفراد الراغبون في الحصول على خدمات رقمية",
+                  "الأشخاص ذوو الإعاقة المستفيدون من التأهيل فقط",
+                  "الشركات الكبرى الأجنبية خارج المملكة فقط",
+                  "الجمعيات الخيرية دون الأفراد أو الشركات"
+            ],
+            "correctAnswer": "الشركات الصغيرة والمتوسطة، والمنظمات غير الربحية، والجهات الحكومية، والأفراد الراغبون في الحصول على خدمات رقمية",
+            "explanation": "توضح الحالة أن خدمات المشروع المدفوعة تستهدف هذه الفئات الأربع من العملاء.",
+            "source": "رابعاً: دراسة حالة مشروع تمكين (6. شرائح العملاء) — صفحات 6 إلى 8"
+      },
+      {
+            "id": 57,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "رابعاً: دراسة حالة مشروع تمكين",
+            "question": "في دراسة حالة مشروع «تمكين»، ما «النشاط التأسيسي» للمشروع في مرحلته الأولى؟",
+            "options": [
+                  "إنشاء المنصة الإلكترونية التي تربط المستفيدين بالعملاء، وتجهيز بيئة العمل وتأهيل المستفيدين",
+                  "التوسع الجغرافي في مناطق المملكة وعقد شراكات مع شركات كبرى",
+                  "إبرام عقود سنوية وتحصيل عمولات وإعادة استثمار الفائض",
+                  "إدارة تعارض المصالح والمراجعة الدورية للأداء"
+            ],
+            "correctAnswer": "إنشاء المنصة الإلكترونية التي تربط المستفيدين بالعملاء، وتجهيز بيئة العمل وتأهيل المستفيدين",
+            "explanation": "تتضمن المرحلة الأولى (النشاط التأسيسي) إنشاء المنصة، وتجهيز بيئة العمل، واستقطاب المستفيدين وتأهيلهم مهنياً.",
+            "source": "رابعاً: دراسة حالة مشروع تمكين (7. نشاط تأسيسي) — صفحات 6 إلى 8"
+      },
+      {
+            "id": 58,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "رابعاً: دراسة حالة مشروع تمكين",
+            "question": "في دراسة حالة مشروع «تمكين»، ما «النشاط التوسعي» المخطط له بعد نجاح التجربة الأولية؟",
+            "options": [
+                  "التوسع الجغرافي في مناطق المملكة، وإضافة خدمات رقمية جديدة، وعقد شراكات مع شركات كبرى",
+                  "إنشاء المنصة الإلكترونية واستقطاب المستفيدين الأوائل",
+                  "تشكيل اللجنة الإشرافية واعتماد السياسات المالية",
+                  "حصر الخدمات في منطقة واحدة دون إضافة خدمات جديدة"
+            ],
+            "correctAnswer": "التوسع الجغرافي في مناطق المملكة، وإضافة خدمات رقمية جديدة، وعقد شراكات مع شركات كبرى",
+            "explanation": "النشاط التوسعي يشمل التوسع الجغرافي في مناطق المملكة، وإضافة خدمات رقمية جديدة، وعقد شراكات مع شركات كبرى.",
+            "source": "رابعاً: دراسة حالة مشروع تمكين (8. نشاط توسعي) — صفحات 6 إلى 8"
+      },
+      {
+            "id": 59,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "رابعاً: دراسة حالة مشروع تمكين",
+            "question": "في دراسة حالة مشروع «تمكين»، ما «نشاط الاستدامة» الذي يضمن استمرار المشروع مالياً؟",
+            "options": [
+                  "إبرام عقود سنوية مع الشركات، وتحصيل عمولات على الخدمات المقدمة، وإعادة استثمار الفائض المالي في تطوير المشروع",
+                  "الاعتماد على التبرعات الموسمية غير المنتظمة وحدها",
+                  "إنشاء المنصة الإلكترونية وتجهيز بيئة العمل فقط",
+                  "قياس نسبة المستفيدين بعد ثلاث سنوات دون تحصيل عمولات"
+            ],
+            "correctAnswer": "إبرام عقود سنوية مع الشركات، وتحصيل عمولات على الخدمات المقدمة، وإعادة استثمار الفائض المالي في تطوير المشروع",
+            "explanation": "تتحقق الاستدامة في الحالة عبر تحصيل عمولة من الخدمات، وإبرام عقود سنوية مع الشركات، وإعادة استثمار جزء من الفائض المالي.",
+            "source": "رابعاً: دراسة حالة مشروع تمكين (9. نشاط استدامة) — صفحات 6 إلى 8"
+      },
+      {
+            "id": 60,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "رابعاً: دراسة حالة مشروع تمكين",
+            "question": "في دراسة حالة مشروع «تمكين»، ما مكونات «نظام الحوكمة» الذي اعتمدته الجمعية؟",
+            "options": [
+                  "تشكيل لجنة إشرافية، وتحديد الصلاحيات والمسؤوليات، واعتماد السياسات المالية والتشغيلية، والإفصاح والشفافية، وإدارة تعارض المصالح، والمراجعة الدورية للأداء",
+                  "إنشاء المنصة الإلكترونية وتأهيل المستفيدين مهنياً",
+                  "تقديم الخدمات المدفوعة للأفراد والشركات الصغيرة والمتوسطة",
+                  "التوسع في مناطق المملكة وإضافة خدمات رقمية جديدة"
+            ],
+            "correctAnswer": "تشكيل لجنة إشرافية، وتحديد الصلاحيات والمسؤوليات، واعتماد السياسات المالية والتشغيلية، والإفصاح والشفافية، وإدارة تعارض المصالح، والمراجعة الدورية للأداء",
+            "explanation": "الإطار المعتمد لإدارة المشروع يشمل اللجنة الإشرافية، الصلاحيات والمسؤوليات، السياسات المالية والتشغيلية، الإفصاح عن النتائج، إدارة تعارض المصالح، والمراجعة الدورية للأداء.",
+            "source": "رابعاً: دراسة حالة مشروع تمكين (10. نظام الحوكمة) — صفحات 6 إلى 8"
+      }
+];
+
+    function getStartPage(source) {
+      const m = String(source || "").match(/(?:صفحة|صفحتا|صفحات)\s*(\d+)/);
+      return m ? parseInt(m[1], 10) : 999;
+    }
+
+    const questions = [...QUESTION_BANK].sort(
+      (a, b) => getStartPage(a.source) - getStartPage(b.source) || a.id - b.id
+    );
+
+    let currentIndex = 0;
+    const revealedIds = new Set();
+    let alwaysShow = false;
+
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    const progressText = document.getElementById("progressText");
+    const revealedCountText = document.getElementById("revealedCountText");
+    const progressFill = document.getElementById("progressFill");
+    const questionBadges = document.getElementById("questionBadges");
+    const questionText = document.getElementById("questionText");
+    const revealBtn = document.getElementById("revealBtn");
+    const answerBox = document.getElementById("answerBox");
+    const answerText = document.getElementById("answerText");
+    const explanationText = document.getElementById("explanationText");
+    const sourceText = document.getElementById("sourceText");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const navGrid = document.getElementById("navGrid");
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      localStorage.setItem("innovation_exam_theme", theme);
+      themeToggleBtn.textContent = theme === "dark" ? "☀️ الوضع النهاري" : "🌙 الوضع الليلي";
+    }
+
+    (function initTheme() {
+      const saved = localStorage.getItem("innovation_exam_theme");
+      if (saved === "dark" || saved === "light") applyTheme(saved);
+      else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) applyTheme("dark");
+      else applyTheme("light");
+    })();
+
+    themeToggleBtn.addEventListener("click", () => {
+      applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    function getTypeLabel(type) {
+      if (type === "mcq") return "سؤال مقالي / اختيار";
+      if (type === "tf") return "صح / خطأ";
+      return "مسألة حسابية";
+    }
+
+    function getDiffClass(diff) {
+      if (diff === "سهل") return "badge-diff-easy";
+      if (diff === "متوسط") return "badge-diff-medium";
+      return "badge-diff-hard";
+    }
+
+    function render() {
+      const q = questions[currentIndex];
+      const total = questions.length;
+      const isShown = alwaysShow || revealedIds.has(q.id);
+
+      progressText.textContent = `السؤال ${currentIndex + 1} من ${total}`;
+      revealedCountText.textContent = `تمت مراجعة ${revealedIds.size} من ${total} سؤالاً`;
+      progressFill.style.width = `${Math.round(((currentIndex + 1) / total) * 100)}%`;
+
+      questionBadges.innerHTML = `
+        <span class="badge badge-type">${getTypeLabel(q.type)}</span>
+        <span class="badge ${getDiffClass(q.difficulty)}">المستوى: ${q.difficulty}</span>
+        <span class="badge badge-section">${q.section}</span>
+      `;
+
+      questionText.textContent = `${currentIndex + 1}. ${q.question}`;
+      answerText.textContent = q.correctAnswer;
+      explanationText.textContent = q.explanation;
+      sourceText.textContent = `الموضع في الملف: ${q.source}`;
+
+      answerBox.classList.toggle("hidden", !isShown);
+      revealBtn.textContent = isShown ? "🙈 إخفاء الإجابة" : "👁️ إظهار الإجابة الصحيحة";
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === total - 1;
+
+      const sidePrevBtn = document.getElementById("sidePrevBtn");
+      const sideNextBtn = document.getElementById("sideNextBtn");
+      const sideCurrentNum = document.getElementById("sideCurrentNum");
+      const sideTotalText = document.getElementById("sideTotalText");
+      if (sideCurrentNum) sideCurrentNum.textContent = currentIndex + 1;
+      if (sideTotalText) sideTotalText.textContent = `من ${total}`;
+      if (sidePrevBtn) {
+        sidePrevBtn.disabled = currentIndex === 0;
+        sidePrevBtn.onclick = () => { if (currentIndex > 0) { currentIndex--; render(); } };
+      }
+      if (sideNextBtn) {
+        sideNextBtn.disabled = currentIndex === total - 1;
+        sideNextBtn.onclick = () => { if (currentIndex < total - 1) { currentIndex++; render(); } };
+      }
+    }
+
+    revealBtn.addEventListener("click", () => {
+      const q = questions[currentIndex];
+      if (revealedIds.has(q.id)) {
+        revealedIds.delete(q.id);
+      } else {
+        revealedIds.add(q.id);
+      }
+      render();
+    });
+
+    toggleAllBtn.addEventListener("click", () => {
+      alwaysShow = !alwaysShow;
+      toggleAllBtn.textContent = alwaysShow ? "👁️ إظهار إجابة دائماً: مفعّل" : "👁️ إظهار إجابة دائماً: متوقف";
+      render();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        render();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
