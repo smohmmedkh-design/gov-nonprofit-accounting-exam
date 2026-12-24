@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار اليوم — جذب المتطوعين والاحتفاظ بهم</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-muted: #f0f3f7;
+      --bg-hover: #e8eef5;
+      --text-main: #18212f;
+      --text-secondary: #4a5568;
+      --text-muted: #6b7280;
+      --border-color: #dbe2ea;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --flag: #7c3aed;
+      --flag-soft: #ede9fe;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0f172a;
+      --bg-card: #1e293b;
+      --bg-muted: #273449;
+      --bg-hover: #334155;
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --flag: #a78bfa;
+      --flag-soft: rgba(167, 139, 250, 0.18);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin-inline: auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid transparent;
+      font-size: 1rem;
+    }
+
+    .timer-badge.warning {
+      background-color: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .timer-badge.critical {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--bg-hover);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-flag.active {
+      background-color: var(--flag-soft);
+      color: var(--flag);
+      border-color: var(--flag);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin-inline: auto;
+      padding: 20px;
+    }
+
+    .alert-banner {
+      display: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      font-weight: 600;
+      border: 1px solid;
+    }
+
+    .alert-banner.show {
+      display: block;
+    }
+
+    .alert-banner.warning {
+      background-color: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .alert-banner.critical {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* Progress Bar */
+    .progress-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--bg-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Exam Layout */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .question-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .badge-type {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-section {
+      background-color: var(--bg-muted);
+      color: var(--text-secondary);
+    }
+
+    .badge-diff-easy {
+      background-color: var(--success-soft);
+      color: var(--success);
+    }
+
+    .badge-diff-medium {
+      background-color: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .badge-diff-hard {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .question-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 0 0 18px;
+      color: var(--text-main);
+    }
+
+    fieldset.options-fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      background-color: var(--bg-card);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-label:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .option-label.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .question-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .instant-feedback {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .instant-feedback.correct {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .instant-feedback.incorrect {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card {
+      position: sticky;
+      top: 86px;
+    }
+
+    .sidebar-title {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid var(--border-color);
+    }
+
+    .dot.answered { background-color: var(--success); border-color: var(--success); }
+    .dot.flagged { background-color: var(--flag); border-color: var(--flag); }
+    .dot.current { background-color: var(--primary); border-color: var(--primary); }
+    .dot.unanswered { background-color: var(--bg-muted); }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .nav-btn {
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-muted);
+      color: var(--text-main);
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.answered {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .nav-btn.flagged {
+      background-color: var(--flag-soft);
+      color: var(--flag);
+      border-color: var(--flag);
+    }
+
+    .nav-btn.current {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 1px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Results Screen */
+    .hidden {
+      display: none !important;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .stat-box {
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .section-analysis {
+      margin: 24px 0;
+    }
+
+    .section-row {
+      margin-bottom: 12px;
+    }
+
+    .section-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      gap: 10px;
+    }
+
+    .review-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0 16px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .review-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+      background-color: var(--bg-card);
+    }
+
+    .review-item.correct {
+      border-inline-start: 5px solid var(--success);
+    }
+
+    .review-item.incorrect {
+      border-inline-start: 5px solid var(--danger);
+    }
+
+    .review-explanation {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: var(--bg-muted);
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .review-source {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">اختبار اليوم — جذب المتطوعين والاحتفاظ بهم</h1>
+        <p class="brand-sub">اختبار تجريبي نهائي شامل (50 سؤالاً) مرتب تسلسلياً من بداية المقرر حتى نهايته</p>
+      </div>
+      <div class="header-controls">
+        <div id="timerDisplay" class="timer-badge" aria-live="polite" title="الوقت المتبقي">
+          <span>⏱</span>
+          <span id="timerText">90:00</span>
+        </div>
+        <button id="themeToggleBtn" type="button" class="btn" aria-label="تبديل الوضع الليلي والنهاري">
+          🌙 الوضع الليلي
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="timerAlertBanner" class="alert-banner" role="alert"></div>
+
+    <!-- Exam View -->
+    <section id="examView">
+      <div class="progress-card">
+        <div class="progress-meta">
+          <span id="progressText">السؤال 1 من 67</span>
+          <span id="answeredCountText">تمت الإجابة عن 0 من 50 سؤالاً</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="exam-layout">
+        <article class="card" aria-live="polite">
+          <div id="questionBadges" class="question-badges"></div>
+          <h2 id="questionText" class="question-title"></h2>
+
+          <fieldset class="options-fieldset">
+            <legend class="sr-only">خيارات الإجابة</legend>
+            <div id="optionsContainer" class="options-list"></div>
+          </fieldset>
+
+          <div class="question-actions">
+            <div class="nav-group">
+              <button id="prevBtn" type="button" class="btn">السابق</button>
+              <button id="nextBtn" type="button" class="btn btn-primary">التالي</button>
+              <span id="instantFeedbackBadge" class="instant-feedback hidden" aria-live="polite"></span>
+            </div>
+            <div class="nav-group">
+              <button id="flagBtn" type="button" class="btn btn-flag">🚩 تعليم للمراجعة</button>
+              <button id="finishBtn" type="button" class="btn btn-danger">إنهاء الاختبار</button>
+            </div>
+          </div>
+        </article>
+
+        <aside class="card sidebar-card">
+          <h3 class="sidebar-title">التنقل بين الأسئلة</h3>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0;">
+            <button id="sidePrevBtn" type="button" class="btn" aria-label="السؤال السابق" style="font-size: 1.2rem; padding: 10px 16px;">→</button>
+            <div style="text-align: center; flex: 1;">
+              <div id="sideCurrentNum" style="font-size: 1.6rem; font-weight: 800; color: var(--primary); line-height: 1.2;">1</div>
+              <div id="sideTotalText" style="font-size: 0.82rem; color: var(--text-muted);">من 50</div>
+            </div>
+            <button id="sideNextBtn" type="button" class="btn btn-primary" aria-label="السؤال التالي" style="font-size: 1.2rem; padding: 10px 16px;">←</button>
+          </div>
+          <div id="sideStatusText" style="text-align: center; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;"></div>
+          <div id="navGrid" class="hidden"></div>
+          <button id="sidebarFinishBtn" type="button" class="btn btn-danger" style="width: 100%;">
+            تسليم وإنهاء الاختبار
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Results View -->
+    <section id="resultsView" class="card hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2 style="margin: 0;">نتيجة الاختبار التجريبي النهائي</h2>
+          <p id="resultSubtext" style="margin: 4px 0 0; color: var(--text-secondary);"></p>
+        </div>
+        <button id="retakeBtn" type="button" class="btn btn-primary">🔄 إعادة الاختبار</button>
+      </div>
+
+      <div id="summaryGrid" class="summary-grid"></div>
+
+      <div class="section-analysis">
+        <h3>تحليل الأداء حسب القسم</h3>
+        <div id="sectionAnalysisContainer"></div>
+      </div>
+
+      <div class="review-controls">
+        <h3 style="margin: 0;">المراجعة الكاملة للأسئلة والإجابات</h3>
+        <div class="filter-group">
+          <button type="button" class="btn filter-btn active" data-filter="all">الكل</button>
+          <button type="button" class="btn filter-btn" data-filter="incorrect">الخاطئة فقط</button>
+          <button type="button" class="btn filter-btn" data-filter="flagged">المعلّمة للمراجعة</button>
+        </div>
+      </div>
+
+      <div id="reviewList"></div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // بنك الأسئلة الشامل (50 سؤالاً تغطي كل فقرات الملف الـ 19 صفحة تسلسلياً)
+    // =========================================================================
+    const QUESTION_BANK = [
+      {
+            "id": 1,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 5: تصنيف المتطوعين",
+            "question": "كيف يُصنف المتطوعون بحسب «المدة» وبحسب «طبيعة الإسهام» في المحاضرة الخامسة؟",
+            "options": [
+                  "بحسب المدة إلى مستمرين وموسميين ومتطوعي مهام محددة؛ وبحسب طبيعة الإسهام إلى عامة وتخصصية وقيادية واستشارية ورقمية",
+                  "بحسب المدة إلى مبتدئين وفاعلين فقط؛ وبحسب طبيعة الإسهام إلى ميدانيين وماليين فقط",
+                  "بحسب المدة إلى محليين ودوليين؛ وبحسب طبيعة الإسهام إلى متفرغين وغير متفرغين",
+                  "بحسب المدة إلى طلاب وموظفين؛ وبحسب طبيعة الإسهام إلى إداريين ومشرفين فقط"
+            ],
+            "correctAnswer": "بحسب المدة إلى مستمرين وموسميين ومتطوعي مهام محددة؛ وبحسب طبيعة الإسهام إلى عامة وتخصصية وقيادية واستشارية ورقمية",
+            "explanation": "يصنف المتطوعون بحسب المدة إلى مستمرين وموسميين ومتطوعي مهام محددة، وبحسب طبيعة الإسهام إلى عامة وتخصصية وقيادية واستشارية ورقمية، وبحسب مستوى الالتزام إلى مستويات تتناسب مع متطلبات الفرصة.",
+            "source": "المحاضرة 5: المدخل العلمي والأبعاد — صفحات 3 و 5"
+      },
+      {
+            "id": 2,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 5: تصنيف المتطوعين",
+            "question": "ما الأهداف الثلاثة الرئيسة لتصنيف المتطوعين في المنظمة؟",
+            "options": [
+                  "توزيع الأدوار وفق الخبرة والتخصص ومستوى المشاركة، ومعرفة المتطوع الفاعل وغير الفاعل، وبناء مسار نمو وتدرج واضح للمتطوع",
+                  "تقليص عدد المتطوعين في البرامج، وإلغاء التدريب، وتوحيد جميع المهام دون فروق",
+                  "حصر التطوع في المهام الإدارية فقط دون الميدانية",
+                  "استبدال الموظفين الدائمين بالمتطوعين المبتدئين"
+            ],
+            "correctAnswer": "توزيع الأدوار وفق الخبرة والتخصص ومستوى المشاركة، ومعرفة المتطوع الفاعل وغير الفاعل، وبناء مسار نمو وتدرج واضح للمتطوع",
+            "explanation": "يساعد التصنيف في توزيع الأدوار وفق الخبرة والتخصص ومستوى المشاركة، ومعرفة الفاعل وغير الفاعل، وبناء مسار نمو وتدرج واضح، كما يساعد في تخصيص الاستقطاب والتدريب والإشراف والتقدير.",
+            "source": "المحاضرة 5: لماذا نصنف المتطوعين؟ — صفحة 4 و 6"
+      },
+      {
+            "id": 3,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 5: تصنيف المتطوعين",
+            "question": "ما التسلسل الصحيح لمراحل مسار تدرج المتطوع الأربع، وبماذا يرتبط التقدم من مرحلة المتطوع الفاعل؟",
+            "options": [
+                  "المتطوع المبتدئ ← المتطوع الفاعل ← المساعد المنسق ← المنسق ومدير المشروع؛ ويرتبط التقدم بجودة النشاط لا بالمدة وحدها",
+                  "المتطوع الفاعل ← المتطوع المبتدئ ← المنسق ← المستشار؛ ويرتبط التقدم بعدد السنوات فقط",
+                  "المتطوع المبتدئ ← المنسق ← المساعد المنسق ← المتطوع الفاعل؛ ويرتبط بالرغبة العامة فقط",
+                  "المتطوع الرقمي ← المتطوع الموسمي ← المتطوع المبتدئ ← القائد؛ ويرتبط بعدد الساعات وحدها"
+            ],
+            "correctAnswer": "المتطوع المبتدئ ← المتطوع الفاعل ← المساعد المنسق ← المنسق ومدير المشروع؛ ويرتبط التقدم بجودة النشاط لا بالمدة وحدها",
+            "explanation": "يبدأ المتطوع مبتدئاً بمهام محددة تحت إشراف مباشر، ثم متطوعاً فاعلاً يرتبط تقدمه بجودة النشاط لا بالمدة وحدها، ثم مساعداً منسقاً، ثم منسقاً ومدير مشروع وفق الكفاءة وتقييم الأداء.",
+            "source": "المحاضرة 5: مسار التدرج — صفحات 9 إلى 12"
+      },
+      {
+            "id": 4,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "المحاضرة 5: تصنيف المتطوعين",
+            "question": "يقتصر المؤشر المهني الجيد في إدارة تصنيف المتطوعين على عدد المشاركين فقط دون قياس جودة التنفيذ أو ملاءمة التجربة.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ المؤشر المهني الجيد لا يقتصر على عدد المشاركين، بل يقيس جودة التنفيذ، وملاءمة التجربة، والنتيجة التي تحققت للمتطوع والمنظمة والمستفيد.",
+            "source": "المحاضرة 5: مؤشر للحكم على الجودة — صفحات 7 و 14 إلى 20"
+      },
+      {
+            "id": 5,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 5: تصنيف المتطوعين",
+            "question": "ما العناصر الخمسة التي تصفها «شخصية المتطوع المستهدف»، وما الذي يحتاجه المتطوع التخصصي تحديداً؟",
+            "options": [
+                  "تصف الدافع والمهارة والوقت والقناة والفرصة المناسبة؛ ويحتاج المتطوع التخصصي وصف دور ومعايير كفاءة أكثر دقة",
+                  "تصف العمر والجنس والدخل فقط؛ ولا يحتاج المتطوع التخصصي أي توصيف للدور",
+                  "تصف عدد ساعات الغياب فقط؛ ويحتاج المتطوع التخصصي نفس معايير المبتدئ دون فرق",
+                  "تصف الميزانية المالية فقط؛ ويحتاج المتطوع التخصصي عملاً ميدانياً عشوائياً"
+            ],
+            "correctAnswer": "تصف الدافع والمهارة والوقت والقناة والفرصة المناسبة؛ ويحتاج المتطوع التخصصي وصف دور ومعايير كفاءة أكثر دقة",
+            "explanation": "شخصية المتطوع المستهدف تحدد الدافع والمهارة والوقت والقناة والفرصة المناسبة، كما أن المتطوع التخصصي يحتاج وصف دور ومعايير كفاءة أكثر دقة.",
+            "source": "المحاضرة 5: مبادئ وتطبيقات والاستنتاج — صفحات 6 و 22"
+      },
+      {
+            "id": 6,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 6: معايير اختيار المتطوعين",
+            "question": "بماذا تبدأ عملية اختيار المتطوعين، وما الشرط الأساس لمعايير الاختيار؟",
+            "options": [
+                  "تبدأ بتحليل الدور وتحديد متطلباته قبل استقبال المرشحين، ويجب أن تكون المعايير معلنة ومرتبطة مباشرة بالدور",
+                  "تبدأ باستقبال جميع المتقدمين أولاً ثم البحث لهم عن مهام لاحقاً، وتبقى المعايير سرية",
+                  "تبدأ بالانطباع الشخصي في المقابلة دون توصيف مكتوب",
+                  "تقتصر على فحص الرغبة العامة دون النظر إلى التوفر الزمني أو المهارة"
+            ],
+            "correctAnswer": "تبدأ بتحليل الدور وتحديد متطلباته قبل استقبال المرشحين، ويجب أن تكون المعايير معلنة ومرتبطة مباشرة بالدور",
+            "explanation": "الاختيار يبدأ بتحليل الدور وتحديد متطلباته قبل استقبال المرشحين، وتشمل المعايير المهارة والتوفر الزمني والدافعية والسلوك والملاءمة مع المستفيدين، وينبغي أن تكون معلنة ومرتبطة مباشرة بالدور.",
+            "source": "المحاضرة 6: المفاهيم الأساسية — صفحة 28"
+      },
+      {
+            "id": 7,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 6: معايير اختيار المتطوعين",
+            "question": "عند التعامل مع الاختيار بوصفه «قراراً إدارياً»، ما الأهم من مجرد الرغبة العامة للمتقدم؟",
+            "options": [
+                  "ملاءمة الشخص للمهمة والتمييز بين الرغبة العامة والاستعداد الفعلي لتحقيق التوافق مع المؤسسة والفرصة",
+                  "قبول أكبر عدد ممكن من المتطوعين بغض النظر عن ملاءمتهم",
+                  "الاكتفاء بحماس المتقدم في المقابلة الأولى دون معرفة التزامه الزمني",
+                  "توزيع المهام عشوائياً دون النظر إلى الخبرة أو السمات"
+            ],
+            "correctAnswer": "ملاءمة الشخص للمهمة والتمييز بين الرغبة العامة والاستعداد الفعلي لتحقيق التوافق مع المؤسسة والفرصة",
+            "explanation": "ملاءمة الشخص للمهمة أهم من مجرد الرغبة العامة، ويجب التمييز بين الرغبة العامة والاستعداد الفعلي وفهم أسباب التطوع ومستوى الالتزام المتوقع.",
+            "source": "المحاضرة 6: الاختيار قرار إداري والاستعداد والدوافع — صفحتا 32 و 33"
+      },
+      {
+            "id": 8,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 6: معايير اختيار المتطوعين",
+            "question": "ما الفوائد الثلاث للاختيار الصحيح للمتطوعين وفق المحاضرة السادسة؟",
+            "options": [
+                  "الاستغلال السليم لطاقات المتطوع، وخفض كلفة الإعداد وتسريع بلوغ الأهداف، وتقليل التضارب والإحباط وعدم تحميل المتطوع فوق طاقته",
+                  "زيادة كلفة الإعداد، وإطالة فترة التهيئة، وإلغاء الإشراف",
+                  "تقليص مشاركة المجتمع، والاعتماد على الانطباعات، وتكرار الأدوار",
+                  "إلزام المتطوعين بمهام خارج قدراتهم لرفع الضغط التنافسي"
+            ],
+            "correctAnswer": "الاستغلال السليم لطاقات المتطوع، وخفض كلفة الإعداد وتسريع بلوغ الأهداف، وتقليل التضارب والإحباط وعدم تحميل المتطوع فوق طاقته",
+            "explanation": "الاختيار الصحيح يستثمر الطاقات، ويخفض كلفة الإعداد ويسرع بلوغ الأهداف، ويقلل التضارب والإحباط ويمنع تحميل المتطوع فوق طاقته.",
+            "source": "المحاضرة 6: فوائد الاختيار الصحيح — صفحة 36"
+      },
+      {
+            "id": 9,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 6: معايير اختيار المتطوعين",
+            "question": "ما العناصر الخمسة التي تجمعها «مصفوفة الاختيار»، وما الغرض الأساس من استخدامها؟",
+            "options": [
+                  "تجمع المعيار والوزن والدليل والدرجة والقرار؛ لتقليل الاعتماد على الانطباع وتحقيق العدالة بتطبيق المعايير باتساق وتوثيق أسباب القرار",
+                  "تجمع الاسم والعمر والهاتف فقط؛ لتسريع القبول العشوائي",
+                  "تجمع الميزانية والمصروفات؛ لتقليل عدد المتطوعين",
+                  "تجمع أسماء المشرفين فقط؛ لإلغاء المقابلات الشخصية"
+            ],
+            "correctAnswer": "تجمع المعيار والوزن والدليل والدرجة والقرار؛ لتقليل الاعتماد على الانطباع وتحقيق العدالة بتطبيق المعايير باتساق وتوثيق أسباب القرار",
+            "explanation": "أدوات الاختيار تشمل الطلب والمقابلة والمهمة القصيرة والتحقق من الوثائق، وتجمع مصفوفة الاختيار المعيار والوزن والدليل والدرجة والقرار لتقليل الاعتماد على الانطباع وضمان العدالة وتوثيق القرار.",
+            "source": "المحاضرة 6: مبادئ وتطبيقات وأدوات الاختيار — صفحتا 30 و 37"
+      },
+      {
+            "id": 10,
+            "type": "tf",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 6: معايير اختيار المتطوعين",
+            "question": "في الفرص التطوعية التخصصية لا يمكن معالجة أي نقص في المعرفة أو الخبرة بالتدريب، كما يُفضل الاعتماد على الانطباع الشخصي في الاختيار.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ تنص المحاضرة السادسة (صفحة 34) على أنه رغم أهمية المعرفة والخبرة في الفرص التخصصية إلا أنه «يمكن معالجة بعض النقص بالتدريب»، كما تنص (صفحة 37) على تقليل الاعتماد على الانطباع باستخدام مصفوفة المعايير.",
+            "source": "المحاضرة 6: المعرفة والخبرة وأدوات الاختيار — صفحات 34 و 37"
+      },
+      {
+            "id": 11,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 7: استقطاب واختيار المتطوعين",
+            "question": "ما الفرق بين «الاستقطاب» و«الاختيار»، وبماذا يُقاس نجاح عملية الاستقطاب؟",
+            "options": [
+                  "الاستقطاب يجذب المرشحين المناسبين للفرص المناسبة، والاختيار يحدد الأنسب؛ ويقاس النجاح بجودة الملاءمة لا بعدد المسجلين فقط",
+                  "الاستقطاب يحدد الأنسب في المقابلة، والاختيار ينشر الإعلانات؛ ويقاس النجاح بعدد الطلبات فقط",
+                  "لا فرق بينهما فكلاهما يعني قبول كل من يسجل في المنصة",
+                  "الاستقطاب يركز على زيادة عدد الطلبات فقط دون النظر إلى المهارات"
+            ],
+            "correctAnswer": "الاستقطاب يجذب المرشحين المناسبين للفرص المناسبة، والاختيار يحدد الأنسب؛ ويقاس النجاح بجودة الملاءمة لا بعدد المسجلين فقط",
+            "explanation": "الاستقطاب هو جذب المرشحين المناسبين للفرص المناسبة وتشجيع أصحاب المهارات المطلوبة للتقدم، بينما الاختيار يحدد الأنسب، ويقاس النجاح بجودة الملاءمة لا بعدد المسجلين فقط.",
+            "source": "المحاضرة 7: المفاهيم الأساسية والاستقطاب والاختيار — صفحات 46 و 50"
+      },
+      {
+            "id": 12,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 7: استقطاب واختيار المتطوعين",
+            "question": "ما العناصر الستة التي تحددها «خطة الاستقطاب»، وما الذي يجب أن يوضحه «الإعلان الجيد» عن الفرصة التطوعية؟",
+            "options": [
+                  "تحدد الخطة الفئة والرسالة والقناة والتوقيت والمسؤول ومؤشر النجاح؛ ويوضح الإعلان الجيد الأثر والمهام والمتطلبات والزمن والمكان",
+                  "تحدد الخطة الميزانية فقط؛ ويوضح الإعلان الجيد اسم المدير فقط",
+                  "تحدد الخطة عدد الساعات فقط؛ ولا يشترط ذكر المتطلبات أو المكان في الإعلان",
+                  "تحدد الخطة العقوبات فقط؛ ويوضح الإعلان الجيد الأهداف العامة دون تفاصيل المهام"
+            ],
+            "correctAnswer": "تحدد الخطة الفئة والرسالة والقناة والتوقيت والمسؤول ومؤشر النجاح؛ ويوضح الإعلان الجيد الأثر والمهام والمتطلبات والزمن والمكان",
+            "explanation": "خطة الاستقطاب تحدد الفئة والرسالة والقناة والتوقيت والمسؤول ومؤشر النجاح، بينما الإعلان الجيد يوضح الأثر والمهام والمتطلبات والزمن والمكان.",
+            "source": "المحاضرة 7: المفاهيم الأساسية وأبعاد الموضوع — صفحات 46 إلى 48"
+      },
+      {
+            "id": 13,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 7: استقطاب واختيار المتطوعين",
+            "question": "ما الترتيب الصحيح لمراحل «قمع الاستقطاب» الست، وما فائدة تحليل نسب التحول فيه؟",
+            "options": [
+                  "وصول ← اهتمام ← تقديم ← قبول ← بدء ← استمرار؛ ويكشف تحليل نسب التحول مواضع التسرب ويحسن كفاءة الاستقطاب",
+                  "تقديم ← وصول ← قبول ← اهتمام ← استمرار ← بدء؛ ويستخدم لحساب الرواتب",
+                  "قبول ← تقديم ← بدء ← وصول ← اهتمام ← استمرار؛ ويستخدم لتقليل عدد القنوات",
+                  "اهتمام ← بدء ← قبول ← تقديم ← استمرار ← وصول؛ ولا علاقة له بمواضع التسرب"
+            ],
+            "correctAnswer": "وصول ← اهتمام ← تقديم ← قبول ← بدء ← استمرار؛ ويكشف تحليل نسب التحول مواضع التسرب ويحسن كفاءة الاستقطاب",
+            "explanation": "يتكون قمع الاستقطاب من ست مراحل متسلسلة: وصول، اهتمام، تقديم، قبول، بدء، استمرار؛ ويكشف تحليل نسب التحول مواضع التسرب ويحسن كفاءة الاستقطاب.",
+            "source": "المحاضرة 7: مبادئ وتطبيقات وخلاصة المحاضرة — صفحات 48 و 59"
+      },
+      {
+            "id": 14,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 7: استقطاب واختيار المتطوعين",
+            "question": "أي من الآتي يُعد من «الأخطاء الشائعة» في استقطاب واختيار المتطوعين؟",
+            "options": [
+                  "جمع أعداد كبيرة دون فرص محددة، وتأخر التواصل مع المسجلين، والاختيار بالانطباع وإسناد مهمة غير مناسبة",
+                  "تصنيف الطلبات بحسب المجال والمهارات والتوفر وتوضيح التوقعات للطرفين",
+                  "عرض الفرصة بسهولة ومرونة ووضوح وعدم إطالة الانتظار",
+                  "تحديد الفئة المستهدفة والرسالة التي تظهر قيمة الفرصة لها"
+            ],
+            "correctAnswer": "جمع أعداد كبيرة دون فرص محددة، وتأخر التواصل مع المسجلين، والاختيار بالانطباع وإسناد مهمة غير مناسبة",
+            "explanation": "الأخطاء الشائعة الثلاثة المذكورة في صفحة 57 هي: جمع أعداد كبيرة دون فرص محددة، تأخر التواصل مع المسجلين، والاختيار بالانطباع وإسناد مهمة غير مناسبة.",
+            "source": "المحاضرة 7: أخطاء شائعة — صفحة 57"
+      },
+      {
+            "id": 15,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "المحاضرة 7: استقطاب واختيار المتطوعين",
+            "question": "يقتصر الاستقطاب الفعال للمتطوعين على منصات التواصل الرقمية فقط دون الحاجة إلى الشراكات أو الجامعات أو المؤسسات المجتمعية.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ تشمل قنوات الاستقطاب المنصات الرقمية، والشراكات، والجامعات والمؤسسات التعليمية والمجتمعية، والمحاضرات والندوات ووسائل الإعلام، وشبكات المتطوعين والإحالات.",
+            "source": "المحاضرة 7: قنوات الاستقطاب — صفحات 46 و 54"
+      },
+      {
+            "id": 16,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 8: تدريب وتطوير المتطوعين",
+            "question": "كيف يُحدد الاحتياج التدريبي للمتطوع، وعلى أي أساس تُرتب الفجوات التدريبية؟",
+            "options": [
+                  "بالبدء من التوصيف والمهام المحددة ومقارنة المطلوب بمستوى المتطوع الحالي، وترتيب الفجوات حسب أثرها في الجودة والسلامة",
+                  "بتكرار نفس الدورة التدريبية لجميع المتطوعين دون النظر لمستواهم أو مهامهم",
+                  "بسؤال المتطوع عن رغبته الترفيهية وترتيب الفجوات حسب التكلفة الأقل فقط",
+                  "بتأجيل تحديد الاحتياج إلى ما بعد انتهاء البرنامج التطوعي"
+            ],
+            "correctAnswer": "بالبدء من التوصيف والمهام المحددة ومقارنة المطلوب بمستوى المتطوع الحالي، وترتيب الفجوات حسب أثرها في الجودة والسلامة",
+            "explanation": "يبدأ تحديد الاحتياج من التوصيف والمهام المحددة ومقارنة المطلوب بما يمتلكه المتطوع، ثم تُرتب الفجوات حسب أثرها في الجودة والسلامة.",
+            "source": "المحاضرة 8: مبادئ وتطبيقات وتحديد الاحتياج — صفحات 67 و 71"
+      },
+      {
+            "id": 17,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 8: تدريب وتطوير المتطوعين",
+            "question": "ما الفرق بين «التهيئة» و«التدريب على المهمة» في إعداد المتطوعين؟",
+            "options": [
+                  "التهيئة تعرف بالمؤسسة وأهدافها وأنظمتها والدور وحدود المسؤولية ومسار التواصل؛ بينما التدريب على المهمة يشمل المعرفة المطلوبة والمهارة العملية والسلوك الأخلاقي والممنوعات وحدود الصلاحية",
+                  "التهيئة تقتصر على توقيع العقد فقط، والتدريب على المهمة يقتصر على المحاضرات النظرية العامة",
+                  "التهيئة تأتي بعد انتهاء المهمة، والتدريب على المهمة يقتصر على القادة فقط",
+                  "لا فرق بينهما فكلاهما يعني جولة تعريفية في المبنى"
+            ],
+            "correctAnswer": "التهيئة تعرف بالمؤسسة وأهدافها وأنظمتها والدور وحدود المسؤولية ومسار التواصل؛ بينما التدريب على المهمة يشمل المعرفة المطلوبة والمهارة العملية والسلوك الأخلاقي والممنوعات وحدود الصلاحية",
+            "explanation": "التهيئة تعرف المتطوع بالمؤسسة وأهدافها وأنظمتها والدور وحدود المسؤولية وقنوات الدعم، أما التدريب على المهمة فيركز على المعرفة المطلوبة، والمهارة العملية، والسلوك والمعايير الأخلاقية، والممنوعات وحدود الصلاحية.",
+            "source": "المحاضرة 8: التهيئة والتدريب على المهمة — صفحات 72 و 73 و 78"
+      },
+      {
+            "id": 18,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 8: تدريب وتطوير المتطوعين",
+            "question": "أي من الآتي يمثل الأساليب التدريبية المناسبة للمتطوعين وفق المحاضرة الثامنة؟",
+            "options": [
+                  "الشرح مع التطبيق، والمحاكاة وتمثيل الأدوار، والتعلم بالأقران، والمرافقة مع خبير، والممارسة تحت إشراف، والتعلم المصغر والرقمي",
+                  "التلقين النظري الصامت فقط دون أي تطبيق عملي",
+                  "إسناد المهام الحرجة للمتطوع فوراً دون إشراف أو محاكاة",
+                  "الاكتفاء بإرسال كتيب إلكتروني طويل دون متابعة"
+            ],
+            "correctAnswer": "الشرح مع التطبيق، والمحاكاة وتمثيل الأدوار، والتعلم بالأقران، والمرافقة مع خبير، والممارسة تحت إشراف، والتعلم المصغر والرقمي",
+            "explanation": "تشمل الأساليب المناسبة الشرح مع التطبيق، المحاكاة وتمثيل الأدوار، التعلم بالأقران، الممارسة تحت إشراف/المرافقة مع خبير، والتعلم المصغر والرقمي.",
+            "source": "المحاضرة 8: مبادئ وتطبيقات وأساليب التدريب — صفحات 67 و 74 و 78"
+      },
+      {
+            "id": 19,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "المحاضرة 8: تدريب وتطوير المتطوعين",
+            "question": "يقتصر قياس فاعلية تدريب المتطوعين على قياس مستوى «الرضا» عن الدورة التدريبية فقط.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ قياس التدريب يشمل المعرفة والأداء والتطبيق وانتقال أثر التدريب إلى الممارسة، وليس الرضا فقط.",
+            "source": "المحاضرة 8: مبادئ وتطبيقات والتطوير والتقويم — صفحات 67 و 75 و 78"
+      },
+      {
+            "id": 20,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 8: تدريب وتطوير المتطوعين",
+            "question": "ما الذي يجب أن يتصف به «هدف التدريب» للمتطوعين وفق المحاضرة الثامنة؟",
+            "options": [
+                  "إكساب المعلومات والسلوكيات والمهارات اللازمة، وأن يكون عملياً وتجريبياً ومبنياً على الاحتياج، مع توضيح ما يجب فعله وما لا ينبغي فعله",
+                  "أن يكون نظرياً بحتاً وموحداً لكل الأقسام دون النظر للاحتياج",
+                  "أن يركز على المعلومات العامة دون السلوكيات أو المهارات العملية",
+                  "أن يقتصر على توضيح الواجبات دون بيان الممنوعات"
+            ],
+            "correctAnswer": "إكساب المعلومات والسلوكيات والمهارات اللازمة، وأن يكون عملياً وتجريبياً ومبنياً على الاحتياج، مع توضيح ما يجب فعله وما لا ينبغي فعله",
+            "explanation": "يهدف التدريب إلى إكساب المعلومات والسلوكيات والمهارات اللازمة، وأن يكون عملياً وتجريبياً ومبنياً على الاحتياج، ويوضح ما يجب فعله وما لا ينبغي فعله.",
+            "source": "المحاضرة 8: هدف التدريب — صفحة 70"
+      },
+      {
+            "id": 21,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 9: منظمات العمل التطوعي",
+            "question": "ما المفهوم الدقيق لـ «منظمات العمل التطوعي» كما ورد في المحاضرة التاسعة؟",
+            "options": [
+                  "إطار منظم لخدمة غايات اجتماعية أو إنسانية أو تنموية تحول المبادرة الفردية إلى عمل قابل للاستمرار، وتتباين في الشكل والحجم والنطاق",
+                  "مجموعات عشوائية مؤقتة لا تملك هيكلاً أو غاية اجتماعية مستمرة",
+                  "شركات تجارية تهدف أساساً إلى تعظيم الأرباح وتوزيعها على المساهمين",
+                  "جهات حكومية مركزية متماثلة في الشكل والحجم والنطاق"
+            ],
+            "correctAnswer": "إطار منظم لخدمة غايات اجتماعية أو إنسانية أو تنموية تحول المبادرة الفردية إلى عمل قابل للاستمرار، وتتباين في الشكل والحجم والنطاق",
+            "explanation": "المنظمات التطوعية هي إطار منظم لخدمة غايات اجتماعية أو إنسانية أو تنموية، تحول المبادرة الفردية إلى عمل قابل للاستمرار، وتتباين في الشكل والحجم والنطاق.",
+            "source": "المحاضرة 9: مفهوم المنظمات التطوعية — صفحة 82"
+      },
+      {
+            "id": 22,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 9: منظمات العمل التطوعي",
+            "question": "ما الخصائص العامة الثلاث لمنظمات العمل التطوعي؟",
+            "options": [
+                  "الارتباط بالمجتمع واحتياجاته، والاعتماد بدرجات على المشاركة التطوعية والموارد المجتمعية، والحاجة إلى إدارة وشفافية وتنظيم",
+                  "الانعزال عن المجتمع، والاعتماد الكلي على التمويل الحكومي فقط، وغياب التنظيم",
+                  "التركيز على الربح المالي، وتوظيف المتطوعين بعقود تجارية، والسرية",
+                  "العمل في المجال الإغاثي فقط دون المجالات الصحية أو التعليمية أو الثقافية"
+            ],
+            "correctAnswer": "الارتباط بالمجتمع واحتياجاته، والاعتماد بدرجات على المشاركة التطوعية والموارد المجتمعية، والحاجة إلى إدارة وشفافية وتنظيم",
+            "explanation": "تتميز المنظمات التطوعية بالارتباط بالمجتمع واحتياجاته، والاعتماد بدرجات على المشاركة التطوعية والموارد المجتمعية، والحاجة إلى إدارة وشفافية وتنظيم.",
+            "source": "المحاضرة 9: خصائص عامة — صفحة 83"
+      },
+      {
+            "id": 23,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 9: منظمات العمل التطوعي",
+            "question": "ما المقصود بـ «البناء المؤسسي» في منظمات العمل التطوعي؟",
+            "options": [
+                  "وجود هياكل وأدوار ولوائح وإجراءات واضحة، وتقليل الاعتماد على الأشخاص وحدهم، وإدارة الموارد والتطوع والتمويل والتقويم",
+                  "الاعتماد الكامل على شخصية المؤسس أو المدير دون لوائح مكتوبة",
+                  "بناء مقرات فخمة للمنظمة دون الاهتمام بتنظيم الأدوار أو الإجراءات",
+                  "إلغاء اللوائح التنظيمية لمنح المتطوعين حرية مطلقة دون تقويم"
+            ],
+            "correctAnswer": "وجود هياكل وأدوار ولوائح وإجراءات واضحة، وتقليل الاعتماد على الأشخاص وحدهم، وإدارة الموارد والتطوع والتمويل والتقويم",
+            "explanation": "البناء المؤسسي يعني وجود هياكل وأدوار ولوائح وإجراءات واضحة، وتقليل الاعتماد على الأشخاص وحدهم، وإدارة الموارد والتطوع والتمويل والتقويم.",
+            "source": "المحاضرة 9: البناء المؤسسي — صفحة 87"
+      },
+      {
+            "id": 24,
+            "type": "tf",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 9: منظمات العمل التطوعي",
+            "question": "لا تحتاج المنظمات غير الحكومية إلى وضوح الأدوار أو الاستقلال ما دامت تعمل محلياً أو دولياً وفق نوايا حسنة.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ المنظمات غير الحكومية (التي قد تعمل محلياً أو وطنياً أو دولياً) تحتاج إلى وضوح الأدوار والاستقلال والالتزام بالأطر النظامية.",
+            "source": "المحاضرة 9: المنظمات غير الحكومية — صفحة 86"
+      },
+      {
+            "id": 25,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "المحاضرة 10: تمويل منظمات العمل التطوعي",
+            "question": "يعني الاعتماد على العمل التطوعي غياب التكلفة المالية تماماً لعدم صرف رواتب للمتطوعين.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ التطوع لا يعني غياب التكلفة؛ فالبرنامج التطوعي يحتاج تنسيقاً وتدريباً وتقنية ومواد تشغيلية، وميزانية البرنامج تكشف التكلفة الحقيقية وتدعم الاستدامة.",
+            "source": "المحاضرة 10: المفاهيم الأساسية وخلاصة المحاضرة — صفحتا 92 و 103"
+      },
+      {
+            "id": 26,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 10: تمويل منظمات العمل التطوعي",
+            "question": "ما العناصر السبعة التي يربطها «مقترح التمويل» الاحترافي في منظمات العمل التطوعي؟",
+            "options": [
+                  "المشكلة، والهدف، والأنشطة، والموارد، والمخرجات، والأثر، والميزانية",
+                  "الشعار، واللون، والموقع الإلكتروني، وعدد المتابعين فقط",
+                  "أسماء المتبرعين، وأرقام الهواتف، وحجم المقر فقط",
+                  "الأنشطة الترفيهية، والمكافآت، والرحلات فقط"
+            ],
+            "correctAnswer": "المشكلة، والهدف، والأنشطة، والموارد، والمخرجات، والأثر، والميزانية",
+            "explanation": "يربط مقترح التمويل بين المشكلة والهدف والأنشطة والموارد والمخرجات والأثر والميزانية بصورة متكاملة.",
+            "source": "المحاضرة 10: مبادئ وتطبيقات وخلاصة المحاضرة — صفحتا 93 و 103"
+      },
+      {
+            "id": 27,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 10: تمويل منظمات العمل التطوعي",
+            "question": "أي من الآتي يُعد من «مخاطر التمويل» الرئيسة في منظمات العمل التطوعي؟",
+            "options": [
+                  "الاعتماد على مصدر واحد، وتغيير الرسالة لإرضاء الممول، والتوسع دون قدرة تشغيلية، وضعف الشفافية",
+                  "تنويع مصادر التمويل المشروعة وفق الأنظمة",
+                  "تقدير الوقت والخبرة التطوعية كموارد غير مالية",
+                  "تعزيز الشفافية في استخدام الموارد أمام الداعمين والمتطوعين"
+            ],
+            "correctAnswer": "الاعتماد على مصدر واحد، وتغيير الرسالة لإرضاء الممول، والتوسع دون قدرة تشغيلية، وضعف الشفافية",
+            "explanation": "تشمل مخاطر التمويل: الاعتماد على مصدر واحد، تغيير الرسالة لإرضاء الممول، التوسع دون قدرة تشغيلية، وضعف الشفافية.",
+            "source": "المحاضرة 10: مخاطر التمويل — صفحة 100"
+      },
+      {
+            "id": 28,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 10: تمويل منظمات العمل التطوعي",
+            "question": "كيف تُعامل المنظمة «الوقت والخبرة التطوعية» عند إدارة الموارد وحساب الأهمية الاقتصادية؟",
+            "options": [
+                  "تُقدر كموارد غير مالية ذات قيمة اقتصادية حقيقية إلى جانب الشبكات، مع ربط الإنفاق بالأهداف والأولويات",
+                  "لا تُحسب ضمن أي موارد ولا قيمة اقتصادية لها",
+                  "تُستبعد من تقارير الأثر والموازنات لأنها بدون مقابل مادي",
+                  "تُعتبر عبئاً مالياً خالصاً دون عائد مجتمعي"
+            ],
+            "correctAnswer": "تُقدر كموارد غير مالية ذات قيمة اقتصادية حقيقية إلى جانب الشبكات، مع ربط الإنفاق بالأهداف والأولويات",
+            "explanation": "تتضمن إدارة الموارد تقدير الوقت والخبرة التطوعية كموارد غير مالية، كما تشمل القيمة الاقتصادية للقطاع التطوعي الوقت والخبرة والشبكات.",
+            "source": "المحاضرة 10: إدارة الموارد والأهمية الاقتصادية — صفحتا 98 و 99"
+      },
+      {
+            "id": 29,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 11: برنامج العمل التطوعي",
+            "question": "ما مكونات «البرنامج التطوعي» الثمانية، وما الترتيب الصحيح بين تصميم البرنامج واستقطاب المتطوعين؟",
+            "options": [
+                  "المكونات: احتياج، أهداف، مستفيدون، أدوار، موارد، مخاطر، اتصال، وتقويم؛ والتصميم الجيد يسبق الاستقطاب",
+                  "المكونات: إعلان واستقبال فقط؛ والاستقطاب يسبق تصميم البرنامج",
+                  "المكونات: الميزانية والمقر فقط؛ ولا علاقة بين التصميم والاستقطاب",
+                  "المكونات: الترفيه والتكريم فقط؛ ويتم الاستقطاب والتصميم عشوائياً"
+            ],
+            "correctAnswer": "المكونات: احتياج، أهداف، مستفيدون، أدوار، موارد، مخاطر، اتصال، وتقويم؛ والتصميم الجيد يسبق الاستقطاب",
+            "explanation": "البرنامج التطوعي منظومة منظمة مكوناتها: احتياج، أهداف، مستفيدون، أدوار، موارد، مخاطر، اتصال، وتقويم؛ والتصميم الجيد يسبق الاستقطاب.",
+            "source": "المحاضرة 11: المفاهيم الأساسية ومفهوم البرنامج — صفحتا 107 و 110"
+      },
+      {
+            "id": 30,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 11: برنامج العمل التطوعي",
+            "question": "ما العناصر السبعة التي يوضحها «الوصف التطوعي» الجيد للفرصة؟",
+            "options": [
+                  "الهدف، والمهام، والمهارات، والزمن، والمكان، والمشرف، والدعم",
+                  "اسم المنظمة ورقم الحساب البنكي فقط",
+                  "العقوبات والغرامات المالية فقط",
+                  "شهادات التخرج والتقدير المالي فقط"
+            ],
+            "correctAnswer": "الهدف، والمهام، والمهارات، والزمن، والمكان، والمشرف، والدعم",
+            "explanation": "الوصف التطوعي يوضح الهدف، والمهام، والمهارات، والزمن، والمكان، والمشرف، والدعم.",
+            "source": "المحاضرة 11: المفاهيم الأساسية وأبعاد الموضوع — صفحتا 107 و 108"
+      },
+      {
+            "id": 31,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 11: برنامج العمل التطوعي",
+            "question": "ماذا تشمل مرحلة «إغلاق البرنامج التطوعي» في نهايته؟",
+            "options": [
+                  "التقدير، والتوثيق، وجمع البيانات، واستخلاص الدروس",
+                  "إلغاء السجلات وحذف بيانات المتطوعين دون توثيق",
+                  "صرف المتطوعين مباشرة دون شكر أو جمع ملاحظات",
+                  "إطلاق الحملة الإعلامية للمرحلة التالية قبل تقويم المرحلة الحالية"
+            ],
+            "correctAnswer": "التقدير، والتوثيق، وجمع البيانات، واستخلاص الدروس",
+            "explanation": "إغلاق البرنامج التطوعي يشمل التقدير، والتوثيق، وجمع البيانات، واستخلاص الدروس المستفادة.",
+            "source": "المحاضرة 11: مبادئ وتطبيقات وخلاصة المحاضرة — صفحات 117 و 120"
+      },
+      {
+            "id": 32,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "المحاضرة 11: برنامج العمل التطوعي",
+            "question": "تُضاف إدارة المخاطر وخطة الاتصال بعد انتهاء تنفيذ البرنامج التطوعي وليس أثناء مرحلة تصميمه وإعداده.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ إدارة المخاطر جزء أصيل من تصميم البرنامج، كما تحدد خطة الاتصال الرسائل والقنوات ونقاط التواصل قبل وأثناء وبعد المشاركة.",
+            "source": "المحاضرة 11: أبعاد الموضوع ومبادئ وتطبيقات — صفحتا 108 و 117"
+      },
+      {
+            "id": 33,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 12: تقييم برامج التطوع",
+            "question": "متى يبدأ التخطيط لتقويم برنامج التطوع، وما الغرض الأساس منه؟",
+            "options": [
+                  "لا يبدأ في نهاية البرنامج بل تُحدد أسئلته ومؤشراته منذ التخطيط، والغرض معرفة ما تحقق ولماذا وكيف يتحسن",
+                  "يبدأ بعد انتهاء البرنامج بأشهر، والغرض توزيع اللوم عند التقصير",
+                  "يبدأ أثناء الحفل الختامي فقط لحصر عدد الصور المنشورة",
+                  "يقتصر على عدّ المتطوعين الحاضرين في اليوم الأول فقط"
+            ],
+            "correctAnswer": "لا يبدأ في نهاية البرنامج بل تُحدد أسئلته ومؤشراته منذ التخطيط، والغرض معرفة ما تحقق ولماذا وكيف يتحسن",
+            "explanation": "التقويم جزء من التصميم؛ لا يبدأ في نهاية البرنامج بل تُحدد أسئلته ومؤشراته منذ التخطيط لمعرفة ما تحقق ولماذا وكيف يتحسن.",
+            "source": "المحاضرة 12: التقويم جزء من التصميم — صفحة 126"
+      },
+      {
+            "id": 34,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 12: تقييم برامج التطوع",
+            "question": "كيف تميز المحاضرة الثانية عشرة بين «تقويم المدخلات» و«تقويم العمليات» و«تقويم النتائج»؟",
+            "options": [
+                  "المدخلات تقوّم وضوح الحاجة والموارد وجودة الإعداد والتدريب؛ والعمليات تقوّم تنفيذ الأنشطة والمتابعة والإشراف؛ والنتائج تقارن المستهدف بالمتحقق وتميز بين عدد الأنشطة والأثر",
+                  "المدخلات تقيس الأثر النهائي؛ والعمليات تقيس الميزانية فقط؛ والنتائج تقيس جودة التدريب الأولي",
+                  "المدخلات والعمليات تهملان المشكلات أثناء التنفيذ؛ والنتائج تكتفي بعدد الأنشطة",
+                  "لا يوجد تمييز بين المدخلات والعمليات والنتائج في تقويم البرامج"
+            ],
+            "correctAnswer": "المدخلات تقوّم وضوح الحاجة والموارد وجودة الإعداد والتدريب؛ والعمليات تقوّم تنفيذ الأنشطة والمتابعة والإشراف؛ والنتائج تقارن المستهدف بالمتحقق وتميز بين عدد الأنشطة والأثر",
+            "explanation": "تقويم المدخلات يفحص وضوح الحاجة والأهداف وملاءمة الموارد وجودة الإعداد؛ وتقويم العمليات يتابع تنفيذ الأنشطة والإشراف والتعديلات؛ وتقويم النتائج يقارن المستهدف بالمتحقق بمؤشرات كمية وكيفية ويميز بين عدد الأنشطة والأثر.",
+            "source": "المحاضرة 12: تقويم المدخلات والعمليات والنتائج — صفحات 128 إلى 130"
+      },
+      {
+            "id": 35,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 12: تقييم برامج التطوع",
+            "question": "ما الجوانب التي يُقاس بها «تجربة المتطوع» في التقييم، وما أبرز المؤشرات والأدوات المستخدمة؟",
+            "options": [
+                  "تجربة المتطوع تقيس وضوح الدور والدعم وقيمة المهمة والتقدير والعبء والمرونة ونية الاستمرار؛ والمؤشرات تشمل النشطين والساعات والحضور والإكمال والرضا والاحتفاظ؛ والأدوات تشمل السجلات والاستبانة والمقابلة والملاحظة ودراسات الحالة",
+                  "تقتصر تجربة المتطوع على سؤال واحد عن جودة الضيافة في الفعالية",
+                  "المؤشرات تقتصر على عدد المنشورات في الشبكات الاجتماعية فقط",
+                  "الأدوات تقتصر على التخمين الشخصي للمشرف دون سجلات أو استبانات"
+            ],
+            "correctAnswer": "تجربة المتطوع تقيس وضوح الدور والدعم وقيمة المهمة والتقدير والعبء والمرونة ونية الاستمرار؛ والمؤشرات تشمل النشطين والساعات والحضور والإكمال والرضا والاحتفاظ؛ والأدوات تشمل السجلات والاستبانة والمقابلة والملاحظة ودراسات الحالة",
+            "explanation": "تشمل المؤشرات المتطوعين النشطين والساعات والحضور والإكمال والرضا والاحتفاظ، والأدوات السجلات والاستبانة والمقابلة والملاحظة ودراسات الحالة وتقارير المشرفين، وتقيس تجربة المتطوع وضوح الدور والدعم وقيمة المهمة والتقدير والعبء والمرونة ونية الاستمرار.",
+            "source": "المحاضرة 12: مبادئ وتطبيقات وتجربة المتطوع وأدوات التقويم — صفحات 124 و 131 و 132"
+      },
+      {
+            "id": 36,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "المحاضرة 12: تقييم برامج التطوع",
+            "question": "الهدف النهائي من تقويم برامج التطوع هو كتابة تقرير ختامي يُحفظ في الأرشيف لتوثيق انتهاء البرنامج فقط.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ تنص المحاضرة الثانية عشرة على أن «نتائج التقويم يجب أن تتحول إلى قرارات تحسين وليس إلى تقرير محفوظ».",
+            "source": "المحاضرة 12: مبادئ وتطبيقات وخلاصة المحاضرة — صفحات 124 و 135"
+      },
+      {
+            "id": 37,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 13: استراتيجيات الجذب والاحتفاظ",
+            "question": "ما الفرق بين تركيز «الجذب» وتركيز «الاحتفاظ»، ومتى تبدأ رحلة المتطوع فعلياً؟",
+            "options": [
+                  "الجذب يركز على الوصول والملاءمة، والاحتفاظ يركز على جودة التجربة والاستمرار؛ وتبدأ رحلة المتطوع قبل أول يوم حيث تُعد سرعة الرد ووضوح الإجراءات جزءاً من التجربة",
+                  "الجذب يركز على التقدير بعد انتهاء العمل، والاحتفاظ يركز على الإعلان فقط؛ وتبدأ الرحلة في اليوم العاشر",
+                  "كلاهما يركز على جمع أكبر عدد من الأسماء فقط",
+                  "تبدأ رحلة المتطوع عند استلام شهادة الشكر في نهاية العام"
+            ],
+            "correctAnswer": "الجذب يركز على الوصول والملاءمة، والاحتفاظ يركز على جودة التجربة والاستمرار؛ وتبدأ رحلة المتطوع قبل أول يوم حيث تُعد سرعة الرد ووضوح الإجراءات جزءاً من التجربة",
+            "explanation": "الجذب يركز على الوصول والملاءمة، والاحتفاظ يركز على جودة التجربة والاستمرار، وتبدأ رحلة المتطوع قبل أول يوم لأن سرعة الرد ووضوح الإجراءات جزء أصيل من التجربة.",
+            "source": "المحاضرة 13: المفاهيم الأساسية وأبعاد الموضوع — صفحات 140 و 141"
+      },
+      {
+            "id": 38,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 13: استراتيجيات الجذب والاحتفاظ",
+            "question": "ما عوامل الاحتفاظ الستة بالمتطوعين، وما صفات «التقدير الفعال»؟",
+            "options": [
+                  "عوامل الاحتفاظ: معنى الدور، جودة الإشراف، التقدير، المرونة، الانتماء، وفرص النمو؛ والتقدير الفعال شخصي وصادق ومرتبط بالمساهمة ويظهر الأثر المتحقق",
+                  "عوامل الاحتفاظ: المكافآت المالية فقط؛ والتقدير الفعال هو إرسال رسالة آلية عامة موحدة للجميع",
+                  "عوامل الاحتفاظ: تشديد الرقابة وزيادة العبء؛ والتقدير الفعال يقتصر على نشر الصور",
+                  "عوامل الاحتفاظ: عدم تغيير المهام أبداً؛ والتقدير الفعال يتم دون ربطه بما قدمه المتطوع"
+            ],
+            "correctAnswer": "عوامل الاحتفاظ: معنى الدور، جودة الإشراف، التقدير، المرونة، الانتماء، وفرص النمو؛ والتقدير الفعال شخصي وصادق ومرتبط بالمساهمة ويظهر الأثر المتحقق",
+            "explanation": "تشمل عوامل الاحتفاظ معنى الدور وجودة الإشراف والتقدير والمرونة والانتماء وفرص النمو، ويكون التقدير الفعال شخصياً وصادقاً ومتناسباً ومرتبطاً بالمساهمة مع إظهار الأثر الذي تحقق.",
+            "source": "المحاضرة 13: المفاهيم الأساسية والتقدير — صفحات 140 و 142 و 149"
+      },
+      {
+            "id": 39,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 13: استراتيجيات الجذب والاحتفاظ",
+            "question": "ما الدوافع الخمسة التي تصنفها المحاضرة الثالثة عشرة لبدء جذب المتطوعين، وما القاعدة التسويقية المرتبطة بها؟",
+            "options": [
+                  "دوافع قيمية واجتماعية وتعليمية ومهنية وتحقيق الذات؛ والقاعدة أن رسالة واحدة لا تناسب الجميع بل يجب مواءمة الدافع مع قيمة الفرصة",
+                  "دوافع مالية وتجارية فقط؛ والقاعدة استخدام رسالة موحدة للجميع",
+                  "دوافع إعلامية وترفيهية فقط؛ والقاعدة إخفاء متطلبات الفرصة",
+                  "دوافع إدارية وقانونية فقط؛ والقاعدة التركيز على المتطوع المبتدئ وحده"
+            ],
+            "correctAnswer": "دوافع قيمية واجتماعية وتعليمية ومهنية وتحقيق الذات؛ والقاعدة أن رسالة واحدة لا تناسب الجميع بل يجب مواءمة الدافع مع قيمة الفرصة",
+            "explanation": "تتنوع الدوافع إلى قيمية واجتماعية وتعليمية ومهنية وتحقيق الذات، ورسالة واحدة لا تناسب الجميع، لذا تجب مواءمة الدافع مع قيمة الفرصة.",
+            "source": "المحاضرة 13: ابدأ بالدوافع — صفحة 145"
+      },
+      {
+            "id": 40,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 13: استراتيجيات الجذب والاحتفاظ",
+            "question": "ما أبرز «أسباب انسحاب المتطوعين»، وما مؤشرات قياس الاحتفاظ؟",
+            "options": [
+                  "أسباب الانسحاب: الانتظار والغموض وسوء التواصل، مهمة غير مناسبة وغياب التقدير، والعبء الزائد وضعف المرونة؛ ومؤشرات الاحتفاظ: نسبة الاستمرار ومدة المشاركة والعودة ومعدل الانقطاع",
+                  "أسباب الانسحاب: التهيئة الجيدة والمهمة الحقيقية؛ ومؤشرات الاحتفاظ: عدد الإعلانات فقط",
+                  "أسباب الانسحاب: وضوح التوقعات والتقدير الصادق؛ ومؤشرات الاحتفاظ: عدد المتابعين",
+                  "أسباب الانسحاب: إظهار الأثر للمتطوع؛ ومؤشرات الاحتفاظ: حجم الميزانية"
+            ],
+            "correctAnswer": "أسباب الانسحاب: الانتظار والغموض وسوء التواصل، مهمة غير مناسبة وغياب التقدير، والعبء الزائد وضعف المرونة؛ ومؤشرات الاحتفاظ: نسبة الاستمرار ومدة المشاركة والعودة ومعدل الانقطاع",
+            "explanation": "تشمل أسباب الانسحاب الانتظار والغموض وسوء التواصل والمهمة غير المناسبة وغياب التقدير والعبء الزائد وضعف المرونة، بينما تشمل مؤشرات الاحتفاظ نسبة الاستمرار ومدة المشاركة والعودة ومعدل الانقطاع.",
+            "source": "المحاضرة 13: مبادئ وتطبيقات وأسباب الانسحاب — صفحات 142 و 150"
+      },
+      {
+            "id": 41,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "المحاضرة 13: استراتيجيات الجذب والاحتفاظ",
+            "question": "يبدأ العمل على الاحتفاظ بالمتطوعين بعد مرور عدة أشهر من مشاركتهم وليس من أول يوم.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ تنص المحاضرة على «الاحتفاظ من أول يوم» من خلال تهيئة وتدريب مناسب ومهمة حقيقية ومشرف معروف وتوقعات متبادلة واضحة.",
+            "source": "المحاضرة 13: الاحتفاظ من أول يوم — صفحة 147"
+      },
+      {
+            "id": 42,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 14: إدارة علاقات المتطوعين",
+            "question": "ما دور «منسق المتطوعين»، وما المقصود بـ «الإشراف الداعم»؟",
+            "options": [
+                  "منسق المتطوعين يربط احتياجات المنظمة بتجربة المتطوع؛ والإشراف الداعم يجمع بين المتابعة والاستقلالية المناسبة",
+                  "منسق المتطوعين يراقب الأخطاء فقط؛ والإشراف الداعم يعني التدخل المفرط في كل تفصيل",
+                  "منسق المتطوعين يدير الميزانية فقط؛ والإشراف الداعم يعني غياب المتابعة تماماً",
+                  "منسق المتطوعين يقتصر دوره على استقبال الطلبات؛ والإشراف الداعم يخص الموظفين فقط"
+            ],
+            "correctAnswer": "منسق المتطوعين يربط احتياجات المنظمة بتجربة المتطوع؛ والإشراف الداعم يجمع بين المتابعة والاستقلالية المناسبة",
+            "explanation": "تحتاج العلاقة إلى اتصال منتظم وتوقعات واضحة واستجابة للمشكلات، ويربط منسق المتطوعين احتياجات المنظمة بتجربة المتطوع، ويجمع الإشراف الداعم بين المتابعة والاستقلالية المناسبة.",
+            "source": "المحاضرة 14: المفاهيم الأساسية وأبعاد الموضوع — صفحات 157 و 158"
+      },
+      {
+            "id": 43,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 14: إدارة علاقات المتطوعين",
+            "question": "ما مواصفات «التغذية الراجعة الفعالة» في إدارة علاقات المتطوعين؟",
+            "options": [
+                  "محددة وفي وقتها ومرتبطة بالسلوك والأداء، مع إتاحة تقييم المتطوع للتجربة وتحويل الملاحظات إلى تطوير",
+                  "عامة ومؤجلة إلى نهاية السنة وموجهة للشخص لا للسلوك",
+                  "مقتصرة على النقد الشفهي أمام الآخرين دون سماع رأي المتطوع",
+                  "مكتوبة بعبارات غامضة لا ترتبط بالأداء الفعلي"
+            ],
+            "correctAnswer": "محددة وفي وقتها ومرتبطة بالسلوك والأداء، مع إتاحة تقييم المتطوع للتجربة وتحويل الملاحظات إلى تطوير",
+            "explanation": "التغذية الراجعة الفعالة محددة وفي وقتها ومرتبطة بالسلوك والأداء، مع إتاحة تقييم المتطوع للتجربة وتحويل الملاحظات إلى تطوير.",
+            "source": "المحاضرة 14: مبادئ وتطبيقات والتغذية الراجعة — صفحات 158 و 159 و 165"
+      },
+      {
+            "id": 44,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 14: إدارة علاقات المتطوعين",
+            "question": "كيف تُدار الخلافات مع المتطوعين، وكيف تُنهى العلاقة التطوعية بصورة مهنية؟",
+            "options": [
+                  "إدارة الخلاف تبدأ بالاستماع وتحديد الوقائع والمصالح والرجوع للاتفاق والفصل بين الشخص والمشكلة والتوثيق؛ وإنهاء العلاقة يشمل توثيق المشاركة والخبرة وجمع التغذية الراجعة وإغلاق الصلاحيات والحفاظ على باب العودة مستقبلاً",
+                  "إدارة الخلاف تتم بالاستبعاد الفوري دون استماع؛ وإنهاء العلاقة يتم بحذف اسم المتطوع وإغلاق باب العودة",
+                  "إدارة الخلاف تدمج بين الشخص والمشكلة؛ وإنهاء العلاقة لا يحتاج لتوثيق أو إغلاق صلاحيات",
+                  "يُترك الخلاف دون تدخل وتُترك الصلاحيات مفتوحة بعد انتهاء العلاقة"
+            ],
+            "correctAnswer": "إدارة الخلاف تبدأ بالاستماع وتحديد الوقائع والمصالح والرجوع للاتفاق والفصل بين الشخص والمشكلة والتوثيق؛ وإنهاء العلاقة يشمل توثيق المشاركة والخبرة وجمع التغذية الراجعة وإغلاق الصلاحيات والحفاظ على باب العودة مستقبلاً",
+            "explanation": "تبدأ إدارة الخلاف بالاستماع وتحديد الوقائع والمصالح والرجوع إلى الاتفاق والأنظمة والفصل بين الشخص والمشكلة والتوثيق؛ أما إنهاء العلاقة فيتضمن توثيق المشاركة والخبرة وجمع التغذية الراجعة وإغلاق الصلاحيات والحفاظ على باب العودة مستقبلاً.",
+            "source": "المحاضرة 14: إدارة الخلاف وإنهاء العلاقة — صفحات 159 و 166 و 167"
+      },
+      {
+            "id": 45,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "المحاضرة 14: إدارة علاقات المتطوعين",
+            "question": "تقتصر إدارة المتطوعين على توزيع المهام اليومية فقط دون الحاجة إلى أنظمة لتوثيق البيانات والتواصل والساعات والتفضيلات.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "خطأ",
+            "explanation": "خطأ؛ إدارة المتطوع علاقة مستمرة لا توزيع مهام فقط، وتساعد أنظمة إدارة علاقات المتطوعين في توثيق البيانات والتواصل والساعات والتفضيلات.",
+            "source": "المحاضرة 14: مبادئ وتطبيقات والعلاقة مورد مؤسسي — صفحات 159 و 161"
+      },
+      {
+            "id": 46,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 15: تطبيقات عملية لإدارة فرق المتطوعين",
+            "question": "ما المهام الرئيسة في إدارة الفريق التطوعي «قبل التنفيذ» و«أثناء التنفيذ» و«بعد التنفيذ»؟",
+            "options": [
+                  "قبل: توزيع الأدوار والتحقق من الجاهزية وقنوات الاتصال وخطة الطوارئ؛ أثناء: متابعة الأداء وحل التعارضات ودعم المتطوعين وتحديث المعلومات؛ بعد: الإغلاق المنظم والتقدير وجمع الملاحظات وتوثيق الدروس",
+                  "قبل: التقدير والتوثيق؛ أثناء: توزيع الأدوار لأول مرة؛ بعد: إعداد خطة الطوارئ",
+                  "قبل: تجاهل قنوات الاتصال؛ أثناء: التدخل المفرط؛ بعد: إنهاء المشروع دون ملاحظات",
+                  "قبل: استقبال الحضور فقط؛ أثناء: التوقف عن التحديث؛ بعد: جمع الساعات فقط"
+            ],
+            "correctAnswer": "قبل: توزيع الأدوار والتحقق من الجاهزية وقنوات الاتصال وخطة الطوارئ؛ أثناء: متابعة الأداء وحل التعارضات ودعم المتطوعين وتحديث المعلومات؛ بعد: الإغلاق المنظم والتقدير وجمع الملاحظات وتوثيق الدروس",
+            "explanation": "تتوزع الإدارة العملية للفريق على ثلاث مراحل: قبل التنفيذ (الأدوار، الجاهزية، الاتصال، الطوارئ)، وأثناء التنفيذ (متابعة الأداء، حل التعارضات، الدعم، تحديث المعلومات)، وبعد التنفيذ (الإغلاق المنظم، التقدير، جمع الملاحظات، توثيق الدروس).",
+            "source": "المحاضرة 15: المفاهيم الأساسية وأبعاد الموضوع — صفحات 174 إلى 176"
+      },
+      {
+            "id": 47,
+            "type": "mcq",
+            "difficulty": "سهل",
+            "section": "المحاضرة 15: تطبيقات عملية لإدارة فرق المتطوعين",
+            "question": "ما المبادئ الثلاثة لـ «القيادة أثناء التنفيذ» و«الوقت والحضور» في إدارة فرق المتطوعين؟",
+            "options": [
+                  "القيادة: إحاطة قصيرة قبل النشاط، متابعة دون تدخل مفرط، حل المشكلات وتوثيق القرارات؛ الوقت والحضور: جداول ومناوبات واقعية، تأكيد المشاركة وخطة بدلاء، واحترام وقت المتطوع",
+                  "القيادة: مراقبة لصيقة وتدخل مفرط في كل خطوة؛ الوقت والحضور: جداول مفتوحة دون تأكيد أو بدلاء",
+                  "القيادة: إلغاء الإحاطة قبل النشاط؛ الوقت والحضور: إطالة الساعات دون إبلاغ المتطوع",
+                  "القيادة: عدم توثيق القرارات؛ الوقت والحضور: الاعتماد على الحضور العشوائي"
+            ],
+            "correctAnswer": "القيادة: إحاطة قصيرة قبل النشاط، متابعة دون تدخل مفرط، حل المشكلات وتوثيق القرارات؛ الوقت والحضور: جداول ومناوبات واقعية، تأكيد المشاركة وخطة بدلاء، واحترام وقت المتطوع",
+            "explanation": "تعتمد القيادة أثناء التنفيذ على إحاطة قصيرة قبل النشاط، ومتابعة دون تدخل مفرط، وحل المشكلات وتوثيق القرارات؛ بينما يقوم الوقت والحضور على جداول ومناوبات واقعية، وتأكيد المشاركة وخطة بدلاء، واحترام وقت المتطوع.",
+            "source": "المحاضرة 15: القيادة أثناء التنفيذ والوقت والحضور — صفحتا 181 و 182"
+      },
+      {
+            "id": 48,
+            "type": "mcq",
+            "difficulty": "متوسط",
+            "section": "المحاضرة 15: تطبيقات عملية لإدارة فرق المتطوعين",
+            "question": "ما ضوابط «السلامة والمخاطر» في فرق المتطوعين، وما الذي تزداد أهميته تحديداً في «الأزمات»؟",
+            "options": [
+                  "السلامة والمخاطر: تحديد المخاطر مسبقاً، عدم تجاوز التدريب والصلاحيات، تعليمات وأدوات سلامة وإجراءات طوارئ؛ وفي الأزمات تزداد أهمية السلامة ووضوح الصلاحيات وسرعة الاتصال",
+                  "السلامة والمخاطر: السماح بتجاوز الصلاحيات لسرعة الإنجاز؛ وفي الأزمات يُكتفى بالاجتهاد الفردي",
+                  "السلامة والمخاطر: تأجيل تقييم المخاطر لما بعد الحادث؛ وفي الأزمات يقل دور الاتصال",
+                  "السلامة والمخاطر: إلغاء أدوات السلامة لتقليل التكلفة"
+            ],
+            "correctAnswer": "السلامة والمخاطر: تحديد المخاطر مسبقاً، عدم تجاوز التدريب والصلاحيات، تعليمات وأدوات سلامة وإجراءات طوارئ؛ وفي الأزمات تزداد أهمية السلامة ووضوح الصلاحيات وسرعة الاتصال",
+            "explanation": "تشمل ضوابط السلامة والمخاطر تحديد المخاطر مسبقاً، وعدم تجاوز التدريب والصلاحيات، وتوفير تعليمات وأدوات سلامة وإجراءات طوارئ؛ وفي الأزمات تزداد أهمية السلامة ووضوح الصلاحيات وسرعة الاتصال.",
+            "source": "المحاضرة 15: مبادئ وتطبيقات والسلامة والمخاطر — صفحات 176 و 183"
+      },
+      {
+            "id": 49,
+            "type": "mcq",
+            "difficulty": "صعب",
+            "section": "المحاضرة 15: تطبيقات عملية لإدارة فرق المتطوعين",
+            "question": "في تمرين «محاكاة يوم تطوعي» (صفحة 185) و«الحالة الختامية» (صفحة 186)، ما نسبة الغياب التي يُطلب وضع بديل لها، وبماذا تُبرر القرارات العاجلة عند انسحاب قائد ووصول متطوعين غير مدربين؟",
+            "options": [
+                  "وضع بديل لغياب 20% من المتطوعين؛ وتُبرر القرارات العاجلة بالاختيار والتدريب والحقوق والسلامة",
+                  "وضع بديل لغياب 50%؛ وتُبرر القرارات العاجلة بالميزانية فقط",
+                  "وضع بديل لغياب 5%؛ وتُبرر القرارات العاجلة بالإعلان والتسويق فقط",
+                  "لا يُطلب وضع خطة بدلاء للغياب؛ وتُترك الأمور للمتطوعين غير المدربين"
+            ],
+            "correctAnswer": "وضع بديل لغياب 20% من المتطوعين؛ وتُبرر القرارات العاجلة بالاختيار والتدريب والحقوق والسلامة",
+            "explanation": "في محاكاة اليوم التطوعي (30 متطوعاً و4 ساعات) يُطلب وضع بديل لغياب 20%، وفي الحالة الختامية عند انسحاب قائد ووصول متطوعين غير مدربين وتعطل أدوات تُبرر القرارات العاجلة بالاختيار والتدريب والحقوق والسلامة.",
+            "source": "المحاضرة 15: محاكاة يوم تطوعي والحالة الختامية — صفحات 185 و 186"
+      },
+      {
+            "id": 50,
+            "type": "tf",
+            "difficulty": "سهل",
+            "section": "المحاضرة 15: تطبيقات عملية لإدارة فرق المتطوعين",
+            "question": "يعرض الفصل السابع من المقرر نماذج سعودية في العمل التطوعي مثل الهلال الأحمر السعودي ومؤسسات خيرية وإغاثية لفهم تنوع المجالات والتنظيم.",
+            "options": [
+                  "صح",
+                  "خطأ"
+            ],
+            "correctAnswer": "صح",
+            "explanation": "صحيح؛ يعرض الفصل السابع العمل التطوعي في المملكة ويتضمن نماذج مثل الهلال الأحمر السعودي ومؤسسات خيرية وإغاثية لفهم تنوع المجالات والتنظيم.",
+            "source": "المحاضرة 15: نماذج سعودية في الكتاب — صفحة 184"
+      }
+];
+
+    // =========================================================================
+    // حالة التطبيق والمتغيرات
+    // =========================================================================
+    const TOTAL_SECONDS = 90 * 60;
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let sessionQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let flaggedIds = new Set();
+    let isSubmitted = false;
+    let currentFilter = "all";
+
+    // عناصر DOM
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerText = document.getElementById("timerText");
+    const timerAlertBanner = document.getElementById("timerAlertBanner");
+    const examView = document.getElementById("examView");
+    const resultsView = document.getElementById("resultsView");
+    const progressText = document.getElementById("progressText");
+    const answeredCountText = document.getElementById("answeredCountText");
+    const progressFill = document.getElementById("progressFill");
+    const questionBadges = document.getElementById("questionBadges");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const instantFeedbackBadge = document.getElementById("instantFeedbackBadge");
+    const flagBtn = document.getElementById("flagBtn");
+    const finishBtn = document.getElementById("finishBtn");
+    const sidebarFinishBtn = document.getElementById("sidebarFinishBtn");
+    const navGrid = document.getElementById("navGrid");
+    const retakeBtn = document.getElementById("retakeBtn");
+    const summaryGrid = document.getElementById("summaryGrid");
+    const resultSubtext = document.getElementById("resultSubtext");
+    const sectionAnalysisContainer = document.getElementById("sectionAnalysisContainer");
+    const reviewList = document.getElementById("reviewList");
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      localStorage.setItem("volunteers_exam_theme", theme);
+      themeToggleBtn.textContent = theme === "dark" ? "☀️ الوضع النهاري" : "🌙 الوضع الليلي";
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem("volunteers_exam_theme");
+      if (saved === "dark" || saved === "light") {
+        applyTheme(saved);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        applyTheme("dark");
+      } else {
+        applyTheme("light");
+      }
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      const current = htmlEl.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      remainingSeconds = TOTAL_SECONDS;
+      timerAlertBanner.className = "alert-banner";
+      timerAlertBanner.textContent = "";
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (isSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        remainingSeconds--;
+        updateTimerUI();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      timerText.textContent = formatTime(Math.max(0, remainingSeconds));
+      timerDisplay.classList.remove("warning", "critical");
+
+      if (remainingSeconds <= 300) {
+        timerDisplay.classList.add("critical");
+        timerAlertBanner.className = "alert-banner show critical";
+        timerAlertBanner.textContent = "تنبيه عاجل: تبقى أقل من 5 دقائق على انتهاء وقت الاختبار!";
+      } else if (remainingSeconds <= 600) {
+        timerDisplay.classList.add("warning");
+        timerAlertBanner.className = "alert-banner show warning";
+        timerAlertBanner.textContent = "تنبيه: تبقى أقل من 10 دقائق على انتهاء وقت الاختبار.";
+      }
+    }
+
+    function getStartPage(source) {
+      const m = String(source || "").match(/(?:صفحة|صفحتا|صفحات)\s*(\d+)/);
+      return m ? parseInt(m[1], 10) : 999;
+    }
+
+    function prepareSession() {
+      sessionQuestions = [...QUESTION_BANK]
+        .sort((a, b) => getStartPage(a.source) - getStartPage(b.source) || a.id - b.id)
+        .map((q) => {
+          const shuffledOptions = q.type === "tf" ? [...q.options] : shuffleArray(q.options);
+          return { ...q, shuffledOptions };
+        });
+      currentIndex = 0;
+      userAnswers = {};
+      flaggedIds = new Set();
+      isSubmitted = false;
+      currentFilter = "all";
+
+      examView.classList.remove("hidden");
+      resultsView.classList.add("hidden");
+      renderNavGrid();
+      renderQuestion();
+      startTimer();
+    }
+
+    function getTypeLabel(type) {
+      if (type === "mcq") return "اختيار من متعدد";
+      if (type === "tf") return "صح / خطأ";
+      return "مسألة حسابية";
+    }
+
+    function getDiffClass(diff) {
+      if (diff === "سهل") return "badge-diff-easy";
+      if (diff === "متوسط") return "badge-diff-medium";
+      return "badge-diff-hard";
+    }
+
+    function renderQuestion() {
+      const q = sessionQuestions[currentIndex];
+      const total = sessionQuestions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+
+      progressText.textContent = `السؤال ${currentIndex + 1} من ${total}`;
+      answeredCountText.textContent = `تمت الإجابة عن ${answeredCount} من ${total} سؤالاً`;
+      progressFill.style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+      questionBadges.innerHTML = `
+        <span class="badge badge-type">${getTypeLabel(q.type)}</span>
+        <span class="badge ${getDiffClass(q.difficulty)}">المستوى: ${q.difficulty}</span>
+        <span class="badge badge-section">${q.section}</span>
+      `;
+
+      questionText.textContent = `${currentIndex + 1}. ${q.question}`;
+
+      optionsContainer.innerHTML = "";
+      q.shuffledOptions.forEach((opt, idx) => {
+        const inputId = `q_${q.id}_opt_${idx}`;
+        const label = document.createElement("label");
+        label.className = "option-label";
+        label.setAttribute("for", inputId);
+
+        const isChecked = userAnswers[q.id] === opt;
+        if (isChecked) label.classList.add("selected");
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `question_${q.id}`;
+        radio.id = inputId;
+        radio.value = opt;
+        radio.checked = isChecked;
+
+        radio.addEventListener("change", () => {
+          userAnswers[q.id] = opt;
+          renderQuestion();
+          renderNavGrid();
+        });
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = opt;
+
+        label.appendChild(radio);
+        label.appendChild(textSpan);
+        optionsContainer.appendChild(label);
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === total - 1;
+
+      const userAns = userAnswers[q.id];
+      if (userAns !== undefined) {
+        const isCorrect = userAns === q.correctAnswer;
+        instantFeedbackBadge.className = `instant-feedback ${isCorrect ? "correct" : "incorrect"}`;
+        instantFeedbackBadge.textContent = isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة خاطئة";
+      } else {
+        instantFeedbackBadge.className = "instant-feedback hidden";
+        instantFeedbackBadge.textContent = "";
+      }
+
+      const isFlagged = flaggedIds.has(q.id);
+      flagBtn.classList.toggle("active", isFlagged);
+      flagBtn.textContent = isFlagged ? "🚩 مُعلّم للمراجعة (إلغاء)" : "🚩 تعليم للمراجعة";
+
+      renderNavGrid();
+    }
+
+    function renderNavGrid() {
+      const sidePrevBtn = document.getElementById("sidePrevBtn");
+      const sideNextBtn = document.getElementById("sideNextBtn");
+      const sideCurrentNum = document.getElementById("sideCurrentNum");
+      const sideTotalText = document.getElementById("sideTotalText");
+      const sideStatusText = document.getElementById("sideStatusText");
+      const total = sessionQuestions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      if (sideCurrentNum) sideCurrentNum.textContent = currentIndex + 1;
+      if (sideTotalText) sideTotalText.textContent = `من ${total}`;
+      if (sideStatusText) sideStatusText.textContent = `مجاب: ${answeredCount} | للمراجعة: ${flaggedIds.size}`;
+      if (sidePrevBtn) {
+        sidePrevBtn.disabled = currentIndex === 0;
+        sidePrevBtn.onclick = () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } };
+      }
+      if (sideNextBtn) {
+        sideNextBtn.disabled = currentIndex === total - 1;
+        sideNextBtn.onclick = () => { if (currentIndex < total - 1) { currentIndex++; renderQuestion(); } };
+      }
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < sessionQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    flagBtn.addEventListener("click", () => {
+      const q = sessionQuestions[currentIndex];
+      if (flaggedIds.has(q.id)) {
+        flaggedIds.delete(q.id);
+      } else {
+        flaggedIds.add(q.id);
+      }
+      renderQuestion();
+    });
+
+    function getGrade(percentage) {
+      if (percentage >= 90) return "ممتاز";
+      if (percentage >= 80) return "جيد جداً";
+      if (percentage >= 70) return "جيد";
+      if (percentage >= 60) return "مقبول";
+      return "راسب";
+    }
+
+    function handleFinishClick() {
+      const unanswered = sessionQuestions.length - Object.keys(userAnswers).length;
+      const msg = unanswered > 0
+        ? `لديك ${unanswered} سؤالاً لم تتم الإجابة عنه بعد. هل تريد إنهاء الاختبار وتسليم الإجابات؟`
+        : "هل أنت متأكد من إنهاء الاختبار وعرض النتيجة؟";
+      if (window.confirm(msg)) {
+        submitExam(false);
+      }
+    }
+
+    finishBtn.addEventListener("click", handleFinishClick);
+    sidebarFinishBtn.addEventListener("click", handleFinishClick);
+
+    function submitExam(autoSubmitted) {
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      timerAlertBanner.className = "alert-banner";
+
+      examView.classList.add("hidden");
+      resultsView.classList.remove("hidden");
+
+      const total = sessionQuestions.length;
+      let correctCount = 0;
+      const sectionStats = {};
+
+      sessionQuestions.forEach((q) => {
+        if (!sectionStats[q.section]) {
+          sectionStats[q.section] = { total: 0, correct: 0 };
+        }
+        sectionStats[q.section].total++;
+        if (userAnswers[q.id] === q.correctAnswer) {
+          correctCount++;
+          sectionStats[q.section].correct++;
+        }
+      });
+
+      const percentage = Math.round((correctCount / total) * 100);
+      const grade = getGrade(percentage);
+      const spentSeconds = TOTAL_SECONDS - Math.max(0, remainingSeconds);
+      const spentMin = Math.floor(spentSeconds / 60);
+      const spentSec = spentSeconds % 60;
+
+      resultSubtext.textContent = autoSubmitted
+        ? "انتهى الوقت المحدد (90 دقيقة) وتم تسليم الاختبار تلقائياً."
+        : `تم تسليم الاختبار في ${spentMin} دقيقة و ${spentSec} ثانية.`;
+
+      summaryGrid.innerHTML = `
+        <div class="stat-box">
+          <div class="stat-value">${correctCount} / ${total}</div>
+          <div class="stat-label">الدرجة النهائية</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">${percentage}%</div>
+          <div class="stat-label">النسبة المئوية</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">${grade}</div>
+          <div class="stat-label">التقدير</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">${total - correctCount}</div>
+          <div class="stat-label">إجابات خاطئة / متروكة</div>
+        </div>
+      `;
+
+      sectionAnalysisContainer.innerHTML = "";
+      Object.entries(sectionStats).forEach(([sec, stat]) => {
+        const pct = Math.round((stat.correct / stat.total) * 100);
+        const row = document.createElement("div");
+        row.className = "section-row";
+        row.innerHTML = `
+          <div class="section-row-head">
+            <span>${sec}</span>
+            <span>${stat.correct} من ${stat.total} (${pct}%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${pct}%; background-color: ${pct >= 60 ? "var(--success)" : "var(--danger)"};"></div>
+          </div>
+        `;
+        sectionAnalysisContainer.appendChild(row);
+      });
+
+      renderReviewList();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList() {
+      reviewList.innerHTML = "";
+      const filtered = sessionQuestions.filter((q) => {
+        const isCorrect = userAnswers[q.id] === q.correctAnswer;
+        if (currentFilter === "incorrect") return !isCorrect;
+        if (currentFilter === "flagged") return flaggedIds.has(q.id);
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        reviewList.innerHTML = `<p style="color: var(--text-muted);">لا توجد أسئلة مطابقة لهذا الفلتر.</p>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const userAns = userAnswers[q.id];
+        const isCorrect = userAns === q.correctAnswer;
+        const originalNum = sessionQuestions.indexOf(q) + 1;
+
+        const item = document.createElement("div");
+        item.className = `review-item ${isCorrect ? "correct" : "incorrect"}`;
+        item.innerHTML = `
+          <div class="question-badges">
+            <span class="badge badge-type">${getTypeLabel(q.type)}</span>
+            <span class="badge ${getDiffClass(q.difficulty)}">${q.difficulty}</span>
+            <span class="badge badge-section">${q.section}</span>
+            <span class="badge" style="background-color: ${isCorrect ? "var(--success-soft)" : "var(--danger-soft)"}; color: ${isCorrect ? "var(--success)" : "var(--danger)"};">
+              ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}
+            </span>
+          </div>
+          <p style="font-weight: 700; margin: 8px 0;">${originalNum}. ${q.question}</p>
+          <p style="margin: 4px 0;"><strong>إجابتك:</strong> ${userAns !== undefined ? userAns : "لم تتم الإجابة"}</p>
+          <p style="margin: 4px 0; color: var(--success);"><strong>الإجابة الصحيحة:</strong> ${q.correctAnswer}</p>
+          <div class="review-explanation">
+            <strong>الشرح والتبرير:</strong> ${q.explanation}
+            <div class="review-source">الموضع في الملف: ${q.source}</div>
+          </div>
+        `;
+        reviewList.appendChild(item);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderReviewList();
+      });
+    });
+
+    retakeBtn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelector('.filter-btn[data-filter="all"]').classList.add("active");
+      prepareSession();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // تشغيل مبدئي
+    initTheme();
+    prepareSession();
+  </script>
+</body>
+</html>
